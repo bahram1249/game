@@ -1,0 +1,12 @@
+{
+  "id": "ITEM_TEMPLATE_V1",
+  "styleRef": "MOBA_FANTASY_V1",
+  "target": "single item",
+  "required": [
+    "category",
+    "rarity",
+    "silhouette",
+    "materials",
+    "colors"
+  ]
+}

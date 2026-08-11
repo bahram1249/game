@@ -1,0 +1,21 @@
+{
+  "schemaVersion": "1.0",
+  "type": "minion",
+  "id": "minion_melee_v1",
+  "contentVersion": 1,
+  "minionType": "melee",
+  "styleRef": "MOBA_FANTASY_V1",
+  "stats": {
+    "health": 420,
+    "attack": 24,
+    "armor": 8,
+    "moveSpeed": 3.2,
+    "attackRange": 1.5,
+    "attackInterval": 1.2,
+    "goldReward": 18,
+    "xpReward": 25
+  },
+  "assets": {
+    "model": "assets/minions/melee_v1/model.glb"
+  }
+}

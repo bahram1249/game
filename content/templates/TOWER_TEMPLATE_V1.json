@@ -1,0 +1,11 @@
+{
+  "id": "TOWER_TEMPLATE_V1",
+  "styleRef": "MOBA_FANTASY_V1",
+  "target": "defensive tower",
+  "required": [
+    "faction",
+    "tier",
+    "silhouette",
+    "materials"
+  ]
+}

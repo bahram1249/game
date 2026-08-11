@@ -1,0 +1,11 @@
+{
+  "id": "MAP_TEMPLATE_V1",
+  "styleRef": "MOBA_FANTASY_V1",
+  "target": "modular map content",
+  "required": [
+    "region",
+    "architecture",
+    "terrain",
+    "vegetation"
+  ]
+}

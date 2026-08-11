@@ -1,0 +1,133 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "type",
+    "id",
+    "contentVersion",
+    "abilitySlot",
+    "targeting",
+    "cooldown",
+    "cost",
+    "effects"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "string"
+    },
+    "type": {
+      "const": "ability"
+    },
+    "id": {
+      "type": "string"
+    },
+    "contentVersion": {
+      "type": "integer"
+    },
+    "abilitySlot": {
+      "enum": [
+        "q",
+        "w",
+        "e",
+        "r"
+      ]
+    },
+    "targeting": {
+      "enum": [
+        "self",
+        "unit",
+        "ground",
+        "direction",
+        "cone",
+        "line",
+        "projectile"
+      ]
+    },
+    "range": {
+      "type": "number",
+      "minimum": 0
+    },
+    "radius": {
+      "type": "number",
+      "minimum": 0
+    },
+    "castTime": {
+      "type": "number",
+      "minimum": 0
+    },
+    "cooldown": {
+      "type": "number",
+      "minimum": 0
+    },
+    "cost": {
+      "type": "object",
+      "required": [
+        "resource",
+        "amount"
+      ],
+      "properties": {
+        "resource": {
+          "enum": [
+            "mana",
+            "energy",
+            "health",
+            "none"
+          ]
+        },
+        "amount": {
+          "type": "number",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false
+    },
+    "effects": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "type"
+        ],
+        "properties": {
+          "type": {
+            "enum": [
+              "damage",
+              "heal",
+              "slow",
+              "stun",
+              "silence",
+              "root",
+              "dash",
+              "knockback",
+              "shield",
+              "burn",
+              "mark",
+              "dispel"
+            ]
+          },
+          "damageType": {
+            "enum": [
+              "physical",
+              "magic",
+              "true",
+              "none"
+            ]
+          },
+          "base": {
+            "type": "number"
+          },
+          "scaling": {
+            "type": "number"
+          },
+          "duration": {
+            "type": "number",
+            "minimum": 0
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

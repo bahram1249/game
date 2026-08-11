@@ -1,0 +1,19 @@
+{
+  "schemaVersion": "1.0",
+  "type": "tower",
+  "id": "tower_outer_v1",
+  "contentVersion": 1,
+  "towerType": "outer",
+  "styleRef": "MOBA_FANTASY_V1",
+  "stats": {
+    "health": 2800,
+    "armor": 15,
+    "damage": 120,
+    "range": 8,
+    "attackInterval": 0.9,
+    "attackRange": 8
+  },
+  "assets": {
+    "model": "assets/towers/outer_v1/model.glb"
+  }
+}

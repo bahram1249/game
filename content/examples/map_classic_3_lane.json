@@ -1,0 +1,52 @@
+{
+  "schemaVersion": "1.0",
+  "type": "map",
+  "id": "map_classic_3_lane",
+  "contentVersion": 1,
+  "styleRef": "MOBA_FANTASY_V1",
+  "lanes": [
+    "top",
+    "mid",
+    "bottom"
+  ],
+  "gameplay": {
+    "spawnPoints": [
+      "team_blue_base",
+      "team_red_base"
+    ],
+    "towerSockets": [
+      "top_outer_blue",
+      "top_inner_blue",
+      "top_inner_red",
+      "top_outer_red",
+      "mid_outer_blue",
+      "mid_inner_blue",
+      "mid_inner_red",
+      "mid_outer_red",
+      "bottom_outer_blue",
+      "bottom_inner_blue",
+      "bottom_inner_red",
+      "bottom_outer_red"
+    ],
+    "lanePaths": [
+      "top",
+      "mid",
+      "bottom"
+    ],
+    "walkableAreas": [
+      "base_blue",
+      "base_red",
+      "lanes",
+      "jungle",
+      "river"
+    ],
+    "visionZones": [
+      "towers",
+      "bases",
+      "jungle_camps"
+    ]
+  },
+  "assets": {
+    "environment": "assets/maps/classic_3_lane/environment.glb"
+  }
+}

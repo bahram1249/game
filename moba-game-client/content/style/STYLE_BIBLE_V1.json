@@ -1,0 +1,58 @@
+{
+  "id": "MOBA_FANTASY_V1",
+  "version": "1.0",
+  "status": "frozen_initial",
+  "rendering": "stylized PBR",
+  "realism": 0.45,
+  "shapeLanguage": "bold, clean, readable, slightly exaggerated",
+  "avoid": [
+    "photorealism",
+    "random style drift",
+    "visual noise",
+    "micro-detail",
+    "fragile thin geometry"
+  ],
+  "coordinate": {
+    "unit": "1 Godot unit = 1 meter",
+    "up": "Y",
+    "forward": "negative_Z",
+    "worldOrigin": "ground_contact_center"
+  },
+  "heroPose": "A-pose",
+  "budgets": {
+    "hero": {
+      "targetTriangles": 25000,
+      "hardMaxTriangles": 40000,
+      "texturePreferred": 1024,
+      "textureMax": 2048
+    },
+    "minion": {
+      "targetTriangles": 8000,
+      "hardMaxTriangles": 14000,
+      "texturePreferred": 1024
+    },
+    "tower": {
+      "targetTriangles": 12000,
+      "hardMaxTriangles": 22000,
+      "texturePreferred": 1024
+    },
+    "item": {
+      "targetTriangles": 3000,
+      "hardMaxTriangles": 6000,
+      "texturePreferred": 512,
+      "textureMax": 1024
+    },
+    "prop": {
+      "targetTriangles": 3000,
+      "hardMaxTriangles": 8000,
+      "texturePreferred": 512,
+      "textureMax": 1024
+    },
+    "base": {
+      "targetTriangles": 18000,
+      "hardMaxTriangles": 30000,
+      "texturePreferred": 1024,
+      "textureMax": 2048
+    }
+  }
+}

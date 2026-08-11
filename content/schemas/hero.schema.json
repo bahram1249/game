@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "type",
+    "id",
+    "contentVersion",
+    "styleRef",
+    "visualTemplateRef",
+    "role",
+    "stats",
+    "abilities",
+    "assets"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "string"
+    },
+    "type": {
+      "const": "hero"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:_[a-z0-9]+)*$"
+    },
+    "contentVersion": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "styleRef": {
+      "type": "string"
+    },
+    "visualTemplateRef": {
+      "type": "string"
+    },
+    "role": {
+      "enum": [
+        "tank",
+        "fighter",
+        "assassin",
+        "mage",
+        "marksman",
+        "support"
+      ]
+    },
+    "lane": {
+      "enum": [
+        "top",
+        "mid",
+        "bottom",
+        "jungle",
+        "roam"
+      ]
+    },
+    "stats": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "number"
+      }
+    },
+    "abilities": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": {
+        "type": "string"
+      }
+    },
+    "assets": {
+      "type": "object",
+      "required": [
+        "model",
+        "icon"
+      ],
+      "additionalProperties": {
+        "type": "string"
+      }
+    }
+  },
+  "additionalProperties": false
+}

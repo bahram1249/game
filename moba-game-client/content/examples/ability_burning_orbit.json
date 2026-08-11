@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "1.0",
+  "type": "ability",
+  "id": "ability_burning_orbit",
+  "contentVersion": 1,
+  "abilitySlot": "e",
+  "targeting": "self",
+  "radius": 4,
+  "castTime": 0.15,
+  "cooldown": 8,
+  "cost": {
+    "resource": "mana",
+    "amount": 50
+  },
+  "effects": [
+    {
+      "type": "damage",
+      "damageType": "magic",
+      "base": 25,
+      "scaling": 0.25
+    },
+    {
+      "type": "burn",
+      "base": 12,
+      "duration": 4
+    }
+  ]
+}

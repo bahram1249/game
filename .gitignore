@@ -1,0 +1,30 @@
+# --- Secrets / local config ---
+.env
+*.env
+.env.*
+!.env.example
+secrets/
+*.pem
+*.key
+
+# --- OS ---
+.DS_Store
+Thumbs.db
+
+# --- .NET / C# ---
+bin/
+obj/
+*.user
+.vs/
+
+# --- Godot ---
+.godot/
+*.import
+export/
+export_presets.cfg
+
+# --- Editors / misc ---
+.idea/
+.vscode/
+*.swp
+*~

@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "1.0",
+  "type": "item",
+  "id": "item_ember_staff",
+  "contentVersion": 1,
+  "category": "magic",
+  "rarity": "rare",
+  "price": 2200,
+  "sellPrice": 1540,
+  "stats": {
+    "abilityPower": 80,
+    "manaRegen": 5
+  },
+  "passive": {
+    "id": "ember_focus",
+    "description": "Basic attacks apply a small magic burn."
+  },
+  "active": null,
+  "buildsFrom": [],
+  "assets": {
+    "icon": "assets/items/ember_staff/icon.webp",
+    "model": null
+  }
+}

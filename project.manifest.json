@@ -1,0 +1,14 @@
+{
+  "project": "moba",
+  "version": "1.0.0",
+  "style": "MOBA_FANTASY_V1",
+  "dsl": "1.0",
+  "client": "Godot 4.x/GDScript",
+  "server": "C#/.NET",
+  "assetFormat": "GLB",
+  "platforms": [
+    "Android",
+    "iOS"
+  ],
+  "scope": "5v5 / 1 map / 5 heroes / 4 abilities / minions / towers / bases / items / 10-15 min"
+}

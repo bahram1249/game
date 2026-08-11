@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "1.0",
+  "type": "hero",
+  "id": "hero_fire_mage",
+  "contentVersion": 1,
+  "styleRef": "MOBA_FANTASY_V1",
+  "visualTemplateRef": "HERO_TEMPLATE_V1",
+  "role": "mage",
+  "lane": "mid",
+  "stats": {
+    "health": 550,
+    "mana": 350,
+    "attack": 42,
+    "armor": 18,
+    "magicResist": 22,
+    "moveSpeed": 5
+  },
+  "abilities": [
+    "ability_flame_burst",
+    "ability_fire_wall",
+    "ability_burning_orbit",
+    "ability_meteor"
+  ],
+  "assets": {
+    "model": "assets/heroes/fire_mage/model.glb",
+    "icon": "assets/heroes/fire_mage/icon.webp"
+  }
+}

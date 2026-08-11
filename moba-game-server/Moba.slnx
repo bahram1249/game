@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Moba.Server/Moba.Server.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Moba.Server.Tests/Moba.Server.Tests.csproj" />
+  </Folder>
+</Solution>

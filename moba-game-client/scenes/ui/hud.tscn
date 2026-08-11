@@ -1,0 +1,68 @@
+[gd_scene load_steps=2 format=3 uid="uid://moba_hud"]
+
+[ext_resource type="Script" path="res://scripts/ui/hud.gd" id="1_hud"]
+
+[node name="HUD" type="CanvasLayer"]
+script = ExtResource("1_hud")
+
+[node name="Root" type="Control" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HeroLabel" type="Label" parent="Root"]
+unique_name_in_owner = true
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 500.0
+offset_bottom = 52.0
+theme_override_font_sizes/font_size = 22
+
+[node name="HealthBar" type="ProgressBar" parent="Root"]
+unique_name_in_owner = true
+offset_left = 20.0
+offset_top = 56.0
+offset_right = 320.0
+offset_bottom = 78.0
+max_value = 100.0
+show_percentage = false
+theme_override_colors/fill = Color(0.75, 0.2, 0.2, 1)
+
+[node name="ManaBar" type="ProgressBar" parent="Root"]
+unique_name_in_owner = true
+offset_left = 20.0
+offset_top = 84.0
+offset_right = 320.0
+offset_bottom = 104.0
+max_value = 100.0
+show_percentage = false
+theme_override_colors/fill = Color(0.2, 0.35, 0.85, 1)
+
+[node name="AbilityBar" type="HBoxContainer" parent="Root"]
+offset_left = 20.0
+offset_top = 960.0
+offset_right = 340.0
+offset_bottom = 1010.0
+theme_override_constants/separation = 10
+
+[node name="QButton" type="Button" parent="Root/AbilityBar"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(70, 50)
+text = "Q"
+
+[node name="WButton" type="Button" parent="Root/AbilityBar"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(70, 50)
+text = "W"
+
+[node name="EButton" type="Button" parent="Root/AbilityBar"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(70, 50)
+text = "E"
+
+[node name="RButton" type="Button" parent="Root/AbilityBar"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(70, 50)
+text = "R"

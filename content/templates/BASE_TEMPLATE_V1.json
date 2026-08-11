@@ -1,0 +1,11 @@
+{
+  "id": "BASE_TEMPLATE_V1",
+  "styleRef": "MOBA_FANTASY_V1",
+  "target": "team base/nexus",
+  "required": [
+    "faction",
+    "architecture",
+    "core",
+    "defensiveTheme"
+  ]
+}

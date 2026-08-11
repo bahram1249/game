@@ -1,0 +1,26 @@
+{
+  "id": "HERO_TEMPLATE_V1",
+  "styleRef": "MOBA_FANTASY_V1",
+  "target": "humanoid hero",
+  "required": [
+    "bodyType",
+    "silhouette",
+    "weapon",
+    "armor",
+    "colors",
+    "faction",
+    "role"
+  ],
+  "animations": [
+    "idle",
+    "walk",
+    "run",
+    "basic_attack",
+    "q",
+    "w",
+    "e",
+    "r",
+    "hit",
+    "death"
+  ]
+}

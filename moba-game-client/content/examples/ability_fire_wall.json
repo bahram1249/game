@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "1.0",
+  "type": "ability",
+  "id": "ability_fire_wall",
+  "contentVersion": 1,
+  "abilitySlot": "w",
+  "targeting": "line",
+  "range": 8,
+  "radius": 1.5,
+  "castTime": 0.25,
+  "cooldown": 10,
+  "cost": {
+    "resource": "mana",
+    "amount": 60
+  },
+  "effects": [
+    {
+      "type": "damage",
+      "damageType": "magic",
+      "base": 40,
+      "scaling": 0.4,
+      "duration": 3
+    },
+    {
+      "type": "slow",
+      "base": 0.3,
+      "duration": 2
+    }
+  ]
+}

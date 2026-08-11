@@ -1,0 +1,11 @@
+[gd_scene load_steps=4 format=3 uid="uid://moba_main"]
+
+[ext_resource type="Script" path="res://scripts/core/main.gd" id="1_main"]
+[ext_resource type="Script" path="res://scripts/core/moba_camera.gd" id="2_camera"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="3_hud"]
+
+[node name="Main" type="Node3D"]
+script = ExtResource("1_main")
+
+[node name="Camera" type="Camera3D" parent="."]
+script = ExtResource("2_camera")
