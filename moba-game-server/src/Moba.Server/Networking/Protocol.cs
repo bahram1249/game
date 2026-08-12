@@ -113,6 +113,12 @@ public static class Protocol
             });
         }
 
+        var removed = new JsonArray();
+        foreach (var id in msg.Removed)
+        {
+            removed.Add(id);
+        }
+
         var root = new JsonObject
         {
             ["type"] = "snapshot",
@@ -121,6 +127,8 @@ public static class Protocol
             ["xp"] = msg.Xp,
             ["level"] = msg.Level,
             ["victory"] = msg.Victory,
+            ["full"] = msg.IsFull,
+            ["removed"] = removed,
             ["entities"] = entities,
         };
         return root.ToJsonString();

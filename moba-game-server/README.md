@@ -41,7 +41,9 @@ Exits non-zero if content validation fails. Listens on `0.0.0.0:7777`, logs ever
 ## Protocol
 
 TCP, one JSON message per line. Client → server: `join`, `intent` (move/cast/attack/
-buy). Server → client: `welcome`, `snapshot`, `error`. Full contract:
+buy). Server → client: `welcome`, `snapshot`, `error`. Snapshots are **delta**:
+the first one is `full:true`, then only changed/new entities plus a `removed[]` list,
+with a full resync every 30 broadcasts (~98% less steady-state bytes). Full contract:
 `docs/networking/protocol.md`.
 
 ## Authoritative model
@@ -65,6 +67,6 @@ Container bundles `content/` under `/app/content`.
 ## Roadmap (next)
 
 - hero death/respawn and full basic-attack parity with client
-- deltas instead of full snapshots; compression
+- binary framing or WebSocket transport for mobile
 - rooms/matchmaking, persistence (PostgreSQL), Redis coordination
 - anti-cheat validation hardening

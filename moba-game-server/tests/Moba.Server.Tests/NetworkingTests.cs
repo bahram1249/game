@@ -70,11 +70,11 @@ public class NetworkingTests
     [Fact]
     public void SerializeSnapshot_RoundTripsEntityCount()
     {
-        var snapshot = new SnapshotMessage(42, 100, 50, 2, -1, new[]
+        var snapshot = new SnapshotMessage(42, 100, 50, 2, -1, true, new[]
         {
             new EntitySnapshot("p1", "hero", "hero_fire_mage", "blue", 0, -20f, -20f, 550f, 550f, 350f, 350f, 1),
             new EntitySnapshot("mn_1", "minion", "", "red", 1, 10f, 10f, 420f, 420f, 0f, 0f, 0),
-        });
+        }, Array.Empty<string>());
 
         var json = Protocol.SerializeSnapshot(snapshot);
 
@@ -323,6 +323,85 @@ public class NetworkingTests
 
         Assert.Contains("\"type\":\"error\"", error);
         Assert.Equal(5, sim.PlayerCount);
+    }
+
+    [Fact]
+    public async Task TcpServer_FirstSnapshot_IsFull()
+    {
+        var registry = LoadContent();
+        var sim = CreateSim(registry);
+        using var server = new TcpGameServer(sim, registry, 0);
+        server.Start();
+
+        using var client = new TcpClient();
+        await client.ConnectAsync("127.0.0.1", server.LocalPort);
+        var stream = client.GetStream();
+        var reader = new StreamReader(stream, Encoding.UTF8);
+        var writer = new StreamWriter(stream, Encoding.UTF8) { AutoFlush = true };
+        await writer.WriteLineAsync("{\"type\":\"join\",\"name\":\"bob\",\"team\":0}");
+        _ = await reader.ReadLineAsync(); // welcome
+
+        server.BroadcastSnapshot(1);
+
+        var snapshot = await ReadLineWithTimeout(reader, TimeSpan.FromSeconds(2));
+        Assert.Contains("\"full\":true", snapshot);
+    }
+
+    [Fact]
+    public async Task TcpServer_SecondSnapshot_IsDelta_AndSmaller()
+    {
+        var registry = LoadContent();
+        var sim = CreateSim(registry);
+        using var server = new TcpGameServer(sim, registry, 0);
+        server.Start();
+
+        using var client = new TcpClient();
+        await client.ConnectAsync("127.0.0.1", server.LocalPort);
+        var stream = client.GetStream();
+        var reader = new StreamReader(stream, Encoding.UTF8);
+        var writer = new StreamWriter(stream, Encoding.UTF8) { AutoFlush = true };
+        await writer.WriteLineAsync("{\"type\":\"join\",\"name\":\"bob\",\"team\":0}");
+        _ = await reader.ReadLineAsync(); // welcome
+
+        server.BroadcastSnapshot(1);
+        _ = await ReadLineWithTimeout(reader, TimeSpan.FromSeconds(2)); // full
+
+        server.BroadcastSnapshot(2);
+        var delta = await ReadLineWithTimeout(reader, TimeSpan.FromSeconds(2));
+
+        Assert.Contains("\"full\":false", delta);
+        Assert.DoesNotContain("\"type\":\"tower\"", delta, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public async Task TcpServer_DeltaSnapshot_OntainsRemovedWhenEntityDisappears()
+    {
+        var registry = LoadContent();
+        var sim = CreateSim(registry);
+        using var server = new TcpGameServer(sim, registry, 0);
+        server.Start();
+
+        using var client = new TcpClient();
+        await client.ConnectAsync("127.0.0.1", server.LocalPort);
+        var stream = client.GetStream();
+        var reader = new StreamReader(stream, Encoding.UTF8);
+        var writer = new StreamWriter(stream, Encoding.UTF8) { AutoFlush = true };
+        await writer.WriteLineAsync("{\"type\":\"join\",\"name\":\"bob\",\"team\":0}");
+        _ = await reader.ReadLineAsync(); // welcome
+
+        server.BroadcastSnapshot(1);
+        _ = await ReadLineWithTimeout(reader, TimeSpan.FromSeconds(2)); // full
+
+        for (var i = 0; i < 30 * 16; i++)
+        {
+            sim.Tick(1f / 30f);
+        }
+
+        server.BroadcastSnapshot(2);
+        var delta = await ReadLineWithTimeout(reader, TimeSpan.FromSeconds(2));
+
+        Assert.Contains("\"full\":false", delta);
+        Assert.Contains("\"removed\":[", delta);
     }
 
     private static async Task<string> ReadLineWithTimeout(StreamReader reader, TimeSpan timeout)

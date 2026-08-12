@@ -20,6 +20,8 @@ var _server_port := 7777
 var _pending_move := Vector2.ZERO
 var _last_send := 0.0
 var _hero_override := "hero_fire_mage"
+var _profile := false
+var _profiler: ProfilerOverlay
 
 func _ready() -> void:
 	_content = get_node("/root/Content")
@@ -40,6 +42,8 @@ func _parse_args() -> void:
 			_server_port = int(arg.trim_prefix("--port="))
 		elif arg.begins_with("--hero="):
 			_hero_override = arg.trim_prefix("--hero=")
+		elif arg == "--profile":
+			_profile = true
 
 func _setup_offline() -> void:
 	_ability_system = AbilitySystem.new()
@@ -65,6 +69,7 @@ func _setup_offline() -> void:
 	_connect_hero()
 	_connect_structures()
 	_print_content_summary()
+	_setup_profiler()
 
 func _setup_online() -> void:
 	print("[NET] connecting to %s:%d" % [_server_host, _server_port])
@@ -84,6 +89,7 @@ func _setup_online() -> void:
 
 	_hud = load("res://scenes/ui/hud.tscn").instantiate()
 	add_child(_hud)
+	_setup_profiler()
 
 func _on_welcome(welcome: Dictionary) -> void:
 	_my_player_id = welcome.get("playerId", "")
@@ -369,3 +375,11 @@ func _print_content_summary() -> void:
 		_content.minions.size(), _content.towers.size(), _content.maps.size(),
 		_content.waves.size(), _content.styles.size(),
 	])
+
+func _setup_profiler() -> void:
+	if not _profile:
+		return
+	_profiler = ProfilerOverlay.new()
+	add_child(_profiler)
+	if _online and _client != null:
+		_profiler.set_client(_client)

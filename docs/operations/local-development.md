@@ -57,6 +57,10 @@ Run multiple clients to see shared authoritative state. Headless end-to-end chec
 godot --headless --path moba-game-client --script res://tests/online_client_test.gd -- --host=127.0.0.1 --port=7777
 ```
 
+Add `--profile` to any client run to overlay FPS/draw calls/memory/network bytes
+(`moba-game-client/scripts/ui/profiler_overlay.gd`). Android export preset is at
+`moba-game-client/export_presets.cfg`.
+
 The client keeps a copy of the shared DSL under `moba-game-client/content/` (Godot's
 `res://` does not traverse symlinks outside the project). Re-sync after DSL edits:
 

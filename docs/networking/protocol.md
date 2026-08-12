@@ -30,7 +30,7 @@ Intent example:
 | type      | fields | description |
 |-----------|--------|-------------|
 | `welcome` | `playerId`, `heroId`, `tickRate`, `team` | confirms join, tells client its hero |
-| `snapshot`| `tick`, `entities[]`, `gold`, `xp`, `level`, `victory` | full authoritative world state |
+| `snapshot`| `tick`, `gold`, `xp`, `level`, `victory`, `full`, `removed[]`, `entities[]` | authoritative world state |
 | `error`   | `message` | invalid intent / join failure |
 
 Snapshot entity shape:
@@ -39,11 +39,23 @@ Snapshot entity shape:
 {"id":"h1","type":"hero","heroId":"hero_fire_mage","faction":"blue","team":0,"x":-22.0,"z":-22.0,"hp":550,"maxHp":550,"mana":350,"maxMana":350,"level":1}
 ```
 
-Snapshot example:
+Snapshot example (full):
 
 ```json
-{"type":"snapshot","tick":123,"gold":180,"xp":55,"level":2,"victory":-1,"entities":[{...},{...}]}
+{"type":"snapshot","tick":123,"gold":180,"xp":55,"level":2,"victory":-1,"full":true,"removed":[],"entities":[{...},{...}]}
 ```
+
+## Delta snapshots (bandwidth optimization)
+
+After the first full snapshot, the server sends **deltas**:
+- `"full":false` — `entities[]` holds only changed/new entities; `removed[]` lists
+  ids that disappeared (e.g. slain minions)
+- every `FullSnapshotInterval` broadcasts (default 30) and on each join a full
+  snapshot is sent for resync
+- the client updates only listed entities on a delta and freezes the rest, versus
+  replacing the world on a full snapshot
+
+A settled world's delta is ~98% smaller than a full snapshot.
 
 `victory` is `-1` while playing, else the winning team (0 or 1).
 

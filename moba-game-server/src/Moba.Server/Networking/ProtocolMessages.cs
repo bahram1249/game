@@ -39,6 +39,8 @@ public sealed record SnapshotMessage(
     int Xp,
     int Level,
     int Victory,
-    IReadOnlyList<EntitySnapshot> Entities);
+    bool IsFull,
+    IReadOnlyList<EntitySnapshot> Entities,
+    IReadOnlyList<string> Removed);
 
 public sealed record ErrorMessage(string Message);

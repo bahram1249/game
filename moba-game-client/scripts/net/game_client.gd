@@ -17,6 +17,9 @@ var team := 0
 var is_connected := false
 var _last_seq := 0
 
+var bytes_sent := 0
+var bytes_received := 0
+
 var _tcp: StreamPeerTCP
 var _buffer := PackedByteArray()
 var _tick := 0.0
@@ -69,6 +72,7 @@ func _read_available() -> void:
 		if data[0] != OK:
 			_handle_disconnect()
 			return
+		bytes_received += data[1].size()
 		_buffer.append_array(data[1])
 		_process_buffer()
 
@@ -135,6 +139,7 @@ func send_buy(item_id: String) -> void:
 
 func _send_line(text: String) -> void:
 	var payload := (text + "\n").to_utf8_buffer()
+	bytes_sent += payload.size()
 	var err := _tcp.put_data(payload)
 	if err != OK:
 		_handle_disconnect()

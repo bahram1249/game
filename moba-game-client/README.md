@@ -2,12 +2,14 @@
 
 Godot 4.x / GDScript client for the 5v5 MOBA. Android first, iOS-ready.
 
-Status: **Phase 1→5 scaffold** — offline vertical slice + authoritative multiplayer +
-5-hero roster. Offline: choose any of **5 heroes** (mage/tank/fighter/assassin/
-marksman) each with exactly Q/W/E/R loaded from the shared DSL, movement, basic
-attack, cooldowns/mana, AoE/line/projectile abilities, plus minions in waves on
-three lanes, towers, bases, gold/XP, shop/items. **Online: connects to the dedicated
-server, sends input intents, renders server snapshots, 5v5 hero assignment.**
+Status: **Phase 1→6 scaffold** — offline vertical slice + authoritative multiplayer +
+5-hero roster + mobile optimizations. Offline: choose any of **5 heroes**
+(mage/tank/fighter/assassin/marksman) each with exactly Q/W/E/R loaded from the
+shared DSL, movement, basic attack, cooldowns/mana, AoE/line/projectile abilities,
+plus minions in waves on three lanes, towers, bases, gold/XP, shop/items.
+**Online: TCP to the dedicated server with delta snapshots (~98% less bandwidth),
+input intents, snapshot rendering, 5v5 hero assignment. Mobile: profiler overlay,
+distance culling, Android export preset.**
 
 ## Requirements
 
@@ -39,12 +41,14 @@ scripts/
   entities/tower.gd    outer/inner/base tower: deterministic target rules
   entities/base.gd     team base: destruction -> victory
   net/game_client.gd   TCP client: connect, send intents, parse welcome/snapshots
-  net/snapshot_renderer.gd  spawn/update/interpolate entities from server snapshots
+  net/snapshot_renderer.gd  spawn/update/interpolate entities from snapshots (full+delta)
   ui/hud.gd            HUD logic
+  ui/profiler_overlay.gd  live FPS/draw-calls/memory/net overlay (--profile)
 tests/
   combat_smoke_test.gd headless combat+MOBA test (29 assertions)
   online_client_test.gd headless end-to-end test against a running server
   screenshot.gd        renders a frame to user://screenshot.png for visual check
+export_presets.cfg     Android export preset
 ```
 
 ## Run
@@ -87,6 +91,19 @@ and assigns distinct heroes automatically; a requested `--hero=` is honored when
 Offline hero selection: `godot --path moba-game-client -- --hero=hero_shadow_blade`.
 Reconnect logic: `scripts/net/game_client.gd`; rendering: `scripts/net/snapshot_renderer.gd`.
 
+## Profiling / mobile
+
+Add `--profile` to overlay live FPS, draw calls, memory, and (online) network bytes:
+
+```
+godot --path moba-game-client -- --online --port=7777 --profile
+```
+
+The client targets the Mobile renderer with ETC2/ASTC compression, capped shadow
+resolution and no MSAA (`project.godot` `[rendering]`). Snapshot renderer applies
+distance culling to minions/towers. `export_presets.cfg` provides the Android preset
+(arm64-v8a, min SDK 24).
+
 ## Tests
 
 Offline smoke:
@@ -127,4 +144,5 @@ See `docs/operations/local-development.md` and `docs/architecture/client.md`.
 - Phase 3: MOBA (done) — minions, lanes, towers, base, gold/XP, shop/items
 - Phase 4: multiplayer (done) — TCP client, intent sending, snapshot rendering
 - Phase 5: 5v5 vertical slice (done) — 5 heroes, server-side 5v5 assignment, all abilities
-- Phase 6: mobile — LOD, texture/draw-call and network optimization, profiling
+- Phase 6: mobile (done) — delta snapshots, profiler overlay, distance culling, Android preset
+- Phase 7: content factory — AI agent, Meshy prompt generator, asset validator, content CLI
