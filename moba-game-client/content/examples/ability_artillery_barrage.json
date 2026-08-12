@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "1.0",
+  "type": "ability",
+  "id": "ability_artillery_barrage",
+  "contentVersion": 1,
+  "abilitySlot": "r",
+  "targeting": "ground",
+  "range": 12,
+  "radius": 4,
+  "castTime": 0.5,
+  "cooldown": 50,
+  "cost": {
+    "resource": "mana",
+    "amount": 95
+  },
+  "effects": [
+    {
+      "type": "damage",
+      "damageType": "physical",
+      "base": 190,
+      "scaling": 1.2
+    },
+    {
+      "type": "slow",
+      "base": 0.35,
+      "duration": 2
+    }
+  ]
+}

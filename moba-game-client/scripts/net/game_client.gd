@@ -110,7 +110,10 @@ func _handle_disconnect() -> void:
 	disconnected.emit()
 
 func _send_join() -> void:
-	_send_line(JSON.stringify({ "type": "join", "name": "godot_player", "team": 0 }))
+	var join := { "type": "join", "name": "godot_player", "team": 0 }
+	if not hero_id.is_empty():
+		join["heroId"] = hero_id
+	_send_line(JSON.stringify(join))
 
 func send_intent(move: Vector2 = Vector2.ZERO, cast_slot: String = "", cast_target: Vector3 = Vector3.ZERO, attack_target: String = "", buy_item: String = "") -> void:
 	if not is_connected:

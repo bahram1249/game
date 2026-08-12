@@ -88,19 +88,72 @@ public class NetworkingTests
     public void Simulation_AddPlayer_AppliesHeroStats()
     {
         var sim = CreateSim(LoadContent());
-        var player = sim.AddPlayer("p1", "alice", 0);
+        var player = sim.AddPlayer("p1", "alice", 0, "hero_fire_mage");
 
-        Assert.Equal("hero_fire_mage", player.HeroId);
+        Assert.NotNull(player);
+        Assert.Equal("hero_fire_mage", player!.HeroId);
         Assert.Equal(550f, player.MaxHp);
         Assert.Equal(0, player.Team);
         Assert.Single(sim.Players);
     }
 
     [Fact]
+    public void Simulation_5v5_AssignsDistinctHeroesPerTeam()
+    {
+        var sim = CreateSim(LoadContent());
+        var heroIds = new HashSet<string>();
+
+        for (var i = 0; i < 5; i++)
+        {
+            var player = sim.AddPlayer($"b{i}", "blue", 0);
+            Assert.NotNull(player);
+            heroIds.Add(player!.HeroId);
+        }
+
+        Assert.Equal(5, heroIds.Count);
+        Assert.Equal(5, sim.PlayerCount);
+    }
+
+    [Fact]
+    public void Simulation_5v5_RejectsSixthPlayerOnTeam()
+    {
+        var sim = CreateSim(LoadContent());
+        for (var i = 0; i < 5; i++)
+        {
+            sim.AddPlayer($"b{i}", "blue", 0);
+        }
+
+        var sixth = sim.AddPlayer("b6", "blue", 0);
+
+        Assert.Null(sixth);
+        Assert.Equal(5, sim.PlayerCount);
+    }
+
+    [Fact]
+    public void Simulation_RequestedHero_IsHonored()
+    {
+        var sim = CreateSim(LoadContent());
+        var player = sim.AddPlayer("p1", "alice", 1, "hero_shadow_blade");
+
+        Assert.NotNull(player);
+        Assert.Equal("hero_shadow_blade", player!.HeroId);
+    }
+
+    [Fact]
+    public void Simulation_InvalidHero_FallsBackToAssigned()
+    {
+        var sim = CreateSim(LoadContent());
+        var player = sim.AddPlayer("p1", "alice", 0, "hero_nonexistent");
+
+        Assert.NotNull(player);
+        Assert.True(player!.HeroId.Length > 0);
+    }
+
+    [Fact]
     public void Simulation_MoveIntent_MovesHero()
     {
         var sim = CreateSim(LoadContent());
-        var player = sim.AddPlayer("p1", "alice", 0);
+        var player = sim.AddPlayer("p1", "alice", 0)!;
         var start = player.Position;
 
         sim.ApplyIntent("p1", 1, new IntentMove(1f, 0f), null, null, null);
@@ -113,7 +166,7 @@ public class NetworkingTests
     public void Simulation_StaleIntentSeq_IsIgnored()
     {
         var sim = CreateSim(LoadContent());
-        var player = sim.AddPlayer("p1", "alice", 0);
+        var player = sim.AddPlayer("p1", "alice", 0)!;
         var start = player.Position;
 
         sim.ApplyIntent("p1", 5, new IntentMove(1f, 0f), null, null, null);
@@ -127,7 +180,7 @@ public class NetworkingTests
     public void Simulation_MinionWaves_SpawnAfterFirstSpawnTime()
     {
         var sim = CreateSim(LoadContent());
-        var player = sim.AddPlayer("p1", "alice", 0);
+        sim.AddPlayer("p1", "alice", 0);
 
         for (var i = 0; i < 30 * 16; i++)
         {
@@ -153,8 +206,9 @@ public class NetworkingTests
     public void Simulation_BuyItem_GrantsStatsWithGold()
     {
         var sim = CreateSim(LoadContent());
-        var player = sim.AddPlayer("p1", "alice", 0);
-        player.Gold = 5000;
+        var player = sim.AddPlayer("p1", "alice", 0, "hero_fire_mage");
+        Assert.NotNull(player);
+        player!.Gold = 5000;
 
         sim.ApplyIntent("p1", 1, null, null, null, new IntentBuy("item_warblade"));
 
@@ -162,6 +216,51 @@ public class NetworkingTests
         Assert.Equal(5000 - 1300, player.Gold);
         Assert.Equal(550f, player.MaxHp);
         Assert.True(player.Attack > 0f);
+    }
+
+    [Fact]
+    public void Simulation_CastAbility_DamagesEnemiesInRadius()
+    {
+        var sim = CreateSim(LoadContent());
+        var caster = sim.AddPlayer("p1", "alice", 0, "hero_fire_mage")!;
+        caster.Mana = caster.MaxMana;
+        var target = sim.AddPlayer("p2", "bob", 1, "hero_iron_guardian")!;
+        target.Position = caster.Position + new SimVec(2, 0);
+        var before = target.Hp;
+
+        sim.ApplyIntent("p1", 1, null, new IntentCast("q", target.Position.X, target.Position.Z), null, null);
+
+        Assert.True(target.Hp < before, "ability damage applied to enemy in radius");
+    }
+
+    [Fact]
+    public void Simulation_CastAbility_CannotHitOwnTeam()
+    {
+        var sim = CreateSim(LoadContent());
+        var caster = sim.AddPlayer("p1", "alice", 0, "hero_fire_mage")!;
+        caster.Mana = caster.MaxMana;
+        var ally = sim.AddPlayer("p2", "bob", 0, "hero_iron_guardian")!;
+        ally.Position = caster.Position + new SimVec(2, 0);
+        var before = ally.Hp;
+
+        sim.ApplyIntent("p1", 1, null, new IntentCast("q", ally.Position.X, ally.Position.Z), null, null);
+
+        Assert.Equal(before, ally.Hp);
+    }
+
+    [Fact]
+    public void Simulation_CastAbility_AppliesStunStatus()
+    {
+        var sim = CreateSim(LoadContent());
+        var caster = sim.AddPlayer("p1", "alice", 0, "hero_iron_guardian")!;
+        caster.Mana = caster.MaxMana;
+        var target = sim.AddPlayer("p2", "bob", 1, "hero_fire_mage")!;
+        target.Position = caster.Position + new SimVec(2, 0);
+
+        sim.ApplyIntent("p1", 1, null, new IntentCast("e", target.Position.X, target.Position.Z), null, null);
+        var entity = sim.Entities.First(e => e.Id == "p2");
+
+        Assert.True(entity.HasStatus("stun"), "pulverize (E) applies stun");
     }
 
     [Fact]
@@ -178,7 +277,7 @@ public class NetworkingTests
         var reader = new StreamReader(stream, Encoding.UTF8);
         var writer = new StreamWriter(stream, Encoding.UTF8) { AutoFlush = true };
 
-        await writer.WriteLineAsync("{\"type\":\"join\",\"name\":\"bob\",\"team\":0}");
+        await writer.WriteLineAsync("{\"type\":\"join\",\"name\":\"bob\",\"team\":0,\"heroId\":\"hero_fire_mage\"}");
 
         var welcome = await reader.ReadLineAsync();
         Assert.Contains("\"type\":\"welcome\"", welcome);
@@ -195,6 +294,35 @@ public class NetworkingTests
         var snapshot = await ReadLineWithTimeout(reader, TimeSpan.FromSeconds(2));
         Assert.Contains("\"type\":\"snapshot\"", snapshot);
         Assert.Contains("\"heroId\":\"hero_fire_mage\"", snapshot);
+    }
+
+    [Fact]
+    public async Task TcpServer_RejectsJoinWhenTeamFull()
+    {
+        var registry = LoadContent();
+        var sim = CreateSim(registry);
+        using var server = new TcpGameServer(sim, registry, 0);
+        server.Start();
+
+        for (var i = 0; i < 5; i++)
+        {
+            using var c = new TcpClient();
+            await c.ConnectAsync("127.0.0.1", server.LocalPort);
+            var w = new StreamWriter(c.GetStream(), Encoding.UTF8) { AutoFlush = true };
+            await w.WriteLineAsync($"{{\"type\":\"join\",\"name\":\"b{i}\",\"team\":0}}");
+        }
+        await Task.Delay(100);
+
+        using var sixth = new TcpClient();
+        await sixth.ConnectAsync("127.0.0.1", server.LocalPort);
+        var sw = new StreamWriter(sixth.GetStream(), Encoding.UTF8) { AutoFlush = true };
+        var sr = new StreamReader(sixth.GetStream(), Encoding.UTF8);
+        await sw.WriteLineAsync("{\"type\":\"join\",\"name\":\"b6\",\"team\":0}");
+
+        var error = await ReadLineWithTimeout(sr, TimeSpan.FromSeconds(2));
+
+        Assert.Contains("\"type\":\"error\"", error);
+        Assert.Equal(5, sim.PlayerCount);
     }
 
     private static async Task<string> ReadLineWithTimeout(StreamReader reader, TimeSpan timeout)

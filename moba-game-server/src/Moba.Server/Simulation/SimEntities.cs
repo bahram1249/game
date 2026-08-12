@@ -14,6 +14,13 @@ public class SimEntity
     public float MagicResist { get; set; }
     public bool IsDead { get; set; }
     public string? LastDamagedBy { get; set; }
+    public Dictionary<string, float> Statuses { get; set; } = new();
+
+    public bool HasStatus(string type)
+    {
+        if (!Statuses.TryGetValue(type, out var remaining)) return false;
+        return remaining > 0f;
+    }
 
     public float TakeDamage(float amount, string damageType)
     {

@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "1.0",
+  "type": "hero",
+  "id": "hero_arcane_archer",
+  "contentVersion": 1,
+  "styleRef": "MOBA_FANTASY_V1",
+  "visualTemplateRef": "HERO_TEMPLATE_V1",
+  "role": "marksman",
+  "lane": "bottom",
+  "stats": {
+    "health": 620,
+    "mana": 360,
+    "attack": 58,
+    "armor": 20,
+    "magicResist": 16,
+    "moveSpeed": 5.0,
+    "attackRange": 6.5,
+    "attackInterval": 0.7
+  },
+  "abilities": [
+    "ability_piercing_shot",
+    "ability_net_shot",
+    "ability_rapid_fire",
+    "ability_artillery_barrage"
+  ],
+  "assets": {
+    "model": "assets/heroes/arcane_archer/model.glb",
+    "icon": "assets/heroes/arcane_archer/icon.webp"
+  }
+}

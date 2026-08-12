@@ -123,9 +123,17 @@ public sealed class MatchSimulation
         _ => "tower_outer_v1",
     };
 
-    public PlayerState AddPlayer(string playerId, string name, int team)
+    public const int MaxPlayersPerTeam = 5;
+
+    public PlayerState? AddPlayer(string playerId, string name, int team, string? requestedHeroId = null)
     {
-        var heroDef = _content.Heroes.Values.First();
+        if (team is < 0 or > 1) return null;
+        if (_players.Values.Count(p => p.Team == team) >= MaxPlayersPerTeam) return null;
+
+        var heroId = requestedHeroId is not null && _content.Heroes.ContainsKey(requestedHeroId)
+            ? requestedHeroId
+            : AssignHeroId(team);
+        var heroDef = _content.Heroes[heroId];
         var spawn = team == 0 ? new SimVec(-24, -24) : new SimVec(24, 24);
         var player = new PlayerState
         {
@@ -151,6 +159,21 @@ public sealed class MatchSimulation
             MagicResist = player.MagicResist,
         };
         return player;
+    }
+
+    private string AssignHeroId(int team)
+    {
+        var usedOnTeam = _players.Values.Where(p => p.Team == team).Select(p => p.HeroId).ToHashSet();
+        var heroIds = _content.Heroes.Keys.ToList();
+        foreach (var id in heroIds)
+        {
+            if (!usedOnTeam.Contains(id))
+            {
+                return id;
+            }
+        }
+
+        return heroIds[0];
     }
 
     public PlayerState? GetPlayer(string playerId) => _players.GetValueOrDefault(playerId);
@@ -187,13 +210,47 @@ public sealed class MatchSimulation
         foreach (var e in _entities.Values)
         {
             if (e.Type == "base" || e.IsDead || e.Team == player.Team) continue;
-            if (e.Position.DistanceSq(target) <= radius * radius)
+            var pos = e.Type == "hero" && _players.TryGetValue(e.Id, out var heroPlayer)
+                ? heroPlayer.Position
+                : e.Position;
+            if (pos.DistanceSq(target) > radius * radius) continue;
+            var applied = false;
+            foreach (var effect in ability.Effects)
             {
-                var damage = ability.Effects.Count > 0 ? (float)(ability.Effects[0].Base ?? 10f) : 10f;
-                e.TakeDamage(damage, "magic");
+                if (effect.Type == "damage")
+                {
+                    var amount = (float)(effect.Base ?? 10f) + (float)(effect.Scaling ?? 0f) * player.Attack;
+                    var damageType = effect.DamageType ?? "magic";
+                    e.TakeDamage(amount, damageType);
+                    applied = true;
+                }
+                else if (effect.Type is "slow" or "stun" or "root" or "silence" or "burn" or "mark" or "knockback" or "shield")
+                {
+                    ApplyStatus(e, effect.Type, (float)(effect.Duration ?? 0f));
+                    applied = true;
+                }
+            }
+            if (applied)
+            {
                 e.LastDamagedBy = player.PlayerId;
+                SyncHeroFromEntity(e);
             }
         }
+    }
+
+    private void SyncHeroFromEntity(SimEntity e)
+    {
+        if (_players.TryGetValue(e.Id, out var p))
+        {
+            p.Hp = e.Hp;
+            p.MaxHp = e.MaxHp;
+        }
+    }
+
+    private static void ApplyStatus(SimEntity e, string type, float duration)
+    {
+        if (duration <= 0f) return;
+        e.Statuses[type] = duration;
     }
 
     private AbilityDefinition? GetAbilityForSlot(string heroId, string slot)
@@ -217,11 +274,27 @@ public sealed class MatchSimulation
     {
         TickCount++;
         _matchTime += delta;
+        DecayStatuses(delta);
         UpdatePlayers(delta);
         SpawnWaves(delta);
         UpdateMinions(delta);
         UpdateTowers(delta);
         CheckVictory();
+    }
+
+    private void DecayStatuses(float delta)
+    {
+        foreach (var e in _entities.Values)
+        {
+            if (e.Statuses.Count == 0) continue;
+            var expired = new List<string>();
+            foreach (var kv in e.Statuses)
+            {
+                e.Statuses[kv.Key] = kv.Value - delta;
+                if (e.Statuses[kv.Key] <= 0f) expired.Add(kv.Key);
+            }
+            foreach (var key in expired) e.Statuses.Remove(key);
+        }
     }
 
     private void UpdatePlayers(float delta)
@@ -230,6 +303,10 @@ public sealed class MatchSimulation
         {
             if (player.IsDead) continue;
             var ent = _entities[player.PlayerId];
+            if (ent.HasStatus("stun") || ent.HasStatus("silence"))
+            {
+                continue;
+            }
             var move = player.PendingMove;
             if (move is not null)
             {
@@ -263,6 +340,7 @@ public sealed class MatchSimulation
                         player.AttackTimer = 0f;
                         var dealt = target.TakeDamage(player.Attack, "physical");
                         target.LastDamagedBy = player.PlayerId;
+                        SyncHeroFromEntity(target);
                         if (target.IsDead) HandleKill(target, player);
                     }
                 }

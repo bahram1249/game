@@ -1,6 +1,6 @@
 namespace Moba.Server.Networking;
 
-public sealed record JoinMessage(string Name, int Team);
+public sealed record JoinMessage(string Name, int Team, string? HeroId = null);
 
 public sealed record IntentMove(float X, float Z);
 

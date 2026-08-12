@@ -13,6 +13,7 @@ func _initialize() -> void:
 func _run() -> void:
 	_test_dummy_damage()
 	_test_hero_abilities()
+	_test_all_heroes()
 	_test_cooldown()
 	_test_projectile()
 	_test_respawn()
@@ -87,6 +88,26 @@ func _test_hero_abilities() -> void:
 	_check(def.get("cooldown", 0.0) > 0.0, "Q has cooldown")
 	root.remove_child(hero)
 	hero.queue_free()
+
+func _test_all_heroes() -> void:
+	print("-- all heroes load from content --")
+	var content := get_root().get_node_or_null("Content")
+	_check(content != null, "Content autoload present")
+	if content == null:
+		return
+	var hero_ids: Array = content.heroes.keys()
+	_check(hero_ids.size() == 5, "exactly 5 heroes defined")
+	for hero_id in hero_ids:
+		var hd: Dictionary = content.heroes[hero_id]
+		var abilities: Array = hd.get("abilities", [])
+		if abilities.size() != 4:
+			_check(false, "%s has exactly 4 abilities" % hero_id)
+		else:
+			var all_resolve := true
+			for ability_id in abilities:
+				if not content.abilities.has(ability_id):
+					all_resolve = false
+			_check(all_resolve, "%s ability references resolve" % hero_id)
 
 func _test_cooldown() -> void:
 	print("-- cooldown --")

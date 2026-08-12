@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "1.0",
+  "type": "ability",
+  "id": "ability_poison_dagger",
+  "contentVersion": 1,
+  "abilitySlot": "w",
+  "targeting": "unit",
+  "range": 5.5,
+  "castTime": 0.1,
+  "cooldown": 7,
+  "cost": {
+    "resource": "mana",
+    "amount": 35
+  },
+  "effects": [
+    {
+      "type": "damage",
+      "damageType": "true",
+      "base": 40,
+      "scaling": 0.3
+    },
+    {
+      "type": "burn",
+      "base": 20,
+      "duration": 4
+    }
+  ]
+}

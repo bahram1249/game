@@ -1,26 +1,36 @@
 # Heroes
 
 Each hero has one basic attack and exactly Q/W/E/R. Hero content is data-driven.
+See `content/schemas/hero.schema.json` and `content/examples/hero_*.json`.
 
-See `content/schemas/hero.schema.json` and `content/examples/hero_fire_mage.json`.
+## The 5 launch heroes
+
+| id                    | role      | lane     | profile                                   |
+| --------------------- | --------- | -------- | ----------------------------------------- |
+| `hero_fire_mage`      | mage      | mid      | ranged magic burst, AoE nuke + burn       |
+| `hero_iron_guardian`  | tank      | top      | high HP/armor, shield, stun, slow          |
+| `hero_blade_dancer`   | fighter   | top      | cleave, whirlwind, charge, blade storm     |
+| `hero_shadow_blade`   | assassin  | jungle   | dash, true-damage execute, poison, silence |
+| `hero_arcane_archer`  | marksman  | bottom   | long range, root, piercing shot, barrage   |
+
+Each hero exactly 4 abilities (Q/W/E/R) resolving to `content/examples/ability_*.json`.
 
 ## Hero fields
 
 - `role`: tank/fighter/assassin/mage/marksman/support
 - `lane`: top/mid/bottom/jungle/roam
 - `stats`: health, mana, attack, armor, magicResist, moveSpeed, attackRange, attackInterval
-- `abilities`: exactly 4 ability ids (Q/W/E/R)
-- `assets`: model + icon refs (visual truth only, never gameplay)
+- `abilities`: exactly 4 ability ids
+- `assets`: model + icon refs (visual truth only)
 
-## Example: hero_fire_mage
+## Multiplayer (Phase 5)
 
-- role mage, lane mid
-- 550 HP / 350 mana, 42 attack, 18 armor, 22 magic resist, 5 move speed
-- Q flame_burst (AoE nuke), W fire_wall (line + slow), E burning_orbit (self AoE + burn),
-  R meteor (big AoE + stun)
+The server assigns heroes 5v5:
+- max 5 players per team (`MatchSimulation.MaxPlayersPerTeam`)
+- players are auto-assigned distinct heroes within their team (no duplicates)
+- the `join` message may include an optional `heroId` request; invalid requests
+  fall back to auto-assignment
+- a full team rejects further joins with an `error`
 
-## Client handling (Phase 1→2 scaffold)
-
-`Hero` in the client loads stats + ability ids from the DSL, moves with WASD/click,
-basic-attacks a targeted unit when in range, and casts Q/W/E/R through the
-`AbilitySystem`. Adding a 6th hero requires content/data only — no engine code.
+Client: `--hero=<id>` picks a hero in offline mode; online mode sends the requested
+hero id in `join`. Adding a 6th hero requires content only — no engine code.

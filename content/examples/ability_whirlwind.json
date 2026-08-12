@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "1.0",
+  "type": "ability",
+  "id": "ability_whirlwind",
+  "contentVersion": 1,
+  "abilitySlot": "w",
+  "targeting": "self",
+  "radius": 2.5,
+  "castTime": 0.15,
+  "cooldown": 8,
+  "cost": {
+    "resource": "mana",
+    "amount": 45
+  },
+  "effects": [
+    {
+      "type": "damage",
+      "damageType": "physical",
+      "base": 60,
+      "scaling": 0.55
+    },
+    {
+      "type": "knockback",
+      "base": 2,
+      "duration": 0.3
+    }
+  ]
+}

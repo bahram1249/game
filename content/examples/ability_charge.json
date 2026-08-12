@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "1.0",
+  "type": "ability",
+  "id": "ability_charge",
+  "contentVersion": 1,
+  "abilitySlot": "e",
+  "targeting": "direction",
+  "range": 6,
+  "castTime": 0.1,
+  "cooldown": 10,
+  "cost": {
+    "resource": "mana",
+    "amount": 40
+  },
+  "effects": [
+    {
+      "type": "dash",
+      "base": 6,
+      "duration": 0.3
+    },
+    {
+      "type": "damage",
+      "damageType": "physical",
+      "base": 50,
+      "scaling": 0.4
+    }
+  ]
+}

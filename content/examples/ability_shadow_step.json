@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "1.0",
+  "type": "ability",
+  "id": "ability_shadow_step",
+  "contentVersion": 1,
+  "abilitySlot": "e",
+  "targeting": "direction",
+  "range": 5,
+  "castTime": 0.05,
+  "cooldown": 9,
+  "cost": {
+    "resource": "mana",
+    "amount": 40
+  },
+  "effects": [
+    {
+      "type": "dash",
+      "base": 5,
+      "duration": 0.2
+    },
+    {
+      "type": "silence",
+      "duration": 1.5
+    }
+  ]
+}

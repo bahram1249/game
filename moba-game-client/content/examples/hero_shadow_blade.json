@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "1.0",
+  "type": "hero",
+  "id": "hero_shadow_blade",
+  "contentVersion": 1,
+  "styleRef": "MOBA_FANTASY_V1",
+  "visualTemplateRef": "HERO_TEMPLATE_V1",
+  "role": "assassin",
+  "lane": "jungle",
+  "stats": {
+    "health": 560,
+    "mana": 340,
+    "attack": 55,
+    "armor": 18,
+    "magicResist": 18,
+    "moveSpeed": 5.6,
+    "attackRange": 1.6,
+    "attackInterval": 0.9
+  },
+  "abilities": [
+    "ability_shadow_strike",
+    "ability_poison_dagger",
+    "ability_shadow_step",
+    "ability_execute"
+  ],
+  "assets": {
+    "model": "assets/heroes/shadow_blade/model.glb",
+    "icon": "assets/heroes/shadow_blade/icon.webp"
+  }
+}

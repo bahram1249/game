@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "1.0",
+  "type": "hero",
+  "id": "hero_iron_guardian",
+  "contentVersion": 1,
+  "styleRef": "MOBA_FANTASY_V1",
+  "visualTemplateRef": "HERO_TEMPLATE_V1",
+  "role": "tank",
+  "lane": "top",
+  "stats": {
+    "health": 950,
+    "mana": 300,
+    "attack": 38,
+    "armor": 38,
+    "magicResist": 28,
+    "moveSpeed": 4.6,
+    "attackRange": 1.8,
+    "attackInterval": 1.1
+  },
+  "abilities": [
+    "ability_ground_slam",
+    "ability_iron_wall",
+    "ability_pulverize",
+    "ability_avalanche"
+  ],
+  "assets": {
+    "model": "assets/heroes/iron_guardian/model.glb",
+    "icon": "assets/heroes/iron_guardian/icon.webp"
+  }
+}

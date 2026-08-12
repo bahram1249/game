@@ -42,7 +42,8 @@ public static class Protocol
     {
         var name = node["name"]?.GetValue<string>() ?? "player";
         var team = node["team"]?.GetValue<int>() ?? 0;
-        return new ClientMessage(ClientMessageKind.Join, new JoinMessage(name, team), null);
+        var heroId = node["heroId"]?.GetValue<string>();
+        return new ClientMessage(ClientMessageKind.Join, new JoinMessage(name, team, heroId), null);
     }
 
     private static ClientMessage ParseIntent(JsonNode node)

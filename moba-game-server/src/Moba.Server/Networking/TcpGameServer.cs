@@ -76,7 +76,13 @@ public sealed class TcpGameServer : IDisposable
                         if (playerId is null)
                         {
                             playerId = $"p{++_joinSeq}";
-                            var player = _sim.AddPlayer(playerId, msg.Join!.Name, msg.Join.Team);
+                            var player = _sim.AddPlayer(playerId, msg.Join!.Name, msg.Join.Team, msg.Join.HeroId);
+                            if (player is null)
+                            {
+                                await writer.WriteLineAsync(Protocol.SerializeError("team is full"));
+                                playerId = null;
+                                continue;
+                            }
                             _connections[playerId] = new ClientConnection(playerId, client, writer);
                             await writer.WriteLineAsync(Protocol.SerializeWelcome(new WelcomeMessage(playerId, player.HeroId, GameLoop.DefaultTickRate, player.Team)));
                         }

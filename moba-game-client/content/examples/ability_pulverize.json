@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "1.0",
+  "type": "ability",
+  "id": "ability_pulverize",
+  "contentVersion": 1,
+  "abilitySlot": "e",
+  "targeting": "ground",
+  "range": 4,
+  "radius": 2.5,
+  "castTime": 0.35,
+  "cooldown": 9,
+  "cost": {
+    "resource": "mana",
+    "amount": 50
+  },
+  "effects": [
+    {
+      "type": "damage",
+      "damageType": "physical",
+      "base": 90,
+      "scaling": 0.7
+    },
+    {
+      "type": "stun",
+      "duration": 1
+    }
+  ]
+}

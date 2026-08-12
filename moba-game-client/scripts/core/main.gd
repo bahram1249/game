@@ -19,6 +19,7 @@ var _server_host := "127.0.0.1"
 var _server_port := 7777
 var _pending_move := Vector2.ZERO
 var _last_send := 0.0
+var _hero_override := "hero_fire_mage"
 
 func _ready() -> void:
 	_content = get_node("/root/Content")
@@ -37,6 +38,8 @@ func _parse_args() -> void:
 			_server_host = arg.trim_prefix("--host=")
 		elif arg.begins_with("--port="):
 			_server_port = int(arg.trim_prefix("--port="))
+		elif arg.begins_with("--hero="):
+			_hero_override = arg.trim_prefix("--hero=")
 
 func _setup_offline() -> void:
 	_ability_system = AbilitySystem.new()
@@ -71,6 +74,7 @@ func _setup_online() -> void:
 
 	_client = GameClient.new()
 	add_child(_client)
+	_client.hero_id = _hero_override if _content.heroes.has(_hero_override) else ""
 	_client.connect_to_server(_server_host, _server_port)
 	_client.welcome_received.connect(_on_welcome)
 	_client.snapshot_received.connect(_on_snapshot)
@@ -143,7 +147,7 @@ func _add_lane_marker(pos: Vector3, size: Vector3) -> void:
 func _spawn_hero() -> Node3D:
 	var hero := Hero.new()
 	hero.name = "Hero"
-	hero.hero_id = "hero_fire_mage"
+	hero.hero_id = _hero_override if _content.heroes.has(_hero_override) else "hero_fire_mage"
 	hero.faction = "blue"
 	hero.position = Vector3(-22, 0, -22)
 	_add_capsule(hero, Color(0.9, 0.4, 0.2))

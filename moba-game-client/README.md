@@ -2,11 +2,12 @@
 
 Godot 4.x / GDScript client for the 5v5 MOBA. Android first, iOS-ready.
 
-Status: **Phase 1→4 scaffold** — offline vertical slice + authoritative multiplayer.
-Offline: one hero (fire mage) with exactly Q/W/E/R loaded from the shared DSL, movement,
-basic attack, cooldowns/mana, AoE/line/projectile abilities, plus minions in waves on
+Status: **Phase 1→5 scaffold** — offline vertical slice + authoritative multiplayer +
+5-hero roster. Offline: choose any of **5 heroes** (mage/tank/fighter/assassin/
+marksman) each with exactly Q/W/E/R loaded from the shared DSL, movement, basic
+attack, cooldowns/mana, AoE/line/projectile abilities, plus minions in waves on
 three lanes, towers, bases, gold/XP, shop/items. **Online: connects to the dedicated
-server, sends input intents, renders server snapshots.**
+server, sends input intents, renders server snapshots, 5v5 hero assignment.**
 
 ## Requirements
 
@@ -76,13 +77,15 @@ live in `content/examples/map_classic_3_lane.json`.
 cd moba-game-server && dotnet run --project src/Moba.Server --port 7777
 
 # terminal 2: client
-godot --path moba-game-client -- --online --host=127.0.0.1 --port=7777
+godot --path moba-game-client -- --online --host=127.0.0.1 --port=7777 --hero=hero_fire_mage
 ```
 
 In online mode the client sends input intents (WASD move, Q/W/E/R cast, B buys the
 warblade) and renders the server's authoritative snapshots — the local simulation is
-disabled. Start more than one client to see shared state. Reconnect logic:
-`scripts/net/game_client.gd`; rendering: `scripts/net/snapshot_renderer.gd`.
+disabled. Start more than one client to see shared state. The server caps teams at 5
+and assigns distinct heroes automatically; a requested `--hero=` is honored when free.
+Offline hero selection: `godot --path moba-game-client -- --hero=hero_shadow_blade`.
+Reconnect logic: `scripts/net/game_client.gd`; rendering: `scripts/net/snapshot_renderer.gd`.
 
 ## Tests
 
@@ -123,5 +126,5 @@ See `docs/operations/local-development.md` and `docs/architecture/client.md`.
 - Phase 2: combat (done) — 4 abilities, resources, cooldowns, damage, death/respawn, UI
 - Phase 3: MOBA (done) — minions, lanes, towers, base, gold/XP, shop/items
 - Phase 4: multiplayer (done) — TCP client, intent sending, snapshot rendering
-- Phase 5: 5v5 vertical slice — full map + 5 heroes + real-time shared match
+- Phase 5: 5v5 vertical slice (done) — 5 heroes, server-side 5v5 assignment, all abilities
 - Phase 6: mobile — LOD, texture/draw-call and network optimization, profiling

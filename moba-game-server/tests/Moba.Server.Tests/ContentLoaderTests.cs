@@ -26,8 +26,8 @@ public class ContentLoaderTests
     {
         var registry = ContentLoader.Load(FindContentRoot());
 
-        Assert.Single(registry.Heroes);
-        Assert.Equal(4, registry.Abilities.Count);
+        Assert.Equal(5, registry.Heroes.Count);
+        Assert.Equal(20, registry.Abilities.Count);
         Assert.Equal(4, registry.Items.Count);
         Assert.Equal(3, registry.Minions.Count);
         Assert.Equal(3, registry.Towers.Count);

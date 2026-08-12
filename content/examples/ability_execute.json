@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "1.0",
+  "type": "ability",
+  "id": "ability_execute",
+  "contentVersion": 1,
+  "abilitySlot": "r",
+  "targeting": "unit",
+  "range": 4,
+  "castTime": 0.2,
+  "cooldown": 50,
+  "cost": {
+    "resource": "mana",
+    "amount": 80
+  },
+  "effects": [
+    {
+      "type": "damage",
+      "damageType": "true",
+      "base": 160,
+      "scaling": 1.3
+    },
+    {
+      "type": "mark",
+      "duration": 6
+    }
+  ]
+}

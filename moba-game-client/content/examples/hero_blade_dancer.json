@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "1.0",
+  "type": "hero",
+  "id": "hero_blade_dancer",
+  "contentVersion": 1,
+  "styleRef": "MOBA_FANTASY_V1",
+  "visualTemplateRef": "HERO_TEMPLATE_V1",
+  "role": "fighter",
+  "lane": "top",
+  "stats": {
+    "health": 720,
+    "mana": 320,
+    "attack": 48,
+    "armor": 26,
+    "magicResist": 20,
+    "moveSpeed": 5.1,
+    "attackRange": 2.0,
+    "attackInterval": 0.85
+  },
+  "abilities": [
+    "ability_cleave",
+    "ability_whirlwind",
+    "ability_charge",
+    "ability_blade_storm"
+  ],
+  "assets": {
+    "model": "assets/heroes/blade_dancer/model.glb",
+    "icon": "assets/heroes/blade_dancer/icon.webp"
+  }
+}

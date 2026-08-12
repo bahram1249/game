@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "1.0",
+  "type": "ability",
+  "id": "ability_shadow_strike",
+  "contentVersion": 1,
+  "abilitySlot": "q",
+  "targeting": "projectile",
+  "range": 8,
+  "radius": 0.5,
+  "castTime": 0.15,
+  "cooldown": 4,
+  "cost": {
+    "resource": "mana",
+    "amount": 30
+  },
+  "effects": [
+    {
+      "type": "damage",
+      "damageType": "physical",
+      "base": 70,
+      "scaling": 0.85
+    }
+  ]
+}

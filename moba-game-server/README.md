@@ -2,8 +2,9 @@
 
 Authoritative dedicated game server for the 5v5 MOBA. C# / .NET 10.
 
-Runs the full MOBA simulation (heroes, minions, towers, bases, gold/XP, shop,
-victory) at 30hz and serves it to clients over TCP with JSON-line snapshots.
+Runs the full MOBA simulation (5 heroes 5v5, minions, towers, bases, gold/XP, shop,
+abilities with status effects, victory) at 30hz and serves it to clients over TCP
+with JSON-line snapshots.
 
 ## Layout
 
@@ -47,7 +48,8 @@ buy). Server → client: `welcome`, `snapshot`, `error`. Full contract:
 
 The client sends intent only (`move`, `cast`, `attack`, `buy`). Damage, gold, XP,
 cooldowns, item ownership, kills, tower damage and victory are computed here and
-never trusted from the client. See `docs/networking/*`.
+never trusted from the client. Teams are capped at 5 with distinct hero assignment;
+the `join` message may request a `heroId`. See `docs/networking/*`.
 
 ## Docker
 
@@ -62,7 +64,7 @@ Container bundles `content/` under `/app/content`.
 
 ## Roadmap (next)
 
+- hero death/respawn and full basic-attack parity with client
 - deltas instead of full snapshots; compression
-- ability cooldowns/effects parity with client
 - rooms/matchmaking, persistence (PostgreSQL), Redis coordination
 - anti-cheat validation hardening
