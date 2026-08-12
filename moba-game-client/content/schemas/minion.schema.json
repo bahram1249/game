@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "type",
+    "id",
+    "minionType",
+    "styleRef",
+    "stats",
+    "assets"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "string"
+    },
+    "type": {
+      "const": "minion"
+    },
+    "id": {
+      "type": "string"
+    },
+    "minionType": {
+      "enum": [
+        "melee",
+        "ranged",
+        "siege"
+      ]
+    },
+    "styleRef": {
+      "type": "string"
+    },
+    "stats": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "number"
+      }
+    },
+    "assets": {
+      "type": "object",
+      "required": [
+        "model"
+      ],
+      "additionalProperties": {
+        "type": "string"
+      }
+    }
+  },
+  "additionalProperties": false
+}

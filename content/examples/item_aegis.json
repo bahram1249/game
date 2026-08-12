@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "1.0",
+  "type": "item",
+  "id": "item_aegis",
+  "contentVersion": 1,
+  "category": "defense",
+  "rarity": "rare",
+  "price": 1800,
+  "sellPrice": 1260,
+  "stats": {
+    "health": 350,
+    "armor": 40
+  },
+  "passive": {
+    "id": "aegis_ward",
+    "description": "Grants a small shield after 5s out of combat."
+  },
+  "active": null,
+  "buildsFrom": [],
+  "assets": {
+    "icon": "assets/items/aegis/icon.webp",
+    "model": null
+  }
+}

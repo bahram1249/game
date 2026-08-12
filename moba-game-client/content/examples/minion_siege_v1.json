@@ -1,0 +1,21 @@
+{
+  "schemaVersion": "1.0",
+  "type": "minion",
+  "id": "minion_siege_v1",
+  "contentVersion": 1,
+  "minionType": "siege",
+  "styleRef": "MOBA_FANTASY_V1",
+  "stats": {
+    "health": 900,
+    "attack": 55,
+    "armor": 12,
+    "moveSpeed": 2.6,
+    "attackRange": 7.0,
+    "attackInterval": 1.4,
+    "goldReward": 40,
+    "xpReward": 45
+  },
+  "assets": {
+    "model": "assets/minions/siege_v1/model.glb"
+  }
+}

@@ -2,10 +2,12 @@
 
 Godot 4.x / GDScript client for the 5v5 MOBA. Android first, iOS-ready.
 
-Status: **Phase 1→2 scaffold** — offline vertical slice with data-driven combat:
-one hero (fire mage) with exactly Q/W/E/R loaded from the shared DSL, movement,
-basic attack vs a training dummy, cooldowns, mana costs, AoE/line/projectile
-abilities, damage/status effects, respawn, and a minimal HUD.
+Status: **Phase 1→3 scaffold** — offline vertical slice with data-driven combat and
+MOBA systems: one hero (fire mage) with exactly Q/W/E/R loaded from the shared DSL,
+movement, basic attack, cooldowns/mana, AoE/line/projectile abilities, plus
+**minions (melee/ranged/siege) spawning in waves on three lanes, towers with
+deterministic target rules, team bases with victory, gold/XP economy, and a shop
+with buyable/sellable items** that modify hero stats.
 
 ## Requirements
 
@@ -22,18 +24,23 @@ autoload/
 content/               copy of the shared DSL (examples + style)
 scenes/
   main.tscn            main scene: camera + main.gd controller
-  ui/hud.tscn          HUD: HP/mana bars, Q/W/E/R cooldown buttons
+  ui/hud.tscn          HUD: HP/mana bars, Q/W/E/R cooldowns, gold/XP, inventory, shop
 scripts/
   core/unit.gd         base unit: stats, health/mana, damage calc, statuses
   core/health_bar.gd   3D billboard health bar
   core/ability_system.gd  data-driven casting: targeting, cooldowns, effects, projectiles
-  core/main.gd         scene controller: world blockout, hero/dummy spawn, click/input
+  core/main.gd         scene controller: world, lanes, towers/bases, spawner, economy, input
   core/moba_camera.gd  top-down follow camera
+  core/match_controller.gd  gold/XP economy, item inventory/buy/sell, victory
+  core/minion_spawner.gd    wave config: spawn time, interval, per-lane composition, scaling
   entities/hero.gd     player hero, stats+abilities from Content DSL
   entities/dummy.gd    training dummy: damage, death, respawn
+  entities/minion.gd   melee/ranged/siege minion: lane navigation, attacks, rewards
+  entities/tower.gd    outer/inner/base tower: deterministic target rules
+  entities/base.gd     team base: destruction -> victory
   ui/hud.gd            HUD logic
 tests/
-  combat_smoke_test.gd headless combat test (12 assertions)
+  combat_smoke_test.gd headless combat+MOBA test (29 assertions)
   screenshot.gd        renders a frame to user://screenshot.png for visual check
 ```
 
@@ -49,9 +56,16 @@ Controls:
 - Left-click ground: move
 - Q/W/E/R: cast ability toward the direction the hero faces (cooldowns on HUD)
 - Click ability buttons: cast toward hero facing
+- B: open/close shop; buy/sell items with gold (items modify hero stats)
+
+Minions auto-spawn in waves on top/mid/bottom lanes (blue vs red), march along the
+map DSL lane paths, and fight towers/bases. Killing a minion grants gold/XP. Destroy
+the enemy base to win.
 
 Abilities come entirely from `content/examples/ability_*.json`. Change cooldowns,
-costs, ranges or effects there and re-run — no engine code changes.
+costs, ranges or effects there and re-run — no engine code changes. Minion waves are
+configured in `content/examples/wave_classic_v1.json`; lane paths and tower sockets
+live in `content/examples/map_classic_3_lane.json`.
 
 ## Tests
 
@@ -59,7 +73,9 @@ costs, ranges or effects there and re-run — no engine code changes.
 godot --headless --path moba-game-client --script res://tests/combat_smoke_test.gd
 ```
 
-Prints PASS/FAIL per assertion and exits 0/1.
+Prints PASS/FAIL per assertion and exits 0/1. Covers abilities, cooldowns, projectiles,
+respawn, minion stats/scaling/rewards, tower targeting/damage, gold/XP economy, shop
+buy/sell, and victory detection.
 
 ## Content source of truth
 
@@ -79,7 +95,7 @@ See `docs/operations/local-development.md` and `docs/architecture/client.md`.
 ## Phase roadmap (client side)
 
 - Phase 1: offline slice (done) — blockout, camera, one hero, movement, basic attack
-- Phase 2: combat (in progress) — 4 abilities, resources, cooldowns, damage, death/respawn, UI
-- Phase 3: MOBA — minions, lanes, towers, base, gold/XP, shop/items
+- Phase 2: combat (done) — 4 abilities, resources, cooldowns, damage, death/respawn, UI
+- Phase 3: MOBA (done) — minions, lanes, towers, base, gold/XP, shop/items
 - Phase 4: multiplayer — connect to server, send intent, interpolate snapshots
 - Phase 6: mobile — LOD, texture/draw-call and network optimization, profiling

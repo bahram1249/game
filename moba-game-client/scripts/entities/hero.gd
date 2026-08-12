@@ -15,6 +15,7 @@ var abilities := []
 var ability_nodes := {}
 var display_name := "Hero"
 var faction := "blue"
+var is_dead := false
 
 var max_health := 100.0
 var health := 100.0
@@ -33,6 +34,7 @@ var target: Node3D = null
 
 var _content: Node
 var _health_bar: HealthBar
+var _base_stats := {}
 
 func _ready() -> void:
 	add_to_group("units")
@@ -52,17 +54,32 @@ func _setup_from_content() -> void:
 	role = hero_def.get("role", role)
 	lane = hero_def.get("lane", lane)
 	stats = hero_def.get("stats", {})
+	_base_stats = stats.duplicate()
 	abilities = hero_def.get("abilities", [])
+	_apply_stats()
+
+func _apply_stats() -> void:
 	max_health = float(stats.get("health", 100.0))
-	health = max_health
+	health = clampf(health, 0.0, max_health)
+	if health <= 0.0:
+		health = max_health
 	max_mana = float(stats.get("mana", 0.0))
-	mana = max_mana
+	mana = clampf(mana, 0.0, max_mana)
 	attack = float(stats.get("attack", 10.0))
 	armor = float(stats.get("armor", 0.0))
 	magic_resist = float(stats.get("magicResist", 0.0))
 	move_speed = float(stats.get("moveSpeed", 5.0))
 	_attack_range = float(stats.get("attackRange", 2.5))
 	_attack_interval = float(stats.get("attackInterval", 0.9))
+
+func reset_to_base_stats() -> void:
+	stats = _base_stats.duplicate()
+	_apply_stats()
+
+func apply_item_stats(item_stats: Dictionary) -> void:
+	for key in item_stats:
+		stats[key] = float(stats.get(key, 0.0)) + float(item_stats[key])
+	_apply_stats()
 
 func _setup_health_bar() -> void:
 	_health_bar = HealthBar.new()
@@ -114,6 +131,22 @@ func set_target(node: Node3D) -> void:
 func _on_health_changed(current: float, max_value: float) -> void:
 	if _health_bar != null:
 		_health_bar.set_values(current, max_value)
+
+func take_damage(amount: float, damage_type: String) -> float:
+	if is_dead or amount <= 0.0:
+		return 0.0
+	match damage_type:
+		"magic":
+			amount = amount * (100.0 / (100.0 + maxf(magic_resist, 0.0)))
+		"true":
+			pass
+		_:
+			amount = amount * (100.0 / (100.0 + maxf(armor, 0.0)))
+	health = clampf(health - amount, 0.0, max_health)
+	_on_health_changed(health, max_health)
+	if health <= 0.0:
+		is_dead = true
+	return amount
 
 func _on_mana_changed(current: float, max_value: float) -> void:
 	pass

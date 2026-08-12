@@ -1,0 +1,19 @@
+{
+  "schemaVersion": "1.0",
+  "type": "tower",
+  "id": "tower_inner_v1",
+  "contentVersion": 1,
+  "towerType": "inner",
+  "styleRef": "MOBA_FANTASY_V1",
+  "stats": {
+    "health": 3200,
+    "armor": 18,
+    "damage": 140,
+    "range": 8.5,
+    "attackInterval": 0.9,
+    "attackRange": 8.5
+  },
+  "assets": {
+    "model": "assets/towers/inner_v1/model.glb"
+  }
+}

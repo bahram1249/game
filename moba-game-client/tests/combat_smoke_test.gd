@@ -1,6 +1,7 @@
 extends SceneTree
 
 var failures := 0
+var _victory_team := -1
 
 func _init() -> void:
 	pass
@@ -15,6 +16,12 @@ func _run() -> void:
 	_test_cooldown()
 	_test_projectile()
 	_test_respawn()
+	_test_minion_stats()
+	_test_minion_damage_and_reward()
+	_test_tower_stats_and_damage()
+	_test_economy()
+	_test_shop()
+	_test_victory()
 
 	if failures == 0:
 		print("ALL TESTS PASSED")
@@ -40,6 +47,25 @@ func _make_hero() -> Hero:
 	hero.hero_id = "hero_fire_mage"
 	root.add_child(hero)
 	return hero
+
+func _make_minion(minion_id: String, faction: String) -> Minion:
+	var minion := Minion.new()
+	minion.minion_id = minion_id
+	minion.faction = faction
+	root.add_child(minion)
+	return minion
+
+func _make_tower(faction: String) -> Tower:
+	var tower := Tower.new()
+	tower.tower_id = "tower_outer_v1"
+	tower.faction = faction
+	root.add_child(tower)
+	return tower
+
+func _make_match() -> MatchController:
+	var match := MatchController.new()
+	root.add_child(match)
+	return match
 
 func _test_dummy_damage() -> void:
 	print("-- damage --")
@@ -111,3 +137,112 @@ func _test_respawn() -> void:
 	_check(not dummy.is_dead and dummy.health == dummy.max_health, "dummy respawns to full health")
 	root.remove_child(dummy)
 	dummy.queue_free()
+
+func _test_minion_stats() -> void:
+	print("-- minion stats from DSL --")
+	var melee := _make_minion("minion_melee_v1", "blue")
+	_check(melee.max_health > 0.0, "melee minion has health from DSL")
+	_check(melee.gold_reward > 0.0, "melee minion has gold reward")
+	var ranged := _make_minion("minion_ranged_v1", "blue")
+	_check(ranged.attack_range > melee.attack_range, "ranged minion has longer range than melee")
+	var siege := _make_minion("minion_siege_v1", "blue")
+	_check(siege.max_health > melee.max_health, "siege minion tankier than melee")
+	root.remove_child(melee)
+	root.remove_child(ranged)
+	root.remove_child(siege)
+	melee.queue_free()
+	ranged.queue_free()
+	siege.queue_free()
+
+func _test_minion_damage_and_reward() -> void:
+	print("-- minion damage + reward --")
+	var minion := _make_minion("minion_melee_v1", "blue")
+	var dummy := _make_dummy()
+	dummy.faction = "red"
+	dummy.position = minion.global_position + Vector3(1, 0, 0)
+	minion.lane_path = [minion.global_position, dummy.global_position]
+
+	var before := dummy.health
+	minion._acquire_target()
+	minion._current_target = dummy
+	minion._attack()
+	_check(dummy.health < before, "minion attacks enemy in range")
+
+	var base_health := minion.max_health
+	var base_attack := minion.attack
+	minion.apply_wave_scaling(3, 25.0, 3.0)
+	_check(is_equal_approx(minion.max_health, base_health + 75.0), "wave scaling adds health per wave")
+	_check(is_equal_approx(minion.attack, base_attack + 9.0), "wave scaling adds attack per wave")
+
+	var rewards: Dictionary = {}
+	minion.minion_died.connect(func(_m: Minion, g: float, x: float) -> void:
+		rewards["gold"] = g
+		rewards["xp"] = x)
+	minion.take_damage(999999.0, "true")
+	_check(is_dead_soon(minion), "minion dies")
+	_check(rewards.get("gold", 0.0) > 0.0, "minion death emits gold reward")
+	root.remove_child(minion)
+	root.remove_child(dummy)
+	minion.queue_free()
+	dummy.queue_free()
+
+func is_dead_soon(minion: Minion) -> bool:
+	return minion.is_dead
+
+func _test_tower_stats_and_damage() -> void:
+	print("-- tower stats + damage --")
+	var tower := _make_tower("blue")
+	_check(tower.max_health > 0.0, "tower has health from DSL")
+	_check(tower.attack > 0.0, "tower has attack from DSL")
+	var enemy := _make_minion("minion_melee_v1", "red")
+	enemy.position = tower.global_position + Vector3(2, 0, 0)
+	var before := enemy.health
+	tower._current_target = enemy
+	tower._attack()
+	_check(enemy.health < before, "tower damages enemy minion")
+	root.remove_child(tower)
+	root.remove_child(enemy)
+	tower.queue_free()
+	enemy.queue_free()
+
+func _test_economy() -> void:
+	print("-- economy --")
+	var mc := _make_match()
+	mc.grant_gold(100.0)
+	mc.grant_gold(50.0)
+	_check(mc.gold == 150, "gold accumulates")
+	mc.grant_xp(100.0)
+	_check(mc.level > 1, "level up from XP")
+	_check(mc.level == 2, "level 2 after 100 XP")
+	root.remove_child(mc)
+	mc.queue_free()
+
+func _test_shop() -> void:
+	print("-- shop --")
+	var mc := _make_match()
+	mc.grant_gold(5000.0)
+	var bought := mc.buy_item("item_warblade")
+	_check(bought, "can buy item with enough gold")
+	_check(mc.gold == 5000 - 1300, "gold deducted on purchase")
+	_check(mc.inventory.has("item_warblade"), "item added to inventory")
+	var second := mc.buy_item("item_aegis")
+	_check(second, "can buy second item")
+	_check(not mc.can_afford("item_ember_staff"), "cannot afford item above remaining gold")
+	var refund := mc.sell_item("item_warblade")
+	_check(refund, "sell succeeds")
+	_check(mc.gold == (5000 - 1300 - 1800 + 910), "selling refunds sell price")
+	_check(not mc.inventory.has("item_warblade"), "sold item removed from inventory")
+	root.remove_child(mc)
+	mc.queue_free()
+
+func _test_victory() -> void:
+	print("-- victory --")
+	var mc := _make_match()
+	mc.victory.connect(func(_team: int) -> void: _victory_team = _team)
+	mc.declare_victory(1)
+	_check(_victory_team == 1, "victory signal fires with winning team")
+	_check(mc.is_over, "match marked over")
+	mc.declare_victory(0)
+	_check(_victory_team == 1, "second victory ignored once over")
+	root.remove_child(mc)
+	mc.queue_free()

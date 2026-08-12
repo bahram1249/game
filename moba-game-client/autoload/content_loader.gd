@@ -8,6 +8,7 @@ var items := {}
 var minions := {}
 var towers := {}
 var maps := {}
+var waves := {}
 var styles := {}
 
 func _ready() -> void:
@@ -52,6 +53,8 @@ func _ingest(path: String) -> void:
 			towers[data.id] = data
 		"map":
 			maps[data.id] = data
+		"wave":
+			waves[data.id] = data
 		_:
 			if data.has("id") and data.has("version"):
 				styles[data.id] = data

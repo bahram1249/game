@@ -1,0 +1,21 @@
+{
+  "schemaVersion": "1.0",
+  "type": "item",
+  "id": "item_warblade",
+  "contentVersion": 1,
+  "category": "attack",
+  "rarity": "common",
+  "price": 1300,
+  "sellPrice": 910,
+  "stats": {
+    "attack": 35,
+    "attackSpeed": 0.15
+  },
+  "passive": null,
+  "active": null,
+  "buildsFrom": [],
+  "assets": {
+    "icon": "assets/items/warblade/icon.webp",
+    "model": null
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "type",
+    "id",
+    "styleRef",
+    "lanes",
+    "gameplay",
+    "assets"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "string"
+    },
+    "type": {
+      "const": "map"
+    },
+    "id": {
+      "type": "string"
+    },
+    "styleRef": {
+      "type": "string"
+    },
+    "lanes": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "enum": [
+          "top",
+          "mid",
+          "bottom"
+        ]
+      }
+    },
+    "gameplay": {
+      "type": "object",
+      "required": [
+        "spawnPoints",
+        "towerSockets",
+        "lanePaths",
+        "walkableAreas",
+        "visionZones"
+      ],
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
+    },
+    "assets": {
+      "type": "object",
+      "required": [
+        "environment"
+      ],
+      "additionalProperties": {
+        "type": "string"
+      }
+    }
+  },
+  "additionalProperties": false
+}

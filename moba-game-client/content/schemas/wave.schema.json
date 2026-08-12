@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "type",
+    "id",
+    "contentVersion",
+    "firstSpawnTime",
+    "interval",
+    "lanes"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "string"
+    },
+    "type": {
+      "const": "wave"
+    },
+    "id": {
+      "type": "string"
+    },
+    "contentVersion": {
+      "type": "integer"
+    },
+    "firstSpawnTime": {
+      "type": "number",
+      "minimum": 0
+    },
+    "interval": {
+      "type": "number",
+      "minimum": 0
+    },
+    "lanes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "lane",
+          "composition",
+          "scaling"
+        ],
+        "properties": {
+          "lane": {
+            "enum": [
+              "top",
+              "mid",
+              "bottom"
+            ]
+          },
+          "composition": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "scaling": {
+            "type": "object",
+            "required": [
+              "healthPerWave",
+              "attackPerWave"
+            ],
+            "properties": {
+              "healthPerWave": {
+                "type": "number",
+                "minimum": 0
+              },
+              "attackPerWave": {
+                "type": "number",
+                "minimum": 0
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

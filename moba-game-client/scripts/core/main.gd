@@ -4,24 +4,37 @@ var _hero: Node3D
 var _ability_system: Node
 var _hud: Node
 var _content: Node
+var _match: MatchController
+var _spawner: MinionSpawner
+var _map_def := {}
+
+var _lane_paths := {}
 
 func _ready() -> void:
 	_content = get_node("/root/Content")
 	_ability_system = AbilitySystem.new()
 	add_child(_ability_system)
 
-	_spawn_world()
+	_match = MatchController.new()
+	add_child(_match)
+	_match.team = 0
 
+	_spawn_world()
 	_hero = _spawn_hero()
-	_spawn_dummy()
+	_spawn_structures()
+
+	_spawner = MinionSpawner.new()
+	add_child(_spawner)
+	_setup_spawner()
 
 	_hud = load("res://scenes/ui/hud.tscn").instantiate()
 	add_child(_hud)
 	if _hud.has_method("bind"):
-		_hud.bind(_hero, _ability_system)
+		_hud.bind(_hero, _ability_system, _match)
 
-	if _content != null:
-		_print_content_summary()
+	_connect_hero()
+	_connect_structures()
+	_print_content_summary()
 
 func _spawn_world() -> void:
 	var ground := StaticBody3D.new()
@@ -63,20 +76,126 @@ func _spawn_hero() -> Node3D:
 	hero.name = "Hero"
 	hero.hero_id = "hero_fire_mage"
 	hero.faction = "blue"
-	hero.position = Vector3(-20, 0, -20)
+	hero.position = Vector3(-22, 0, -22)
 	_add_capsule(hero, Color(0.9, 0.4, 0.2))
 	_add_collision(hero)
 	add_child(hero)
 	return hero
 
-func _spawn_dummy() -> void:
-	var dummy := Dummy.new()
-	dummy.name = "Dummy"
-	dummy.position = Vector3(15, 0, 15)
-	dummy.faction = "red"
-	_add_capsule(dummy, Color(0.6, 0.6, 0.65))
-	_add_collision(dummy)
-	add_child(dummy)
+func _spawn_structures() -> void:
+	var map_def := _get_map_def()
+	_parse_map_data(map_def)
+	_spawn_towers()
+	_spawn_bases()
+
+func _get_map_def() -> Dictionary:
+	if _content == null:
+		return {}
+	if _content.maps.is_empty():
+		return {}
+	for id in _content.maps:
+		return _content.maps[id]
+	return {}
+
+func _parse_map_data(map_def: Dictionary) -> void:
+	_map_def = map_def
+	var gameplay: Dictionary = map_def.get("gameplay", {})
+	for lane_path_str in gameplay.get("lanePaths", []):
+		var parts := String(lane_path_str).split(":")
+		if parts.size() != 2:
+			continue
+		var lane_name := parts[0]
+		var coords := parts[1].split("|")
+		var path: Array[Vector3] = []
+		for coord in coords:
+			var xy := coord.split(",")
+			if xy.size() == 2:
+				path.append(Vector3(float(xy[0]), 0.0, float(xy[1])))
+		_lane_paths[lane_name] = path
+
+func _spawn_towers() -> void:
+	var gameplay: Dictionary = _map_def.get("gameplay", {})
+	for socket_str in gameplay.get("towerSockets", []):
+		var parts := String(socket_str).split(":")
+		if parts.size() != 2:
+			continue
+		var socket_name := parts[0]
+		var xy := parts[1].split(",")
+		if xy.size() != 2:
+			continue
+		var pos := Vector3(float(xy[0]), 0.0, float(xy[1]))
+		var faction := "blue" if socket_name.ends_with("_blue") else "red"
+		var tower_type := "base"
+		if socket_name.contains("inner"):
+			tower_type = "inner"
+		elif socket_name.contains("outer"):
+			tower_type = "outer"
+		_spawn_tower(socket_name, tower_type, faction, pos)
+
+func _spawn_tower(socket_name: String, tower_type: String, faction: String, pos: Vector3) -> void:
+	var tower := Tower.new()
+	tower.name = "Tower_%s" % socket_name
+	tower.tower_id = _tower_id_for_type(tower_type)
+	tower.faction = faction
+	tower.socket_name = socket_name
+	tower.position = pos
+	_add_box(tower, Vector3(2.0, 4.0, 2.0), Color(0.6, 0.5, 0.35) if faction == "blue" else Color(0.5, 0.3, 0.3))
+	add_child(tower)
+
+func _tower_id_for_type(tower_type: String) -> String:
+	match tower_type:
+		"inner": return "tower_inner_v1"
+		"base": return "tower_base_v1"
+		_: return "tower_outer_v1"
+
+func _spawn_bases() -> void:
+	var gameplay: Dictionary = _map_def.get("gameplay", {})
+	for spawn_str in gameplay.get("spawnPoints", []):
+		var parts := String(spawn_str).split(":")
+		if parts.size() != 2:
+			continue
+		var name := parts[0]
+		var xy := parts[1].split(",")
+		if xy.size() != 2:
+			continue
+		var pos := Vector3(float(xy[0]), 0.0, float(xy[1]))
+		var faction := "blue" if name.contains("blue") else "red"
+		var base := Base.new()
+		base.name = "Base_%s" % faction
+		base.faction = faction
+		base.team = 0 if faction == "blue" else 1
+		base.position = pos
+		_add_box(base, Vector3(4.0, 5.0, 4.0), Color(0.3, 0.4, 0.7) if faction == "blue" else Color(0.7, 0.3, 0.3))
+		add_child(base)
+
+func _setup_spawner() -> void:
+	if _content == null or _content.waves.is_empty():
+		return
+	for id in _content.waves:
+		_spawner.setup_from_wave(_content.waves[id], _lane_paths)
+		return
+
+func _connect_hero() -> void:
+	_spawner.minion_spawned.connect(func(minion: Minion) -> void:
+		minion.minion_died.connect(func(_m: Minion, gold: float, xp: float) -> void:
+			_match.grant_gold(gold)
+			_match.grant_xp(xp)))
+	_match.inventory_changed.connect(func(_items: Array) -> void:
+		_reapply_item_stats())
+
+func _reapply_item_stats() -> void:
+	if _hero == null or not _hero.has_method("reset_to_base_stats"):
+		return
+	_hero.reset_to_base_stats()
+	for item_id in _match.inventory:
+		_hero.apply_item_stats(_match.item_stats(item_id))
+
+func _connect_structures() -> void:
+	for node in get_tree().get_nodes_in_group("bases"):
+		var base := node as Base
+		if base != null:
+			base.base_destroyed.connect(func(destroyed: Base) -> void:
+				_match.declare_victory(1 - destroyed.team))
 
 func _add_capsule(node: Node3D, color: Color) -> void:
 	var mesh := MeshInstance3D.new()
@@ -88,6 +207,17 @@ func _add_capsule(node: Node3D, color: Color) -> void:
 	mat.albedo_color = color
 	mesh.material_override = mat
 	mesh.position.y = 0.9
+	node.add_child(mesh)
+
+func _add_box(node: Node3D, size: Vector3, color: Color) -> void:
+	var mesh := MeshInstance3D.new()
+	var box := BoxMesh.new()
+	box.size = size
+	mesh.mesh = box
+	var mat := StandardMaterial3D.new()
+	mat.albedo_color = color
+	mesh.material_override = mat
+	mesh.position.y = size.y * 0.5
 	node.add_child(mesh)
 
 func _add_collision(node: Node3D) -> void:
@@ -104,6 +234,13 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		_handle_click(event.position)
+	if event is InputEventKey and event.pressed and not event.echo:
+		if event.keycode == KEY_B:
+			_match.toggle_shop()
+		var slot: String = _key_to_slot(event.keycode)
+		if slot != "":
+			var target_pos := _hero.global_position + (-_hero.global_transform.basis.z * 8.0)
+			_ability_system.cast(_hero, slot, target_pos, null)
 
 func _handle_click(screen_pos: Vector2) -> void:
 	var camera := get_viewport().get_camera_3d()
@@ -137,13 +274,6 @@ func _raycast_ground(from: Vector3, dir: Vector3) -> Variant:
 	var plane := Plane(Vector3.UP, 0.0)
 	return plane.intersects_ray(from, dir)
 
-func _unhandled_key_input(event: InputEvent) -> void:
-	if event is InputEventKey and event.pressed and not event.echo:
-		var slot: String = _key_to_slot(event.keycode)
-		if slot != "" and _hero != null:
-			var target_pos := _hero.global_position + (-_hero.global_transform.basis.z * 8.0)
-			_ability_system.cast(_hero, slot, target_pos, null)
-
 func _key_to_slot(keycode: Key) -> String:
 	match keycode:
 		KEY_Q: return "q"
@@ -153,7 +283,8 @@ func _key_to_slot(keycode: Key) -> String:
 	return ""
 
 func _print_content_summary() -> void:
-	print("Content loaded: heroes=%d abilities=%d items=%d minions=%d towers=%d maps=%d styles=%d" % [
+	print("Content loaded: heroes=%d abilities=%d items=%d minions=%d towers=%d maps=%d waves=%d styles=%d" % [
 		_content.heroes.size(), _content.abilities.size(), _content.items.size(),
-		_content.minions.size(), _content.towers.size(), _content.maps.size(), _content.styles.size(),
+		_content.minions.size(), _content.towers.size(), _content.maps.size(),
+		_content.waves.size(), _content.styles.size(),
 	])

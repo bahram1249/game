@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "type",
+    "id",
+    "contentVersion",
+    "category",
+    "price",
+    "stats",
+    "assets"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "string"
+    },
+    "type": {
+      "const": "item"
+    },
+    "id": {
+      "type": "string"
+    },
+    "contentVersion": {
+      "type": "integer"
+    },
+    "category": {
+      "enum": [
+        "attack",
+        "defense",
+        "magic",
+        "movement",
+        "utility"
+      ]
+    },
+    "rarity": {
+      "enum": [
+        "common",
+        "rare",
+        "epic",
+        "legendary"
+      ]
+    },
+    "price": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "sellPrice": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "stats": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "number"
+      }
+    },
+    "passive": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "active": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "buildsFrom": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "assets": {
+      "type": "object",
+      "required": [
+        "icon"
+      ],
+      "additionalProperties": {
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    }
+  },
+  "additionalProperties": false
+}

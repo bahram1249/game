@@ -1,0 +1,21 @@
+{
+  "schemaVersion": "1.0",
+  "type": "minion",
+  "id": "minion_ranged_v1",
+  "contentVersion": 1,
+  "minionType": "ranged",
+  "styleRef": "MOBA_FANTASY_V1",
+  "stats": {
+    "health": 320,
+    "attack": 30,
+    "armor": 4,
+    "moveSpeed": 3.0,
+    "attackRange": 5.0,
+    "attackInterval": 1.0,
+    "goldReward": 22,
+    "xpReward": 30
+  },
+  "assets": {
+    "model": "assets/minions/ranged_v1/model.glb"
+  }
+}

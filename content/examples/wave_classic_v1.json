@@ -1,0 +1,55 @@
+{
+  "schemaVersion": "1.0",
+  "type": "wave",
+  "id": "wave_classic_v1",
+  "contentVersion": 1,
+  "firstSpawnTime": 15.0,
+  "interval": 30.0,
+  "lanes": [
+    {
+      "lane": "top",
+      "composition": [
+        "minion_melee_v1",
+        "minion_melee_v1",
+        "minion_melee_v1",
+        "minion_ranged_v1",
+        "minion_ranged_v1",
+        "minion_siege_v1"
+      ],
+      "scaling": {
+        "healthPerWave": 25.0,
+        "attackPerWave": 3.0
+      }
+    },
+    {
+      "lane": "mid",
+      "composition": [
+        "minion_melee_v1",
+        "minion_melee_v1",
+        "minion_melee_v1",
+        "minion_ranged_v1",
+        "minion_ranged_v1",
+        "minion_siege_v1"
+      ],
+      "scaling": {
+        "healthPerWave": 25.0,
+        "attackPerWave": 3.0
+      }
+    },
+    {
+      "lane": "bottom",
+      "composition": [
+        "minion_melee_v1",
+        "minion_melee_v1",
+        "minion_melee_v1",
+        "minion_ranged_v1",
+        "minion_ranged_v1",
+        "minion_siege_v1"
+      ],
+      "scaling": {
+        "healthPerWave": 25.0,
+        "attackPerWave": 3.0
+      }
+    }
+  ]
+}

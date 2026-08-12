@@ -2,7 +2,7 @@
   "schemaVersion": "1.0",
   "type": "map",
   "id": "map_classic_3_lane",
-  "contentVersion": 1,
+  "contentVersion": 2,
   "styleRef": "MOBA_FANTASY_V1",
   "lanes": [
     "top",
@@ -11,27 +11,27 @@
   ],
   "gameplay": {
     "spawnPoints": [
-      "team_blue_base",
-      "team_red_base"
+      "team_blue_base:-24,-24",
+      "team_red_base:24,24"
     ],
     "towerSockets": [
-      "top_outer_blue",
-      "top_inner_blue",
-      "top_inner_red",
-      "top_outer_red",
-      "mid_outer_blue",
-      "mid_inner_blue",
-      "mid_inner_red",
-      "mid_outer_red",
-      "bottom_outer_blue",
-      "bottom_inner_blue",
-      "bottom_inner_red",
-      "bottom_outer_red"
+      "top_outer_blue:-16,-16",
+      "top_inner_blue:-10,-10",
+      "top_inner_red:10,10",
+      "top_outer_red:16,16",
+      "mid_outer_blue:-16,0",
+      "mid_inner_blue:-10,0",
+      "mid_inner_red:10,0",
+      "mid_outer_red:16,0",
+      "bottom_outer_blue:0,-16",
+      "bottom_inner_blue:0,-10",
+      "bottom_inner_red:0,10",
+      "bottom_outer_red:0,16"
     ],
     "lanePaths": [
-      "top",
-      "mid",
-      "bottom"
+      "top:-24,-24|-16,-16|-10,-10|0,0|10,10|16,16|24,24",
+      "mid:-24,0|-16,0|-10,0|0,0|10,0|16,0|24,0",
+      "bottom:0,-24|0,-16|0,-10|0,0|0,10|0,16|0,24"
     ],
     "walkableAreas": [
       "base_blue",
@@ -44,6 +44,9 @@
       "towers",
       "bases",
       "jungle_camps"
+    ],
+    "waveRefs": [
+      "wave_classic_v1"
     ]
   },
   "assets": {

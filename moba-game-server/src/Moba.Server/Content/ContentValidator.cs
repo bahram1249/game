@@ -71,6 +71,31 @@ public static class ContentValidator
                     issues.Add(new ValidationIssue(map.Id, "map.gameplay", $"Map '{map.Id}' is missing gameplay key '{key}'."));
                 }
             }
+
+            if (map.Gameplay.TryGetValue("waveRefs", out var waveRefs))
+            {
+                foreach (var waveRef in waveRefs)
+                {
+                    if (!registry.Waves.ContainsKey(waveRef))
+                    {
+                        issues.Add(new ValidationIssue(map.Id, "map.waveRefs", $"Map '{map.Id}' references unknown wave '{waveRef}'."));
+                    }
+                }
+            }
+        }
+
+        foreach (var wave in registry.Waves.Values)
+        {
+            foreach (var lane in wave.Lanes)
+            {
+                foreach (var minionId in lane.Composition)
+                {
+                    if (!registry.Minions.ContainsKey(minionId))
+                    {
+                        issues.Add(new ValidationIssue(wave.Id, "wave.composition", $"Wave '{wave.Id}' ({lane.Lane}) references unknown minion '{minionId}'."));
+                    }
+                }
+            }
         }
 
         return issues;

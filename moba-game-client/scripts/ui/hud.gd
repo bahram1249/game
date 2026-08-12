@@ -4,6 +4,12 @@ class_name HUD
 @onready var health_bar: ProgressBar = %HealthBar
 @onready var mana_bar: ProgressBar = %ManaBar
 @onready var hero_label: Label = %HeroLabel
+@onready var gold_label: Label = %GoldLabel
+@onready var xp_label: Label = %XpLabel
+@onready var inventory_label: Label = %InventoryLabel
+@onready var shop_panel: PanelContainer = %ShopPanel
+@onready var item_list: VBoxContainer = %ItemList
+@onready var victory_label: Label = %VictoryLabel
 @onready var q_button: Button = %QButton
 @onready var w_button: Button = %WButton
 @onready var e_button: Button = %EButton
@@ -11,8 +17,8 @@ class_name HUD
 
 var _hero: Node3D = null
 var _ability_system: Node = null
+var _match: Node = null
 var _slot_buttons := {}
-var _slot_ability := {}
 
 func _ready() -> void:
 	_slot_buttons = {
@@ -21,12 +27,29 @@ func _ready() -> void:
 	for slot in _slot_buttons:
 		_slot_buttons[slot].pressed.connect(_on_ability_pressed.bind(slot))
 
-func bind(hero: Node3D, ability_system: Node) -> void:
+func bind(hero: Node3D, ability_system: Node, match: Node) -> void:
 	_hero = hero
 	_ability_system = ability_system
+	_match = match
 	hero_label.text = "Hero: %s" % hero.hero_id
 	_set_ability_labels()
 	_update_bars()
+	_update_economy()
+	_update_shop()
+	_update_inventory()
+	_setup_match_signals()
+
+func _setup_match_signals() -> void:
+	if _match == null:
+		return
+	_match.gold_changed.connect(func(_g: int) -> void: _update_economy())
+	_match.xp_changed.connect(func(_x: int, _l: int) -> void: _update_economy())
+	_match.inventory_changed.connect(func(_i: Array) -> void: _update_inventory())
+	_match.shop_toggled.connect(func(open: bool) -> void:
+		shop_panel.visible = open)
+	_match.victory.connect(func(team: int) -> void:
+		victory_label.visible = true
+		victory_label.text = "TEAM %d WINS" % (team + 1))
 
 func _set_ability_labels() -> void:
 	if _hero == null or not _hero.has_method("abilities"):
@@ -36,13 +59,11 @@ func _set_ability_labels() -> void:
 		var slot: String = ["q", "w", "e", "r"][i]
 		if slot not in _slot_buttons:
 			continue
-		var ability_id: String = abilities[i]
 		var def: Dictionary = _hero.get_ability_definition(slot)
 		var label: String = slot.to_upper()
 		if not def.is_empty():
 			label = "%s\n%.1fs" % [slot.to_upper(), float(def.get("cooldown", 0.0))]
 		_slot_buttons[slot].text = label
-		_slot_ability[slot] = ability_id
 
 func _process(_delta: float) -> void:
 	if _hero == null:
@@ -58,8 +79,49 @@ func _update_bars() -> void:
 	mana_bar.max_value = _hero.max_mana
 	mana_bar.value = _hero.mana
 
+func _update_economy() -> void:
+	if _match == null:
+		return
+	gold_label.text = "Gold: %d" % _match.gold
+	xp_label.text = "Level %d  XP: %d/%d" % [_match.level, _match.xp, _match.xp_to_next()]
+
+func _update_inventory() -> void:
+	if _match == null:
+		return
+	inventory_label.text = "Items: %s" % (", ".join(_match.inventory) if not _match.inventory.is_empty() else "none")
+
+func _update_shop() -> void:
+	if _match == null or not _match.has_method("get_shop_items"):
+		return
+	for child in item_list.get_children():
+		child.queue_free()
+	for item in _match.get_shop_items():
+		var row := HBoxContainer.new()
+		var info := Label.new()
+		var item_id: String = item.get("id", "?")
+		var price: int = item.get("price", 0)
+		info.text = "%s  (%d gold)" % [item_id, price]
+		row.add_child(info)
+		var buy := Button.new()
+		buy.text = "Buy"
+		buy.pressed.connect(_on_buy.bind(item_id))
+		row.add_child(buy)
+		var sell := Button.new()
+		sell.text = "Sell"
+		sell.pressed.connect(_on_sell.bind(item_id))
+		row.add_child(sell)
+		item_list.add_child(row)
+
+func _on_buy(item_id: String) -> void:
+	if _match != null:
+		_match.buy_item(item_id)
+
+func _on_sell(item_id: String) -> void:
+	if _match != null:
+		_match.sell_item(item_id)
+
 func _update_cooldowns() -> void:
-	if _ability_system == null:
+	if _ability_system == null or _hero == null:
 		return
 	for slot in _slot_buttons:
 		var remaining: float = _ability_system.cooldown_remaining(_hero, slot)

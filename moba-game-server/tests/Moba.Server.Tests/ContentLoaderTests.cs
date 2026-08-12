@@ -28,11 +28,12 @@ public class ContentLoaderTests
 
         Assert.Single(registry.Heroes);
         Assert.Equal(4, registry.Abilities.Count);
-        Assert.Single(registry.Items);
-        Assert.Single(registry.Minions);
-        Assert.Single(registry.Towers);
+        Assert.Equal(4, registry.Items.Count);
+        Assert.Equal(3, registry.Minions.Count);
+        Assert.Equal(3, registry.Towers.Count);
         Assert.Single(registry.Maps);
         Assert.Single(registry.Styles);
+        Assert.Single(registry.Waves);
     }
 
     [Fact]
@@ -44,6 +45,36 @@ public class ContentLoaderTests
         Assert.Equal(4, hero.Abilities.Count);
         Assert.Equal("mage", hero.Role);
         Assert.Equal("MOBA_FANTASY_V1", hero.StyleRef);
+    }
+
+    [Fact]
+    public void Load_Map_HasLanePathsAndWaveRefs()
+    {
+        var registry = ContentLoader.Load(FindContentRoot());
+
+        var map = registry.Maps["map_classic_3_lane"];
+        Assert.Equal(3, map.Lanes.Count);
+        Assert.True(map.Gameplay.ContainsKey("lanePaths"));
+        Assert.Equal(3, map.Gameplay["lanePaths"].Count);
+        Assert.Contains("wave_classic_v1", map.Gameplay["waveRefs"]);
+    }
+
+    [Fact]
+    public void Load_Wave_CompositionReferencesMinions()
+    {
+        var registry = ContentLoader.Load(FindContentRoot());
+
+        var wave = registry.Waves["wave_classic_v1"];
+        Assert.Equal(15.0, wave.FirstSpawnTime);
+        Assert.Equal(30.0, wave.Interval);
+        Assert.Equal(3, wave.Lanes.Count);
+        foreach (var lane in wave.Lanes)
+        {
+            foreach (var minionId in lane.Composition)
+            {
+                Assert.Contains(minionId, registry.Minions.Keys);
+            }
+        }
     }
 
     [Fact]

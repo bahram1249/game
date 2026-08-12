@@ -1,0 +1,20 @@
+{
+  "schemaVersion": "1.0",
+  "type": "item",
+  "id": "item_speed_boots",
+  "contentVersion": 1,
+  "category": "movement",
+  "rarity": "common",
+  "price": 900,
+  "sellPrice": 630,
+  "stats": {
+    "moveSpeed": 0.8
+  },
+  "passive": null,
+  "active": null,
+  "buildsFrom": [],
+  "assets": {
+    "icon": "assets/items/speed_boots/icon.webp",
+    "model": null
+  }
+}

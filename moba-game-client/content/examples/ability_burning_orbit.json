@@ -9,20 +9,20 @@
   "castTime": 0.15,
   "cooldown": 8,
   "cost": {
-    "resource": "mana",
-    "amount": 50
+	"resource": "mana",
+	"amount": 50
   },
   "effects": [
-    {
-      "type": "damage",
-      "damageType": "magic",
-      "base": 25,
-      "scaling": 0.25
-    },
-    {
-      "type": "burn",
-      "base": 12,
-      "duration": 4
-    }
+	{
+	  "type": "damage",
+	  "damageType": "magic",
+	  "base": 25,
+	  "scaling": 0.25
+	},
+	{
+	  "type": "burn",
+	  "base": 12,
+	  "duration": 4
+	}
   ]
 }

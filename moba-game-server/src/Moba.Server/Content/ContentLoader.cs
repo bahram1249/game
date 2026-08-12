@@ -12,6 +12,7 @@ public sealed class ContentRegistry
     public IReadOnlyDictionary<string, TowerDefinition> Towers => _towers;
     public IReadOnlyDictionary<string, MapDefinition> Maps => _maps;
     public IReadOnlyDictionary<string, StyleDefinition> Styles => _styles;
+    public IReadOnlyDictionary<string, WaveDefinition> Waves => _waves;
 
     private readonly Dictionary<string, HeroDefinition> _heroes = new();
     private readonly Dictionary<string, AbilityDefinition> _abilities = new();
@@ -20,6 +21,7 @@ public sealed class ContentRegistry
     private readonly Dictionary<string, TowerDefinition> _towers = new();
     private readonly Dictionary<string, MapDefinition> _maps = new();
     private readonly Dictionary<string, StyleDefinition> _styles = new();
+    private readonly Dictionary<string, WaveDefinition> _waves = new();
 
     public void AddHero(HeroDefinition def) => _heroes[def.Id] = def;
     public void AddAbility(AbilityDefinition def) => _abilities[def.Id] = def;
@@ -28,8 +30,9 @@ public sealed class ContentRegistry
     public void AddTower(TowerDefinition def) => _towers[def.Id] = def;
     public void AddMap(MapDefinition def) => _maps[def.Id] = def;
     public void AddStyle(StyleDefinition def) => _styles[def.Id] = def;
+    public void AddWave(WaveDefinition def) => _waves[def.Id] = def;
 
-    public int TotalCount => _heroes.Count + _abilities.Count + _items.Count + _minions.Count + _towers.Count + _maps.Count + _styles.Count;
+    public int TotalCount => _heroes.Count + _abilities.Count + _items.Count + _minions.Count + _towers.Count + _maps.Count + _styles.Count + _waves.Count;
 }
 
 public static class ContentLoader
@@ -79,6 +82,9 @@ public static class ContentLoader
                     break;
                 case "map":
                     registry.AddMap(root.Deserialize<MapDefinition>(Options)!);
+                    break;
+                case "wave":
+                    registry.AddWave(root.Deserialize<WaveDefinition>(Options)!);
                     break;
                 case null:
                     if (root.TryGetProperty("id", out _) && root.TryGetProperty("version", out _))

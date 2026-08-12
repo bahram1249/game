@@ -89,3 +89,23 @@ public sealed record StyleDefinition
     public required string Version { get; init; }
     public string? Status { get; init; }
 }
+
+public sealed record WaveLaneDefinition
+{
+    public required string Lane { get; init; }
+    public required IReadOnlyList<string> Composition { get; init; }
+    public required WaveScalingDefinition Scaling { get; init; }
+}
+
+public sealed record WaveScalingDefinition
+{
+    public required double HealthPerWave { get; init; }
+    public required double AttackPerWave { get; init; }
+}
+
+public sealed record WaveDefinition : ContentDefinition
+{
+    public required double FirstSpawnTime { get; init; }
+    public required double Interval { get; init; }
+    public required IReadOnlyList<WaveLaneDefinition> Lanes { get; init; }
+}

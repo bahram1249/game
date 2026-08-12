@@ -1,0 +1,19 @@
+{
+  "schemaVersion": "1.0",
+  "type": "tower",
+  "id": "tower_base_v1",
+  "contentVersion": 1,
+  "towerType": "base",
+  "styleRef": "MOBA_FANTASY_V1",
+  "stats": {
+    "health": 5000,
+    "armor": 22,
+    "damage": 180,
+    "range": 9.0,
+    "attackInterval": 1.0,
+    "attackRange": 9.0
+  },
+  "assets": {
+    "model": "assets/towers/base_v1/model.glb"
+  }
+}
