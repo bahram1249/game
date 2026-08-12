@@ -10,8 +10,35 @@ var _map_def := {}
 
 var _lane_paths := {}
 
+var _online := false
+var _client: GameClient
+var _renderer: SnapshotRenderer
+var _my_player_id := ""
+var _online_hero_id := ""
+var _server_host := "127.0.0.1"
+var _server_port := 7777
+var _pending_move := Vector2.ZERO
+var _last_send := 0.0
+
 func _ready() -> void:
 	_content = get_node("/root/Content")
+	_parse_args()
+
+	if _online:
+		_setup_online()
+	else:
+		_setup_offline()
+
+func _parse_args() -> void:
+	for arg in OS.get_cmdline_user_args():
+		if arg == "--online":
+			_online = true
+		elif arg.begins_with("--host="):
+			_server_host = arg.trim_prefix("--host=")
+		elif arg.begins_with("--port="):
+			_server_port = int(arg.trim_prefix("--port="))
+
+func _setup_offline() -> void:
 	_ability_system = AbilitySystem.new()
 	add_child(_ability_system)
 
@@ -35,6 +62,48 @@ func _ready() -> void:
 	_connect_hero()
 	_connect_structures()
 	_print_content_summary()
+
+func _setup_online() -> void:
+	print("[NET] connecting to %s:%d" % [_server_host, _server_port])
+	_renderer = SnapshotRenderer.new()
+	add_child(_renderer)
+	_renderer.bind_content(_content)
+
+	_client = GameClient.new()
+	add_child(_client)
+	_client.connect_to_server(_server_host, _server_port)
+	_client.welcome_received.connect(_on_welcome)
+	_client.snapshot_received.connect(_on_snapshot)
+	_client.connected.connect(func() -> void: print("[NET] connected"))
+
+	_spawn_world()
+
+	_hud = load("res://scenes/ui/hud.tscn").instantiate()
+	add_child(_hud)
+
+func _on_welcome(welcome: Dictionary) -> void:
+	_my_player_id = welcome.get("playerId", "")
+	_online_hero_id = welcome.get("heroId", "")
+	print("[NET] joined as %s hero=%s team=%d" % [_my_player_id, _online_hero_id, welcome.get("team", 0)])
+
+func _on_snapshot(snapshot: Dictionary) -> void:
+	if _renderer != null:
+		_renderer.apply_snapshot(snapshot)
+	if _hud != null and _hud.has_method("update_from_snapshot"):
+		_hud.update_from_snapshot(snapshot, _my_player_id)
+
+func _physics_process(delta: float) -> void:
+	if not _online or _client == null or not _client.is_connected:
+		return
+	_last_send += delta
+	if _last_send >= 1.0 / 20.0:
+		_last_send = 0.0
+		var input := Input.get_vector("move_left", "move_right", "move_forward", "move_back")
+		if input.length() > 1.0:
+			input = input.normalized()
+		if input != _pending_move:
+			_pending_move = input
+			_client.send_intent(input, "", Vector3.ZERO, "", "")
 
 func _spawn_world() -> void:
 	var ground := StaticBody3D.new()
@@ -230,17 +299,25 @@ func _add_collision(node: Node3D) -> void:
 	node.add_child(col)
 
 func _unhandled_input(event: InputEvent) -> void:
-	if _hero == null:
-		return
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		_handle_click(event.position)
 	if event is InputEventKey and event.pressed and not event.echo:
 		if event.keycode == KEY_B:
-			_match.toggle_shop()
+			if _online:
+				if _client != null:
+					_client.send_intent(Vector2.ZERO, "", Vector3.ZERO, "", "item_warblade")
+			else:
+				_match.toggle_shop()
 		var slot: String = _key_to_slot(event.keycode)
 		if slot != "":
-			var target_pos := _hero.global_position + (-_hero.global_transform.basis.z * 8.0)
-			_ability_system.cast(_hero, slot, target_pos, null)
+			if _online:
+				var target_pos := Vector3.ZERO
+				if _hero != null:
+					target_pos = _hero.global_position + (-_hero.global_transform.basis.z * 8.0)
+				_client.send_intent(Vector2.ZERO, slot, target_pos, "", "")
+			elif _hero != null and _ability_system != null:
+				var target_pos := _hero.global_position + (-_hero.global_transform.basis.z * 8.0)
+				_ability_system.cast(_hero, slot, target_pos, null)
 
 func _handle_click(screen_pos: Vector2) -> void:
 	var camera := get_viewport().get_camera_3d()

@@ -1,0 +1,475 @@
+using Moba.Server.Content;
+using Moba.Server.Networking;
+
+namespace Moba.Server.Simulation;
+
+public sealed class MatchSimulation
+{
+    public const float MapHalf = 28f;
+
+    private readonly ContentRegistry _content;
+    private readonly MapDefinition _map;
+    private readonly WaveDefinition _wave;
+
+    private readonly Dictionary<string, PlayerState> _players = new();
+    private readonly Dictionary<string, SimEntity> _entities = new();
+    private readonly Dictionary<string, List<SimVec>> _lanePaths = new();
+
+    private int _minionSeq;
+    private double _matchTime;
+    private double _waveElapsed;
+    private int _waveIndex;
+    public int VictoryTeam { get; private set; } = -1;
+    public long TickCount { get; private set; }
+
+    public MatchSimulation(ContentRegistry content)
+    {
+        _content = content;
+        _map = content.Maps.Values.First();
+        _wave = content.Waves.Values.First();
+        ParseLanePaths();
+        BuildStructures();
+    }
+
+    public IReadOnlyCollection<PlayerState> Players => _players.Values;
+    public IReadOnlyCollection<SimEntity> Entities => _entities.Values;
+    public int PlayerCount => _players.Count;
+
+    private void ParseLanePaths()
+    {
+        if (!_map.Gameplay.TryGetValue("lanePaths", out var laneStrs)) return;
+        foreach (var laneStr in laneStrs)
+        {
+            var parts = laneStr.Split(':');
+            if (parts.Length != 2) continue;
+            var path = new List<SimVec>();
+            foreach (var coord in parts[1].Split('|'))
+            {
+                var xy = coord.Split(',');
+                if (xy.Length == 2 && float.TryParse(xy[0], out var x) && float.TryParse(xy[1], out var z))
+                {
+                    path.Add(new SimVec(x, z));
+                }
+            }
+            _lanePaths[parts[0]] = path;
+        }
+    }
+
+    private void BuildStructures()
+    {
+        if (_map.Gameplay.TryGetValue("towerSockets", out var sockets))
+        {
+            foreach (var socket in sockets)
+            {
+                var parts = socket.Split(':');
+                if (parts.Length != 2) continue;
+                var xy = parts[1].Split(',');
+                if (xy.Length != 2 || !float.TryParse(xy[0], out var x) || !float.TryParse(xy[1], out var z)) continue;
+                var socketName = parts[0];
+                var faction = socketName.EndsWith("_blue") ? "blue" : "red";
+                var towerType = socketName.Contains("base") ? "base" : socketName.Contains("inner") ? "inner" : "outer";
+                var def = _content.Towers[TowerIdFor(towerType)];
+                var tower = new TowerState
+                {
+                    Id = $"tw_{socketName}",
+                    Type = "tower",
+                    TowerId = def.Id,
+                    SocketName = socketName,
+                    Faction = faction,
+                    Team = faction == "blue" ? 0 : 1,
+                    Position = new SimVec(x, z),
+                    MaxHp = GetFloat(def.Stats, "health", 2800f),
+                    Hp = GetFloat(def.Stats, "health", 2800f),
+                    Attack = GetFloat(def.Stats, "damage", 120f),
+                    Armor = GetFloat(def.Stats, "armor", 15f),
+                    MagicResist = 0f,
+                    Range = GetFloat(def.Stats, "range", 8f),
+                    AttackInterval = GetFloat(def.Stats, "attackInterval", 0.9f),
+                };
+                _entities[tower.Id] = tower;
+            }
+        }
+
+        if (_map.Gameplay.TryGetValue("spawnPoints", out var spawns))
+        {
+            foreach (var spawn in spawns)
+            {
+                var parts = spawn.Split(':');
+                if (parts.Length != 2) continue;
+                var xy = parts[1].Split(',');
+                if (xy.Length != 2 || !float.TryParse(xy[0], out var x) || !float.TryParse(xy[1], out var z)) continue;
+                var faction = parts[0].Contains("blue") ? "blue" : "red";
+                var baseEnt = new BaseState
+                {
+                    Id = $"base_{faction}",
+                    Type = "base",
+                    Faction = faction,
+                    Team = faction == "blue" ? 0 : 1,
+                    Position = new SimVec(x, z),
+                    MaxHp = 5000f,
+                    Hp = 5000f,
+                    Armor = 25f,
+                    MagicResist = 15f,
+                };
+                _entities[baseEnt.Id] = baseEnt;
+            }
+        }
+    }
+
+    private static string TowerIdFor(string type) => type switch
+    {
+        "inner" => "tower_inner_v1",
+        "base" => "tower_base_v1",
+        _ => "tower_outer_v1",
+    };
+
+    public PlayerState AddPlayer(string playerId, string name, int team)
+    {
+        var heroDef = _content.Heroes.Values.First();
+        var spawn = team == 0 ? new SimVec(-24, -24) : new SimVec(24, 24);
+        var player = new PlayerState
+        {
+            PlayerId = playerId,
+            Name = name,
+            HeroId = heroDef.Id,
+            Team = team,
+            Position = spawn,
+        };
+        player.ApplyStats(heroDef);
+        _players[playerId] = player;
+        _entities[playerId] = new SimEntity
+        {
+            Id = playerId,
+            Type = "hero",
+            Faction = team == 0 ? "blue" : "red",
+            Team = team,
+            Position = spawn,
+            MaxHp = player.MaxHp,
+            Hp = player.Hp,
+            Attack = player.Attack,
+            Armor = player.Armor,
+            MagicResist = player.MagicResist,
+        };
+        return player;
+    }
+
+    public PlayerState? GetPlayer(string playerId) => _players.GetValueOrDefault(playerId);
+
+    public void ApplyIntent(string playerId, long seq, IntentMove? move, IntentCast? cast, IntentAttack? attack, IntentBuy? buy)
+    {
+        var player = _players.GetValueOrDefault(playerId);
+        if (player is null) return;
+        if (seq < player.LastIntentSeq) return;
+        player.LastIntentSeq = seq;
+        if (move is not null) player.PendingMove = move;
+        if (attack is not null) player.TargetId = attack.TargetId;
+        if (buy is not null) BuyItem(player, buy.ItemId);
+        if (cast is not null) CastAbility(player, cast);
+    }
+
+    private void BuyItem(PlayerState player, string itemId)
+    {
+        if (player.Inventory.Count >= 6) return;
+        var item = _content.Items.GetValueOrDefault(itemId);
+        if (item is null || player.Gold < item.Price) return;
+        player.Gold -= item.Price;
+        player.Inventory.Add(itemId);
+        player.ApplyItemStats(item.Stats);
+    }
+
+    private void CastAbility(PlayerState player, IntentCast cast)
+    {
+        var ability = GetAbilityForSlot(player.HeroId, cast.Slot);
+        if (ability is null) return;
+        if (!SpendMana(player, ability.Cost)) return;
+        var target = new SimVec(cast.TargetX, cast.TargetZ);
+        var radius = ability.Radius ?? 1.5f;
+        foreach (var e in _entities.Values)
+        {
+            if (e.Type == "base" || e.IsDead || e.Team == player.Team) continue;
+            if (e.Position.DistanceSq(target) <= radius * radius)
+            {
+                var damage = ability.Effects.Count > 0 ? (float)(ability.Effects[0].Base ?? 10f) : 10f;
+                e.TakeDamage(damage, "magic");
+                e.LastDamagedBy = player.PlayerId;
+            }
+        }
+    }
+
+    private AbilityDefinition? GetAbilityForSlot(string heroId, string slot)
+    {
+        var hero = _content.Heroes.GetValueOrDefault(heroId);
+        if (hero is null) return null;
+        var idx = slot switch { "q" => 0, "w" => 1, "e" => 2, "r" => 3, _ => -1 };
+        if (idx < 0 || idx >= hero.Abilities.Count) return null;
+        return _content.Abilities.GetValueOrDefault(hero.Abilities[idx]);
+    }
+
+    private static bool SpendMana(PlayerState player, CostDefinition cost)
+    {
+        if (cost.Amount <= 0f) return true;
+        if (player.Mana < cost.Amount) return false;
+        player.Mana -= (float)cost.Amount;
+        return true;
+    }
+
+    public void Tick(float delta)
+    {
+        TickCount++;
+        _matchTime += delta;
+        UpdatePlayers(delta);
+        SpawnWaves(delta);
+        UpdateMinions(delta);
+        UpdateTowers(delta);
+        CheckVictory();
+    }
+
+    private void UpdatePlayers(float delta)
+    {
+        foreach (var player in _players.Values)
+        {
+            if (player.IsDead) continue;
+            var ent = _entities[player.PlayerId];
+            var move = player.PendingMove;
+            if (move is not null)
+            {
+                var dir = new SimVec(move.X, move.Z);
+                if (dir.X != 0f || dir.Z != 0f)
+                {
+                    dir = dir.Normalized();
+                    player.Position += dir * (player.MoveSpeed * delta);
+                    player.Position = ClampToMap(player.Position);
+                    player.TargetId = null;
+                }
+            }
+
+            if (player.TargetId is not null && _entities.TryGetValue(player.TargetId, out var target))
+            {
+                if (target.IsDead)
+                {
+                    player.TargetId = null;
+                }
+                else if (player.Position.Distance(target.Position) > player.AttackRange)
+                {
+                    var dir = player.Position.DirectionTo(target.Position);
+                    player.Position += dir * (player.MoveSpeed * delta);
+                    player.Position = ClampToMap(player.Position);
+                }
+                else
+                {
+                    player.AttackTimer += delta;
+                    if (player.AttackTimer >= player.AttackInterval)
+                    {
+                        player.AttackTimer = 0f;
+                        var dealt = target.TakeDamage(player.Attack, "physical");
+                        target.LastDamagedBy = player.PlayerId;
+                        if (target.IsDead) HandleKill(target, player);
+                    }
+                }
+            }
+
+            ent.Position = player.Position;
+            ent.Hp = player.Hp;
+            ent.MaxHp = player.MaxHp;
+        }
+    }
+
+    private void HandleKill(SimEntity target, PlayerState killer)
+    {
+        if (target.Type == "minion")
+        {
+            killer.Gold += (int)((MinionState)target).GoldReward;
+            killer.Xp += (int)((MinionState)target).XpReward;
+            MaybeLevelUp(killer);
+        }
+    }
+
+    private void MaybeLevelUp(PlayerState player)
+    {
+        while (player.Xp >= XpToNext(player.Level))
+        {
+            player.Xp -= XpToNext(player.Level);
+            player.Level++;
+            player.MaxHp += 40f;
+            player.Hp = player.MaxHp;
+        }
+    }
+
+    private static int XpToNext(int level) => 100 + 60 * (level - 1);
+
+    private void SpawnWaves(float delta)
+    {
+        _waveElapsed += delta;
+        if (_waveIndex == 0 && _waveElapsed < _wave.FirstSpawnTime) return;
+        if (_waveIndex > 0 && _waveElapsed < _wave.Interval) return;
+        _waveElapsed = 0f;
+
+        foreach (var lane in _wave.Lanes)
+        {
+            foreach (var minionId in lane.Composition)
+            {
+                SpawnMinion(minionId, lane.Lane, "blue");
+                SpawnMinion(minionId, lane.Lane, "red");
+            }
+        }
+        _waveIndex++;
+    }
+
+    private void SpawnMinion(string minionId, string laneName, string faction)
+    {
+        if (!_content.Minions.TryGetValue(minionId, out var def)) return;
+        var path = _lanePaths.GetValueOrDefault(laneName);
+        if (path is null || path.Count == 0) return;
+        var reversed = faction == "red" ? path.AsEnumerable().Reverse().ToList() : path;
+        var start = reversed.First();
+        var minion = new MinionState
+        {
+            Id = $"mn_{faction}_{laneName}_{++_minionSeq}",
+            Type = "minion",
+            MinionId = def.Id,
+            Faction = faction,
+            Team = faction == "blue" ? 0 : 1,
+            Position = start,
+            LanePath = reversed,
+            PathIndex = 0,
+            MaxHp = GetFloat(def.Stats, "health", 100f),
+            Hp = GetFloat(def.Stats, "health", 100f),
+            Attack = GetFloat(def.Stats, "attack", 10f),
+            Armor = GetFloat(def.Stats, "armor", 0f),
+            MagicResist = 0f,
+            AttackRange = GetFloat(def.Stats, "attackRange", 1.5f),
+            AttackInterval = GetFloat(def.Stats, "attackInterval", 1f),
+            GoldReward = GetFloat(def.Stats, "goldReward", 18f),
+            XpReward = GetFloat(def.Stats, "xpReward", 25f),
+        };
+        _entities[minion.Id] = minion;
+    }
+
+    private void UpdateMinions(float delta)
+    {
+        foreach (var minion in _entities.Values.OfType<MinionState>())
+        {
+            if (minion.IsDead) continue;
+            if (minion.TargetId is not null && _entities.TryGetValue(minion.TargetId, out var t))
+            {
+                if (t.IsDead || t.Type == "base")
+                {
+                    minion.TargetId = null;
+                }
+                else if (minion.Position.Distance(t.Position) <= minion.AttackRange)
+                {
+                    minion.AttackTimer += delta;
+                    if (minion.AttackTimer >= minion.AttackInterval)
+                    {
+                        minion.AttackTimer = 0f;
+                        t.TakeDamage(minion.Attack, "physical");
+                        t.LastDamagedBy = null;
+                        if (t.IsDead && t.Type == "minion")
+                        {
+                            _entities.Remove(t.Id);
+                        }
+                    }
+                    continue;
+                }
+            }
+
+            if (minion.TargetId is null)
+            {
+                minion.TargetId = FindNearestEnemy(minion, allowBase: false)?.Id;
+            }
+            if (minion.TargetId is null || !_entities.ContainsKey(minion.TargetId))
+            {
+                MoveAlongPath(minion, delta);
+            }
+        }
+    }
+
+    private void MoveAlongPath(MinionState minion, float delta)
+    {
+        if (minion.PathIndex >= minion.LanePath.Count) return;
+        var waypoint = minion.LanePath[minion.PathIndex];
+        if (minion.Position.Distance(waypoint) < 1f)
+        {
+            minion.PathIndex++;
+            if (minion.PathIndex >= minion.LanePath.Count) return;
+            waypoint = minion.LanePath[minion.PathIndex];
+        }
+        minion.Position += minion.Position.DirectionTo(waypoint) * (GetFloat(GetMinionStats(minion.MinionId), "moveSpeed", 3f) * delta);
+    }
+
+    private Dictionary<string, double> GetMinionStats(string minionId)
+    {
+        var stats = _content.Minions.GetValueOrDefault(minionId)?.Stats;
+        return stats is null ? new Dictionary<string, double>() : new Dictionary<string, double>(stats);
+    }
+
+    private void UpdateTowers(float delta)
+    {
+        foreach (var tower in _entities.Values.OfType<TowerState>())
+        {
+            if (tower.IsDead) continue;
+            var target = tower.TargetId is not null && _entities.TryGetValue(tower.TargetId, out var ct) && !ct.IsDead ? ct : null;
+            if (target is null || tower.Position.Distance(target.Position) > tower.Range)
+            {
+                tower.TargetId = FindNearestEnemy(tower, allowBase: false)?.Id;
+                if (tower.TargetId is not null) _entities.TryGetValue(tower.TargetId, out target);
+            }
+            if (target is null || tower.Position.Distance(target.Position) > tower.Range) continue;
+            tower.AttackTimer += delta;
+            if (tower.AttackTimer >= tower.AttackInterval)
+            {
+                tower.AttackTimer = 0f;
+                target.TakeDamage(tower.Attack, "physical");
+                if (target.IsDead && target.Type == "minion")
+                {
+                    _entities.Remove(target.Id);
+                }
+            }
+        }
+    }
+
+    private SimEntity? FindNearestEnemy(SimEntity self, bool allowBase)
+    {
+        SimEntity? best = null;
+        var bestDist = float.MaxValue;
+        foreach (var e in _entities.Values)
+        {
+            if (e.Id == self.Id || e.IsDead || e.Team == self.Team || e.Type == "hero") continue;
+            if (!allowBase && e.Type == "base") continue;
+            var d = self.Position.DistanceSq(e.Position);
+            if (d < bestDist)
+            {
+                bestDist = d;
+                best = e;
+            }
+        }
+        return best;
+    }
+
+    private void CheckVictory()
+    {
+        foreach (var baseEnt in _entities.Values.Where(e => e.Type == "base"))
+        {
+            if (baseEnt.IsDead)
+            {
+                VictoryTeam = 1 - baseEnt.Team;
+            }
+        }
+    }
+
+    public bool IsPlayerAlive(string playerId)
+    {
+        var p = _players.GetValueOrDefault(playerId);
+        return p is not null && !p.IsDead;
+    }
+
+    private static SimVec ClampToMap(SimVec v)
+    {
+        return new SimVec(MathF.Max(-MapHalf, MathF.Min(MapHalf, v.X)), MathF.Max(-MapHalf, MathF.Min(MapHalf, v.Z)));
+    }
+
+    private static float GetFloat(IReadOnlyDictionary<string, double> stats, string key, float fallback)
+    {
+        return stats.TryGetValue(key, out var v) ? (float)v : fallback;
+    }
+}

@@ -2,18 +2,17 @@
 
 Godot 4.x / GDScript client for the 5v5 MOBA. Android first, iOS-ready.
 
-Status: **Phase 1→3 scaffold** — offline vertical slice with data-driven combat and
-MOBA systems: one hero (fire mage) with exactly Q/W/E/R loaded from the shared DSL,
-movement, basic attack, cooldowns/mana, AoE/line/projectile abilities, plus
-**minions (melee/ranged/siege) spawning in waves on three lanes, towers with
-deterministic target rules, team bases with victory, gold/XP economy, and a shop
-with buyable/sellable items** that modify hero stats.
+Status: **Phase 1→4 scaffold** — offline vertical slice + authoritative multiplayer.
+Offline: one hero (fire mage) with exactly Q/W/E/R loaded from the shared DSL, movement,
+basic attack, cooldowns/mana, AoE/line/projectile abilities, plus minions in waves on
+three lanes, towers, bases, gold/XP, shop/items. **Online: connects to the dedicated
+server, sends input intents, renders server snapshots.**
 
 ## Requirements
 
 - Godot 4.7+ (tested with 4.7.1 stable)
-- No server required — this is the offline slice. The server is authoritative when
-  multiplayer lands.
+- Offline slice needs no server. Online mode needs `moba-game-server` running on
+  port 7777.
 
 ## Layout
 
@@ -38,9 +37,12 @@ scripts/
   entities/minion.gd   melee/ranged/siege minion: lane navigation, attacks, rewards
   entities/tower.gd    outer/inner/base tower: deterministic target rules
   entities/base.gd     team base: destruction -> victory
+  net/game_client.gd   TCP client: connect, send intents, parse welcome/snapshots
+  net/snapshot_renderer.gd  spawn/update/interpolate entities from server snapshots
   ui/hud.gd            HUD logic
 tests/
   combat_smoke_test.gd headless combat+MOBA test (29 assertions)
+  online_client_test.gd headless end-to-end test against a running server
   screenshot.gd        renders a frame to user://screenshot.png for visual check
 ```
 
@@ -67,15 +69,38 @@ costs, ranges or effects there and re-run — no engine code changes. Minion wav
 configured in `content/examples/wave_classic_v1.json`; lane paths and tower sockets
 live in `content/examples/map_classic_3_lane.json`.
 
+## Online mode
+
+```
+# terminal 1: server
+cd moba-game-server && dotnet run --project src/Moba.Server --port 7777
+
+# terminal 2: client
+godot --path moba-game-client -- --online --host=127.0.0.1 --port=7777
+```
+
+In online mode the client sends input intents (WASD move, Q/W/E/R cast, B buys the
+warblade) and renders the server's authoritative snapshots — the local simulation is
+disabled. Start more than one client to see shared state. Reconnect logic:
+`scripts/net/game_client.gd`; rendering: `scripts/net/snapshot_renderer.gd`.
+
 ## Tests
+
+Offline smoke:
 
 ```
 godot --headless --path moba-game-client --script res://tests/combat_smoke_test.gd
 ```
 
-Prints PASS/FAIL per assertion and exits 0/1. Covers abilities, cooldowns, projectiles,
-respawn, minion stats/scaling/rewards, tower targeting/damage, gold/XP economy, shop
-buy/sell, and victory detection.
+End-to-end (needs the server running):
+
+```
+godot --headless --path moba-game-client --script res://tests/online_client_test.gd -- --host=127.0.0.1 --port=7777
+```
+
+Prints PASS/FAIL per assertion and exits 0/1. Offline covers abilities, cooldowns,
+projectiles, respawn, minions, towers, economy, shop, victory. Online verifies the
+welcome + snapshot round-trip over TCP.
 
 ## Content source of truth
 
@@ -97,5 +122,6 @@ See `docs/operations/local-development.md` and `docs/architecture/client.md`.
 - Phase 1: offline slice (done) — blockout, camera, one hero, movement, basic attack
 - Phase 2: combat (done) — 4 abilities, resources, cooldowns, damage, death/respawn, UI
 - Phase 3: MOBA (done) — minions, lanes, towers, base, gold/XP, shop/items
-- Phase 4: multiplayer — connect to server, send intent, interpolate snapshots
+- Phase 4: multiplayer (done) — TCP client, intent sending, snapshot rendering
+- Phase 5: 5v5 vertical slice — full map + 5 heroes + real-time shared match
 - Phase 6: mobile — LOD, texture/draw-call and network optimization, profiling

@@ -135,6 +135,24 @@ func _update_cooldowns() -> void:
 			if not def.is_empty():
 				button.text = "%s\n%.1fs" % [slot.to_upper(), float(def.get("cooldown", 0.0))]
 
+func update_from_snapshot(snapshot: Dictionary, my_player_id: String) -> void:
+	gold_label.text = "Gold: %d" % int(snapshot.get("gold", 0))
+	xp_label.text = "Level %d  XP: %d" % [int(snapshot.get("level", 1)), int(snapshot.get("xp", 0))]
+	hero_label.text = "Online  (%s)" % my_player_id
+
+	for e in snapshot.get("entities", []):
+		if e.get("id", "") == my_player_id:
+			health_bar.max_value = e.get("maxHp", 1.0)
+			health_bar.value = e.get("hp", 0.0)
+			mana_bar.max_value = e.get("maxMana", 1.0)
+			mana_bar.value = e.get("mana", 0.0)
+			return
+
+	var victory := int(snapshot.get("victory", -1))
+	if victory >= 0:
+		victory_label.visible = true
+		victory_label.text = "TEAM %d WINS" % (victory + 1)
+
 func _on_ability_pressed(slot: String) -> void:
 	if _hero == null or _ability_system == null:
 		return

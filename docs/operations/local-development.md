@@ -29,22 +29,32 @@ consume it:
 cd moba-game-server
 dotnet build Moba.slnx
 dotnet test Moba.slnx
-dotnet run --project src/Moba.Server
+dotnet run --project src/Moba.Server --port 7777
 ```
 
-The server exits non-zero if content validation fails. Run a Docker build from the
-repo root: `docker build -f moba-game-server/Dockerfile -t moba-server .`
+The server exits non-zero if content validation fails, then listens on `0.0.0.0:7777`.
+Run a Docker build from the repo root: `docker build -f moba-game-server/Dockerfile -t moba-server .`
 
 ## Client
 
-Open `moba-game-client/project.godot` in Godot 4.7+ and press Play.
+Open `moba-game-client/project.godot` in Godot 4.7+ and press Play for the offline slice.
 
-Controls: WASD to move, left-click a unit to basic-attack, left-click ground to move,
-Q/W/E/R to cast abilities. Headless combat test:
+Controls (offline): WASD move, left-click unit to attack / ground to move, Q/W/E/R cast,
+B shop.
+
+### Multiplayer
+
+Start the server, then:
 
 ```
-cd moba-game-client
-godot --headless --path . --script res://tests/combat_smoke_test.gd
+godot --path moba-game-client -- --online --host=127.0.0.1 --port=7777
+```
+
+Run multiple clients to see shared authoritative state. Headless end-to-end check
+(server must be running):
+
+```
+godot --headless --path moba-game-client --script res://tests/online_client_test.gd -- --host=127.0.0.1 --port=7777
 ```
 
 The client keeps a copy of the shared DSL under `moba-game-client/content/` (Godot's
@@ -54,8 +64,6 @@ The client keeps a copy of the shared DSL under `moba-game-client/content/` (God
 rsync -a --delete content/examples/ moba-game-client/content/examples/
 rsync -a --delete content/style/ moba-game-client/content/style/
 ```
-
-No server is required for the Phase 1→2 offline slice.
 
 ## Database / cache
 

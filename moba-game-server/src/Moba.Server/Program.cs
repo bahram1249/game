@@ -1,7 +1,9 @@
 ﻿using System.Reflection;
 using Moba.Server.Content;
+using Moba.Server.Networking;
 using Moba.Server.Simulation;
 
+var port = ParsePort(args);
 var contentRoot = FindContentRoot();
 var registry = ContentLoader.Load(contentRoot);
 
@@ -12,7 +14,7 @@ foreach (var issue in issues)
 }
 
 Console.WriteLine($"Content loaded from {contentRoot}");
-Console.WriteLine($"  heroes={registry.Heroes.Count} abilities={registry.Abilities.Count} items={registry.Items.Count} minions={registry.Minions.Count} towers={registry.Towers.Count} maps={registry.Maps.Count} styles={registry.Styles.Count}");
+Console.WriteLine($"  heroes={registry.Heroes.Count} abilities={registry.Abilities.Count} items={registry.Items.Count} minions={registry.Minions.Count} towers={registry.Towers.Count} maps={registry.Maps.Count} waves={registry.Waves.Count} styles={registry.Styles.Count}");
 Console.WriteLine($"  validation issues={issues.Count}");
 
 if (issues.Count > 0)
@@ -20,17 +22,43 @@ if (issues.Count > 0)
     return 1;
 }
 
+var sim = new MatchSimulation(registry);
+using var server = new TcpGameServer(sim, registry, port);
+server.Start();
+Console.WriteLine($"[NET] listening on 0.0.0.0:{server.LocalPort}");
+
 var loop = new GameLoop(GameLoop.DefaultTickRate, tick =>
 {
+    sim.Tick(1.0f / GameLoop.DefaultTickRate);
     if (tick % 10 == 0)
     {
-        Console.WriteLine($"[SIM] tick {tick} @ {GameLoop.DefaultTickRate}hz");
+        server.BroadcastSnapshot(tick);
+    }
+    if (tick % 300 == 0)
+    {
+        Console.WriteLine($"[SIM] tick {tick} @ {GameLoop.DefaultTickRate}hz players={sim.PlayerCount} entities={sim.Entities.Count} victory={sim.VictoryTeam}");
     }
 });
 
-loop.Run(TimeSpan.FromSeconds(1));
-Console.WriteLine("[SIM] loop complete");
+using var cts = new CancellationTokenSource();
+Console.CancelKeyPress += (_, e) =>
+{
+    e.Cancel = true;
+    cts.Cancel();
+};
+
+loop.Run(TimeSpan.FromHours(24), cts.Token);
+Console.WriteLine("[NET] shutting down");
 return 0;
+
+static int ParsePort(string[] args)
+{
+    if (args.Length >= 2 && args[0] == "--port" && int.TryParse(args[1], out var port))
+    {
+        return port;
+    }
+    return TcpGameServer.DefaultPort;
+}
 
 static string FindContentRoot()
 {

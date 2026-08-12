@@ -2,48 +2,52 @@
 
 Authoritative dedicated game server for the 5v5 MOBA. C# / .NET 10.
 
-This is the bootstrap scaffold. It does not yet simulate combat or multiplayer; it
-establishes the content pipeline and authoritative host contract.
+Runs the full MOBA simulation (heroes, minions, towers, bases, gold/XP, shop,
+victory) at 30hz and serves it to clients over TCP with JSON-line snapshots.
 
 ## Layout
 
 ```
 src/Moba.Server/
   Content/          DSL content models, loader, validator
-  Simulation/       fixed-timestep authoritative loop skeleton
-  Program.cs        entry point: load + validate content, run tick loop
+  Simulation/       authoritative match simulation (SimVec, PlayerState, SimEntities, MatchSimulation, GameLoop)
+  Networking/       protocol (JSON line messages), TcpGameServer
+  Program.cs        load + validate content, start server, run tick loop
 tests/Moba.Server.Tests/
-  ContentLoaderTests.cs
+  ContentLoaderTests.cs   content pipeline
+  NetworkingTests.cs      protocol, simulation, TCP integration (19 tests)
 ```
 
 Content is read from the shared `content/` directory at the repository root
 (it anchors on `content/style/STYLE_BIBLE_V1.json`), matching `moba-content`.
 
-## Build
+## Build / Test
 
 ```
 dotnet build Moba.slnx
-```
-
-## Test
-
-```
 dotnet test Moba.slnx
 ```
 
 ## Run
 
 ```
-dotnet run --project src/Moba.Server
+dotnet run --project src/Moba.Server --port 7777
 ```
 
-Exits non-zero if content validation fails, otherwise runs a short tick loop.
+Exits non-zero if content validation fails. Listens on `0.0.0.0:7777`, logs every
+~10s (players, entities, victory).
+
+## Protocol
+
+TCP, one JSON message per line. Client → server: `join`, `intent` (move/cast/attack/
+buy). Server → client: `welcome`, `snapshot`, `error`. Full contract:
+`docs/networking/protocol.md`.
 
 ## Authoritative model
 
-The client sends intent only (`move`, `cast_ability`, `attack`, `buy_item`).
-Damage, gold, XP, cooldowns, item ownership, kills, tower damage and victory are
-computed here and never trusted from the client. See `docs/networking/*`.
+The client sends intent only (`move`, `cast`, `attack`, `buy`). Damage, gold, XP,
+cooldowns, item ownership, kills, tower damage and victory are computed here and
+never trusted from the client. See `docs/networking/*`.
 
 ## Docker
 
@@ -51,12 +55,14 @@ Build from the repository root so the shared `content/` directory is available:
 
 ```
 docker build -f moba-game-server/Dockerfile -t moba-server .
+docker run -p 7777:7777 moba-server
 ```
 
 Container bundles `content/` under `/app/content`.
 
 ## Roadmap (next)
 
-- networking: accept intent messages, broadcast snapshots/deltas
-- simulation: health/resources, basic attacks, abilities/effects
-- MOBA: minion waves, lanes, towers, shop/items, gold/XP, victory
+- deltas instead of full snapshots; compression
+- ability cooldowns/effects parity with client
+- rooms/matchmaking, persistence (PostgreSQL), Redis coordination
+- anti-cheat validation hardening

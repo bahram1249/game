@@ -38,3 +38,33 @@ jobs:
         working-directory: moba-game-client
         run: |
           godot --headless --path . --script res://tests/combat_smoke_test.gd
+
+  e2e:
+    name: Multiplayer end-to-end (server + client)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+      - name: Install Godot
+        run: |
+          curl -sL https://github.com/godotengine/godot/releases/download/4.7.1-stable/Godot_v4.7.1-stable_linux.x86_64.zip -o godot.zip
+          unzip -q godot.zip
+          sudo mv Godot_v4.7.1-stable_linux.x86_64 /usr/local/bin/godot
+      - name: Sync content
+        run: |
+          rsync -a --delete content/examples/ moba-game-client/content/examples/
+          rsync -a --delete content/style/ moba-game-client/content/style/
+      - name: Start server
+        run: |
+          cd moba-game-server
+          dotnet run --project src/Moba.Server --port 7777 > server.log 2>&1 &
+          for i in $(seq 1 30); do
+            if (echo > /dev/tcp/127.0.0.1/7777) 2>/dev/null; then echo "server up"; break; fi
+            sleep 1
+          done
+      - name: Run headless client
+        working-directory: moba-game-client
+        run: |
+          godot --headless --path . --script res://tests/online_client_test.gd -- --host=127.0.0.1 --port=7777
