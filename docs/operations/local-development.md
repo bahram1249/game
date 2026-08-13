@@ -8,6 +8,7 @@ The project is organized as logical repositories inside this workspace.
 | --------------------- | ---------------- | ------------------------------------------- |
 | `moba-game-client/`   | Godot 4.x/GDScript| input, camera, rendering, VFX, audio, UI    |
 | `moba-game-server/`   | C#/.NET 10       | authoritative simulation, validation, economy|
+| `moba-tools/`         | C#/.NET 10       | content CLI: validate, prompts, assets, docs|
 | `content/`            | JSON DSL         | shared gameplay truth (moba-content)        |
 | `docs/`               | Markdown         | all project documentation                   |
 | `ai/`                 | JSON/Markdown    | AI content-factory agents and prompts       |
@@ -68,6 +69,20 @@ The client keeps a copy of the shared DSL under `moba-game-client/content/` (God
 rsync -a --delete content/examples/ moba-game-client/content/examples/
 rsync -a --delete content/style/ moba-game-client/content/style/
 ```
+
+## Tools
+
+```
+cd moba-tools
+dotnet test MobaTools.slnx
+dotnet run --project src/Moba.Tools -- validate
+dotnet run --project src/Moba.Tools -- prompts
+dotnet run --project src/Moba.Tools -- assets
+dotnet run --project src/Moba.Tools -- docs
+```
+
+`docs` regenerates `docs/gameplay/{heroes,abilities,items}.md` from content; run it
+after any DSL change so CI's docs-consistency gate stays green.
 
 ## Database / cache
 

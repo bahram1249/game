@@ -5,8 +5,9 @@ This package is a bootstrap specification and content contract, not a finished g
 
 ## Repositories
 
-- `moba-game-client/` — Godot 4.x/GDScript client (Phase 0/1 scaffold)
-- `moba-game-server/` — C#/.NET authoritative server (Phase 0/1 scaffold)
+- `moba-game-client/` — Godot 4.x/GDScript client
+- `moba-game-server/` — C#/.NET authoritative server
+- `moba-tools/` — content CLI: validate, Meshy prompts, asset checks, docs generation
 - `content/` — shared gameplay DSL (moba-content)
 - `docs/` — architecture, gameplay, art, networking, operations, AI
 - `ai/` — AI content-factory agents and prompts

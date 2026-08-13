@@ -20,6 +20,26 @@ jobs:
         working-directory: moba-game-server
         run: dotnet test Moba.slnx
 
+  tools:
+    name: Tools (moba-tools CLI)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+      - name: Build + test
+        working-directory: moba-tools
+        run: dotnet test MobaTools.slnx
+      - name: Validate content
+        working-directory: moba-tools
+        run: dotnet run --project src/Moba.Tools -- validate
+      - name: Regenerate docs + check clean
+        run: |
+          cd moba-tools && dotnet run --project src/Moba.Tools -- docs
+          cd ..
+          git diff --exit-code docs/gameplay/ || { echo "docs out of date - run 'moba-tools docs'"; exit 1; }
+
   client:
     name: Client (Godot headless)
     runs-on: ubuntu-latest
