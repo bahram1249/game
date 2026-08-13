@@ -6,10 +6,15 @@ namespace Moba.Server.Simulation;
 public sealed class MatchSimulation
 {
     public const float MapHalf = 28f;
+    public const float HeroRespawnDelay = 8f;
+    public const float DefaultMatchDuration = 600f;
+    public const int KillGoldReward = 250;
+    public const int KillXpReward = 150;
 
     private readonly ContentRegistry _content;
     private readonly MapDefinition _map;
     private readonly WaveDefinition _wave;
+    private readonly float _matchDuration;
 
     private readonly Dictionary<string, PlayerState> _players = new();
     private readonly Dictionary<string, SimEntity> _entities = new();
@@ -20,16 +25,21 @@ public sealed class MatchSimulation
     private double _waveElapsed;
     private int _waveIndex;
     public int VictoryTeam { get; private set; } = -1;
+    public string? VictoryReason { get; private set; }
     public long TickCount { get; private set; }
 
-    public MatchSimulation(ContentRegistry content)
+    public MatchSimulation(ContentRegistry content, float matchDuration = DefaultMatchDuration)
     {
         _content = content;
         _map = content.Maps.Values.First();
         _wave = content.Waves.Values.First();
+        _matchDuration = matchDuration > 0 ? matchDuration : DefaultMatchDuration;
         ParseLanePaths();
         BuildStructures();
     }
+
+    public double MatchTimeRemaining => Math.Max(0, _matchDuration - _matchTime);
+    public bool IsOver => VictoryTeam >= 0;
 
     public IReadOnlyCollection<PlayerState> Players => _players.Values;
     public IReadOnlyCollection<SimEntity> Entities => _entities.Values;
@@ -272,10 +282,12 @@ public sealed class MatchSimulation
 
     public void Tick(float delta)
     {
+        if (IsOver) return;
         TickCount++;
         _matchTime += delta;
         DecayStatuses(delta);
         UpdatePlayers(delta);
+        UpdateRespawns(delta);
         SpawnWaves(delta);
         UpdateMinions(delta);
         UpdateTowers(delta);
@@ -359,6 +371,49 @@ public sealed class MatchSimulation
             killer.Gold += (int)((MinionState)target).GoldReward;
             killer.Xp += (int)((MinionState)target).XpReward;
             MaybeLevelUp(killer);
+        }
+        else if (target.Type == "hero" && _players.TryGetValue(target.Id, out var victim))
+        {
+            killer.Gold += KillGoldReward;
+            killer.Xp += KillXpReward;
+            killer.Kills++;
+            victim.Deaths++;
+            MaybeLevelUp(killer);
+            victim.IsDead = true;
+            victim.RespawnTimer = HeroRespawnDelay;
+            victim.TargetId = null;
+            target.IsDead = true;
+        }
+    }
+
+    private void UpdateRespawns(float delta)
+    {
+        foreach (var player in _players.Values)
+        {
+            if (!player.IsDead) continue;
+            player.RespawnTimer -= delta;
+            if (player.RespawnTimer <= 0f)
+            {
+                RespawnPlayer(player);
+            }
+        }
+    }
+
+    private void RespawnPlayer(PlayerState player)
+    {
+        var spawn = player.Team == 0 ? new SimVec(-24, -24) : new SimVec(24, 24);
+        player.IsDead = false;
+        player.Position = spawn;
+        player.Hp = player.MaxHp;
+        player.Mana = player.MaxMana;
+        player.TargetId = null;
+        player.RespawnTimer = 0f;
+        if (_entities.TryGetValue(player.PlayerId, out var ent))
+        {
+            ent.Position = spawn;
+            ent.Hp = player.MaxHp;
+            ent.IsDead = false;
+            ent.Statuses.Clear();
         }
     }
 
@@ -531,8 +586,38 @@ public sealed class MatchSimulation
             if (baseEnt.IsDead)
             {
                 VictoryTeam = 1 - baseEnt.Team;
+                VictoryReason = "base_destroyed";
+                return;
             }
         }
+
+        if (MatchTimeRemaining <= 0)
+        {
+            var blue = StructureHealth(0);
+            var red = StructureHealth(1);
+            if (blue > red)
+            {
+                VictoryTeam = 0;
+                VictoryReason = "time_expired";
+            }
+            else if (red > blue)
+            {
+                VictoryTeam = 1;
+                VictoryReason = "time_expired";
+            }
+            else
+            {
+                VictoryTeam = 0;
+                VictoryReason = "time_expired";
+            }
+        }
+    }
+
+    private float StructureHealth(int team)
+    {
+        return _entities.Values
+            .Where(e => e.Type is "tower" or "base" && e.Team == team)
+            .Sum(e => e.Hp);
     }
 
     public bool IsPlayerAlive(string playerId)

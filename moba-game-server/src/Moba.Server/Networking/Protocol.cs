@@ -127,6 +127,8 @@ public static class Protocol
             ["xp"] = msg.Xp,
             ["level"] = msg.Level,
             ["victory"] = msg.Victory,
+            ["victoryReason"] = msg.VictoryReason,
+            ["matchTimeLeft"] = msg.MatchTimeLeft,
             ["full"] = msg.IsFull,
             ["removed"] = removed,
             ["entities"] = entities,

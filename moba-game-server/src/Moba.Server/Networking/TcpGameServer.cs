@@ -158,7 +158,7 @@ public sealed class TcpGameServer : IDisposable
         if (isFull)
         {
             conn.LastSent = current;
-            return Protocol.SerializeSnapshot(new SnapshotMessage(tick, 0, 0, 0, _sim.VictoryTeam, true, allEntities, Array.Empty<string>()));
+            return Protocol.SerializeSnapshot(new SnapshotMessage(tick, 0, 0, 0, _sim.VictoryTeam, _sim.VictoryReason ?? "", true, _sim.MatchTimeRemaining, allEntities, Array.Empty<string>()));
         }
 
         var delta = new List<EntitySnapshot>();
@@ -188,7 +188,7 @@ public sealed class TcpGameServer : IDisposable
         }
 
         conn.LastSent = current;
-        return Protocol.SerializeSnapshot(new SnapshotMessage(tick, 0, 0, 0, _sim.VictoryTeam, false, delta, removed));
+        return Protocol.SerializeSnapshot(new SnapshotMessage(tick, 0, 0, 0, _sim.VictoryTeam, _sim.VictoryReason ?? "", false, _sim.MatchTimeRemaining, delta, removed));
     }
 
     private static bool EntityChanged(EntitySnapshot a, EntitySnapshot b)

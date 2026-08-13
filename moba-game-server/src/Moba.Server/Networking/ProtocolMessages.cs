@@ -39,7 +39,9 @@ public sealed record SnapshotMessage(
     int Xp,
     int Level,
     int Victory,
+    string VictoryReason,
     bool IsFull,
+    double MatchTimeLeft,
     IReadOnlyList<EntitySnapshot> Entities,
     IReadOnlyList<string> Removed);
 

@@ -70,7 +70,7 @@ public class NetworkingTests
     [Fact]
     public void SerializeSnapshot_RoundTripsEntityCount()
     {
-        var snapshot = new SnapshotMessage(42, 100, 50, 2, -1, true, new[]
+        var snapshot = new SnapshotMessage(42, 100, 50, 2, -1, "base_destroyed", true, 600.0, new[]
         {
             new EntitySnapshot("p1", "hero", "hero_fire_mage", "blue", 0, -20f, -20f, 550f, 550f, 350f, 350f, 1),
             new EntitySnapshot("mn_1", "minion", "", "red", 1, 10f, 10f, 420f, 420f, 0f, 0f, 0),
@@ -261,6 +261,112 @@ public class NetworkingTests
         var entity = sim.Entities.First(e => e.Id == "p2");
 
         Assert.True(entity.HasStatus("stun"), "pulverize (E) applies stun");
+    }
+
+    [Fact]
+    public void Simulation_HeroDeath_SetsRespawnTimerAndIsDead()
+    {
+        var sim = CreateSim(LoadContent());
+        var attacker = sim.AddPlayer("p1", "alice", 0, "hero_shadow_blade")!;
+        var victim = sim.AddPlayer("p2", "bob", 1, "hero_fire_mage")!;
+        victim.Position = attacker.Position + new SimVec(2, 0);
+
+        sim.ApplyIntent("p1", 1, null, null, new IntentAttack("p2"), null);
+        for (var i = 0; i < 30 * 60; i++)
+        {
+            sim.Tick(1f / 30f);
+            if (victim.IsDead) break;
+        }
+
+        Assert.True(victim.IsDead, "victim should die");
+        Assert.True(victim.RespawnTimer > 0f, "respawn timer should be set");
+        Assert.Equal(1, victim.Deaths);
+    }
+
+    [Fact]
+    public void Simulation_KillGrantsGoldAndXpToAttacker()
+    {
+        var sim = CreateSim(LoadContent());
+        var attacker = sim.AddPlayer("p1", "alice", 0, "hero_shadow_blade")!;
+        var victim = sim.AddPlayer("p2", "bob", 1, "hero_fire_mage")!;
+        victim.Position = attacker.Position + new SimVec(2, 0);
+
+        sim.ApplyIntent("p1", 1, null, null, new IntentAttack("p2"), null);
+        for (var i = 0; i < 30 * 60; i++)
+        {
+            sim.Tick(1f / 30f);
+            if (victim.IsDead) break;
+        }
+
+        Assert.True(attacker.Gold >= 250, "attacker should earn kill gold");
+        Assert.Equal(1, attacker.Kills);
+    }
+
+    [Fact]
+    public void Simulation_HeroRespawnsAtBase()
+    {
+        var sim = CreateSim(LoadContent());
+        var attacker = sim.AddPlayer("p1", "alice", 0, "hero_shadow_blade")!;
+        var victim = sim.AddPlayer("p2", "bob", 1, "hero_fire_mage")!;
+        victim.Position = attacker.Position + new SimVec(2, 0);
+
+        sim.ApplyIntent("p1", 1, null, null, new IntentAttack("p2"), null);
+        var dead = false;
+        for (var i = 0; i < 30 * 60 && !dead; i++)
+        {
+            sim.Tick(1f / 30f);
+            dead = victim.IsDead;
+        }
+        Assert.True(dead, "victim should die");
+
+        for (var i = 0; i < 30 * 15; i++)
+        {
+            sim.Tick(1f / 30f);
+            if (!victim.IsDead) break;
+        }
+
+        Assert.False(victim.IsDead, "victim should respawn after delay");
+        Assert.Equal(victim.MaxHp, victim.Hp);
+        Assert.True(victim.Position.X > 20f, "respawned at red spawn (far from blue attacker)");
+    }
+
+    [Fact]
+    public void Simulation_MatchTimerExpiry_EndsMatch()
+    {
+        var sim = new MatchSimulation(LoadContent(), matchDuration: 5f);
+        sim.AddPlayer("p1", "alice", 0, "hero_fire_mage");
+
+        for (var i = 0; i < 30 * 10; i++)
+        {
+            sim.Tick(1f / 30f);
+            if (sim.IsOver) break;
+        }
+
+        Assert.True(sim.IsOver, "match should end after timer expiry");
+        Assert.Equal("time_expired", sim.VictoryReason);
+        Assert.True(sim.VictoryTeam is 0 or 1);
+    }
+
+    [Fact]
+    public void Simulation_AfterVictory_TicksStopAdvancing()
+    {
+        var sim = new MatchSimulation(LoadContent(), matchDuration: 3f);
+        sim.AddPlayer("p1", "alice", 0, "hero_fire_mage");
+
+        for (var i = 0; i < 30 * 10; i++)
+        {
+            sim.Tick(1f / 30f);
+            if (sim.IsOver) break;
+        }
+        var tickAtOver = sim.TickCount;
+
+        for (var i = 0; i < 30; i++)
+        {
+            sim.Tick(1f / 30f);
+        }
+
+        Assert.Equal(tickAtOver, sim.TickCount);
+        Assert.True(sim.MatchTimeRemaining <= 0);
     }
 
     [Fact]

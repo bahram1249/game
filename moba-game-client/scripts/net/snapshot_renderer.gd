@@ -98,9 +98,14 @@ func _set_visibility_culling(node: Node3D, distance: float) -> void:
 func _update_node(node: Node3D, e: Dictionary) -> void:
 	var hp := float(e.get("hp", 0.0))
 	var max_hp := float(e.get("maxHp", 1.0))
-	if node.has_method("take_damage") and node.is_in_group("units"):
-		pass
-	node.position = Vector3(e.get("x", 0.0), 0.0, e.get("z", 0.0))
+	var is_dead := hp <= 0.0
+
+	if is_dead:
+		node.visible = false
+	else:
+		node.visible = true
+		node.position = Vector3(e.get("x", 0.0), 0.0, e.get("z", 0.0))
+
 	if "hp" in node:
 		node.hp = hp
 	if "max_health" in node:

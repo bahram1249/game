@@ -30,7 +30,7 @@ Intent example:
 | type      | fields | description |
 |-----------|--------|-------------|
 | `welcome` | `playerId`, `heroId`, `tickRate`, `team` | confirms join, tells client its hero |
-| `snapshot`| `tick`, `gold`, `xp`, `level`, `victory`, `full`, `removed[]`, `entities[]` | authoritative world state |
+| `snapshot`| `tick`, `gold`, `xp`, `level`, `victory`, `victoryReason`, `matchTimeLeft`, `full`, `removed[]`, `entities[]` | authoritative world state |
 | `error`   | `message` | invalid intent / join failure |
 
 Snapshot entity shape:
@@ -42,8 +42,11 @@ Snapshot entity shape:
 Snapshot example (full):
 
 ```json
-{"type":"snapshot","tick":123,"gold":180,"xp":55,"level":2,"victory":-1,"full":true,"removed":[],"entities":[{...},{...}]}
+{"type":"snapshot","tick":123,"gold":180,"xp":55,"level":2,"victory":-1,"victoryReason":"","matchTimeLeft":593.6,"full":true,"removed":[],"entities":[{...},{...}]}
 ```
+
+`victory` is `-1` while playing, else the winning team (0 or 1); `victoryReason`
+is `base_destroyed` or `time_expired`. `matchTimeLeft` is the countdown in seconds.
 
 ## Delta snapshots (bandwidth optimization)
 
@@ -56,8 +59,6 @@ After the first full snapshot, the server sends **deltas**:
   replacing the world on a full snapshot
 
 A settled world's delta is ~98% smaller than a full snapshot.
-
-`victory` is `-1` while playing, else the winning team (0 or 1).
 
 ## Rules
 

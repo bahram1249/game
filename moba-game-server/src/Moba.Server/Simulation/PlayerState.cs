@@ -23,6 +23,9 @@ public sealed class PlayerState
     public int Gold { get; set; }
     public int Xp { get; set; }
     public int Level { get; set; } = 1;
+    public int Kills { get; set; }
+    public int Deaths { get; set; }
+    public double RespawnTimer { get; set; }
     public string? TargetId { get; set; }
     public double AttackTimer { get; set; }
     public bool IsDead { get; set; }

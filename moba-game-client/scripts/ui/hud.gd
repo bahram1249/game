@@ -6,6 +6,7 @@ class_name HUD
 @onready var hero_label: Label = %HeroLabel
 @onready var gold_label: Label = %GoldLabel
 @onready var xp_label: Label = %XpLabel
+@onready var match_timer: Label = %MatchTimer
 @onready var inventory_label: Label = %InventoryLabel
 @onready var shop_panel: PanelContainer = %ShopPanel
 @onready var item_list: VBoxContainer = %ItemList
@@ -140,18 +141,31 @@ func update_from_snapshot(snapshot: Dictionary, my_player_id: String) -> void:
 	xp_label.text = "Level %d  XP: %d" % [int(snapshot.get("level", 1)), int(snapshot.get("xp", 0))]
 	hero_label.text = "Online  (%s)" % my_player_id
 
+	var time_left := float(snapshot.get("matchTimeLeft", 600.0))
+	match_timer.text = _format_time(time_left)
+
 	for e in snapshot.get("entities", []):
 		if e.get("id", "") == my_player_id:
 			health_bar.max_value = e.get("maxHp", 1.0)
 			health_bar.value = e.get("hp", 0.0)
 			mana_bar.max_value = e.get("maxMana", 1.0)
 			mana_bar.value = e.get("mana", 0.0)
-			return
+			break
 
 	var victory := int(snapshot.get("victory", -1))
 	if victory >= 0:
+		var reason: String = snapshot.get("victoryReason", "base_destroyed")
 		victory_label.visible = true
-		victory_label.text = "TEAM %d WINS" % (victory + 1)
+		if reason == "time_expired":
+			victory_label.text = "TIME EXPIRED — TEAM %d WINS" % (victory + 1)
+		else:
+			victory_label.text = "TEAM %d WINS" % (victory + 1)
+
+func _format_time(seconds: float) -> String:
+	var s := int(ceil(seconds))
+	if s < 0:
+		s = 0
+	return "%d:%02d" % [s / 60, s % 60]
 
 func _on_ability_pressed(slot: String) -> void:
 	if _hero == null or _ability_system == null:
