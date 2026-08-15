@@ -38,7 +38,10 @@ func apply_snapshot(snapshot: Dictionary) -> void:
 func _get_or_spawn(e: Dictionary) -> Node3D:
 	var id: String = e.get("id", "")
 	if _entities.has(id):
-		return _entities[id]
+		var cached: Variant = _entities[id]
+		if cached != null and is_instance_valid(cached):
+			return cached
+		_entities.erase(id)
 	var node := _spawn(e)
 	_entities[id] = node
 	return node
@@ -60,12 +63,14 @@ func _spawn(e: Dictionary) -> Node3D:
 			if id == _my_player_id:
 				_hero_id = id
 			node = hero
+			_attach_model(node, hero_id, "hero", Color(0.9, 0.4, 0.2), Vector3(1.6, 1.8, 1.6))
 		"minion":
 			var minion := Minion.new()
 			minion.minion_id = hero_id
 			minion.faction = faction
 			minion.name = "Minion_%s" % id
 			node = minion
+			_attach_model(node, hero_id, "minion", Color(0.6, 0.6, 0.65), Vector3(1.0, 1.2, 1.0))
 			_set_visibility_culling(node, MINION_CULL_DISTANCE)
 		"tower":
 			var tower := Tower.new()
@@ -73,6 +78,7 @@ func _spawn(e: Dictionary) -> Node3D:
 			tower.faction = faction
 			tower.name = "Tower_%s" % id
 			node = tower
+			_attach_model(node, hero_id, "tower", Color(0.6, 0.5, 0.35), Vector3(2.0, 4.0, 2.0))
 			_set_visibility_culling(node, TOWER_CULL_DISTANCE)
 		"base":
 			var base := Base.new()
@@ -80,6 +86,7 @@ func _spawn(e: Dictionary) -> Node3D:
 			base.team = team
 			base.name = "Base_%s" % id
 			node = base
+			_attach_model(node, "", "base", Color(0.3, 0.4, 0.7), Vector3(4.0, 5.0, 4.0))
 		_:
 			node = Node3D.new()
 			node.name = "Entity_%s" % id
@@ -87,6 +94,18 @@ func _spawn(e: Dictionary) -> Node3D:
 	node.position = Vector3(e.get("x", 0.0), 0.0, e.get("z", 0.0))
 	add_child(node)
 	return node
+
+func _attach_model(node: Node3D, content_id: String, etype: String, color: Color, size: Vector3) -> void:
+	var path := ""
+	if _content != null:
+		match etype:
+			"hero":
+				path = _content.heroes.get(content_id, {}).get("assets", {}).get("model", "")
+			"minion":
+				path = _content.minions.get(content_id, {}).get("assets", {}).get("model", "")
+			"tower":
+				path = _content.towers.get(content_id, {}).get("assets", {}).get("model", "")
+	ModelLoader.attach_model(node, path, color, size, 0.9)
 
 func _set_visibility_culling(node: Node3D, distance: float) -> void:
 	for child in node.get_children():
@@ -96,6 +115,8 @@ func _set_visibility_culling(node: Node3D, distance: float) -> void:
 			gi.visibility_range_begin_margin = distance * 0.15
 
 func _update_node(node: Node3D, e: Dictionary) -> void:
+	if node == null or not is_instance_valid(node):
+		return
 	var hp := float(e.get("hp", 0.0))
 	var max_hp := float(e.get("maxHp", 1.0))
 	var is_dead := hp <= 0.0

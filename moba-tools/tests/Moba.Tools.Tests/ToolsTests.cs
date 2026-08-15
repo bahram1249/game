@@ -89,8 +89,17 @@ public class AssetValidatorTests
         var validator = new AssetValidator(content, Path.Combine(FindRepoRoot(), "content"));
         var issues = validator.ValidateAll();
 
-        Assert.Contains(issues, i => i.Kind == "asset.model.missing");
-        Assert.Equal(11, issues.Count);
+        Assert.DoesNotContain(issues, i => i.Kind == "asset.model.missing");
+    }
+
+    [Fact]
+    public void AllRequiredModelsExist()
+    {
+        var content = ContentLoader.Load(Path.Combine(FindRepoRoot(), "content"));
+        var validator = new AssetValidator(content, Path.Combine(FindRepoRoot(), "content"));
+        var issues = validator.ValidateAll();
+
+        Assert.Empty(issues);
     }
 
     [Fact]

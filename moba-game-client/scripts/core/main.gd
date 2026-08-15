@@ -116,6 +116,8 @@ func _physics_process(delta: float) -> void:
 			_client.send_intent(input, "", Vector3.ZERO, "", "")
 
 func _spawn_world() -> void:
+	_add_lighting()
+
 	var ground := StaticBody3D.new()
 	ground.name = "Ground"
 	var mesh := MeshInstance3D.new()
@@ -123,7 +125,8 @@ func _spawn_world() -> void:
 	box.size = Vector3(80, 0.2, 80)
 	mesh.mesh = box
 	var mat := StandardMaterial3D.new()
-	mat.albedo_color = Color(0.22, 0.3, 0.2)
+	mat.albedo_color = Color(0.28, 0.38, 0.26)
+	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	mesh.material_override = mat
 	ground.add_child(mesh)
 
@@ -145,10 +148,29 @@ func _add_lane_marker(pos: Vector3, size: Vector3) -> void:
 	box.size = size
 	lane.mesh = box
 	var mat := StandardMaterial3D.new()
-	mat.albedo_color = Color(0.45, 0.5, 0.35)
+	mat.albedo_color = Color(0.5, 0.55, 0.4)
+	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	lane.material_override = mat
 	lane.position = pos
 	add_child(lane)
+
+func _add_lighting() -> void:
+	var env := WorldEnvironment.new()
+	var environment := Environment.new()
+	environment.background_mode = Environment.BG_COLOR
+	environment.background_color = Color(0.13, 0.16, 0.2, 1)
+	environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+	environment.ambient_light_color = Color(0.7, 0.75, 0.8, 1)
+	environment.ambient_light_energy = 1.2
+	env.environment = environment
+	add_child(env)
+
+	var sun := DirectionalLight3D.new()
+	sun.name = "Sun"
+	sun.rotation_degrees = Vector3(-55, 30, 0)
+	sun.light_color = Color(1, 0.97, 0.9)
+	sun.light_energy = 2.0
+	add_child(sun)
 
 func _spawn_hero() -> Node3D:
 	var hero := Hero.new()
@@ -156,7 +178,9 @@ func _spawn_hero() -> Node3D:
 	hero.hero_id = _hero_override if _content.heroes.has(_hero_override) else "hero_fire_mage"
 	hero.faction = "blue"
 	hero.position = Vector3(-22, 0, -22)
-	_add_capsule(hero, Color(0.9, 0.4, 0.2))
+	var hero_def: Dictionary = _content.heroes.get(hero.hero_id, {})
+	var model_path: String = hero_def.get("assets", {}).get("model", "")
+	ModelLoader.attach_model(hero, model_path, Color(0.9, 0.4, 0.2), Vector3(1.6, 1.8, 1.6), 0.9)
 	_add_collision(hero)
 	add_child(hero)
 	return hero
@@ -218,7 +242,9 @@ func _spawn_tower(socket_name: String, tower_type: String, faction: String, pos:
 	tower.faction = faction
 	tower.socket_name = socket_name
 	tower.position = pos
-	_add_box(tower, Vector3(2.0, 4.0, 2.0), Color(0.6, 0.5, 0.35) if faction == "blue" else Color(0.5, 0.3, 0.3))
+	var tower_def: Dictionary = _content.towers.get(tower.tower_id, {})
+	var model_path: String = tower_def.get("assets", {}).get("model", "")
+	ModelLoader.attach_model(tower, model_path, Color(0.6, 0.5, 0.35) if faction == "blue" else Color(0.5, 0.3, 0.3), Vector3(2.0, 4.0, 2.0), 2.0)
 	add_child(tower)
 
 func _tower_id_for_type(tower_type: String) -> String:

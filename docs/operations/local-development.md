@@ -68,7 +68,12 @@ The client keeps a copy of the shared DSL under `moba-game-client/content/` (God
 ```
 rsync -a --delete content/examples/ moba-game-client/content/examples/
 rsync -a --delete content/style/ moba-game-client/content/style/
+rsync -a --delete content/assets/ moba-game-client/content/assets/
 ```
+
+Placeholder GLB assets (CC0, Khronos glTF-Sample-Assets) live under `content/assets/`
+and are referenced by the DSL; see `docs/art/asset-contract.md`. Replace them with
+Meshy GLBs by overwriting the same paths, then re-sync.
 
 ## Tools
 

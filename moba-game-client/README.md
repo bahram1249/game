@@ -17,6 +17,13 @@ distance culling, Android export preset.**
 - Offline slice needs no server. Online mode needs `moba-game-server` running on
   port 7777.
 
+## Placeholder assets
+
+The client renders CC0 placeholder GLBs (Khronos glTF-Sample-Assets) for heroes,
+minions and towers so the game is fully visible before Meshy assets exist. See
+`docs/art/asset-contract.md` and `content/assets/manifest.json`. `scripts/core/
+model_loader.gd` loads the DSL `assets/...` path with a primitive fallback.
+
 ## Layout
 
 ```

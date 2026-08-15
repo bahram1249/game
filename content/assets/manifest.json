@@ -1,0 +1,117 @@
+{
+  "description": "Placeholder GLB assets downloaded from KhronosGroup/glTF-Sample-Assets (CC0). Replace with Meshy-generated MOBA_FANTASY_V1 assets before production.",
+  "generated": false,
+  "styleRef": "MOBA_FANTASY_V1",
+  "sourceRepo": "https://github.com/KhronosGroup/glTF-Sample-Assets",
+  "license": "CC0-1.0",
+  "assets": {
+    "assets/heroes/fire_mage/model.glb": {
+      "assetId": "hero_fire_mage_model",
+      "assetType": "hero",
+      "source": "Khronos glTF-Sample-Assets: Fox",
+      "license": "CC0-1.0",
+      "version": "1.0",
+      "validationStatus": "placeholder",
+      "runtimePath": "assets/heroes/fire_mage/model.glb"
+    },
+    "assets/heroes/iron_guardian/model.glb": {
+      "assetId": "hero_iron_guardian_model",
+      "assetType": "hero",
+      "source": "Khronos glTF-Sample-Assets: BarramundiFish",
+      "license": "CC0-1.0",
+      "version": "1.0",
+      "validationStatus": "placeholder",
+      "runtimePath": "assets/heroes/iron_guardian/model.glb"
+    },
+    "assets/heroes/blade_dancer/model.glb": {
+      "assetId": "hero_blade_dancer_model",
+      "assetType": "hero",
+      "source": "Khronos glTF-Sample-Assets: Corset",
+      "license": "CC0-1.0",
+      "version": "1.0",
+      "validationStatus": "placeholder",
+      "runtimePath": "assets/heroes/blade_dancer/model.glb"
+    },
+    "assets/heroes/shadow_blade/model.glb": {
+      "assetId": "hero_shadow_blade_model",
+      "assetType": "hero",
+      "source": "Khronos glTF-Sample-Assets: AntiqueCamera",
+      "license": "CC0-1.0",
+      "version": "1.0",
+      "validationStatus": "placeholder",
+      "runtimePath": "assets/heroes/shadow_blade/model.glb"
+    },
+    "assets/heroes/arcane_archer/model.glb": {
+      "assetId": "hero_arcane_archer_model",
+      "assetType": "hero",
+      "source": "Khronos glTF-Sample-Assets: BoomBox",
+      "license": "CC0-1.0",
+      "version": "1.0",
+      "validationStatus": "placeholder",
+      "runtimePath": "assets/heroes/arcane_archer/model.glb"
+    },
+    "assets/minions/melee_v1/model.glb": {
+      "assetId": "minion_melee_v1_model",
+      "assetType": "minion",
+      "source": "Khronos glTF-Sample-Assets: ToyCar",
+      "license": "CC0-1.0",
+      "version": "1.0",
+      "validationStatus": "placeholder",
+      "runtimePath": "assets/minions/melee_v1/model.glb"
+    },
+    "assets/minions/ranged_v1/model.glb": {
+      "assetId": "minion_ranged_v1_model",
+      "assetType": "minion",
+      "source": "Khronos glTF-Sample-Assets: Lantern",
+      "license": "CC0-1.0",
+      "version": "1.0",
+      "validationStatus": "placeholder",
+      "runtimePath": "assets/minions/ranged_v1/model.glb"
+    },
+    "assets/minions/siege_v1/model.glb": {
+      "assetId": "minion_siege_v1_model",
+      "assetType": "minion",
+      "source": "Khronos glTF-Sample-Assets: WaterBottle",
+      "license": "CC0-1.0",
+      "version": "1.0",
+      "validationStatus": "placeholder",
+      "runtimePath": "assets/minions/siege_v1/model.glb"
+    },
+    "assets/towers/outer_v1/model.glb": {
+      "assetId": "tower_outer_v1_model",
+      "assetType": "tower",
+      "source": "Khronos glTF-Sample-Assets: NormalTangentTest",
+      "license": "CC0-1.0",
+      "version": "1.0",
+      "validationStatus": "placeholder",
+      "runtimePath": "assets/towers/outer_v1/model.glb"
+    },
+    "assets/towers/inner_v1/model.glb": {
+      "assetId": "tower_inner_v1_model",
+      "assetType": "tower",
+      "source": "Khronos glTF-Sample-Assets: Avocado",
+      "license": "CC0-1.0",
+      "version": "1.0",
+      "validationStatus": "placeholder",
+      "runtimePath": "assets/towers/inner_v1/model.glb"
+    },
+    "assets/towers/base_v1/model.glb": {
+      "assetId": "tower_base_v1_model",
+      "assetType": "tower",
+      "source": "Khronos glTF-Sample-Assets: DirectionalLight",
+      "license": "CC0-1.0",
+      "version": "1.0",
+      "validationStatus": "placeholder",
+      "runtimePath": "assets/towers/base_v1/model.glb"
+    },
+    "assets/maps/classic_3_lane/environment.glb": {
+      "assetId": "map_classic_3_lane_environment",
+      "assetType": "map",
+      "source": "Khronos glTF-Sample-Assets: DirectionalLight",
+      "license": "CC0-1.0",
+      "version": "1.0",
+      "validationStatus": "placeholder",
+      "runtimePath": "assets/maps/classic_3_lane/environment.glb"
+    }
+  }
+}

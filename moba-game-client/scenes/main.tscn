@@ -8,4 +8,5 @@
 script = ExtResource("1_main")
 
 [node name="Camera" type="Camera3D" parent="."]
+current = true
 script = ExtResource("2_camera")
