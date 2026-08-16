@@ -103,6 +103,24 @@ public class AssetValidatorTests
     }
 
     [Fact]
+    public void Manifest_TracksPlaceholders()
+    {
+        var manifest = Path.Combine(FindRepoRoot(), "content", "assets", "manifest.json");
+        Assert.True(File.Exists(manifest), "asset manifest should exist");
+        using var doc = System.Text.Json.JsonDocument.Parse(File.ReadAllText(manifest));
+        var assets = doc.RootElement.GetProperty("assets");
+        var placeholders = 0;
+        foreach (var prop in assets.EnumerateObject())
+        {
+            if (prop.Value.TryGetProperty("validationStatus", out var vs) && vs.GetString() != "approved")
+            {
+                placeholders++;
+            }
+        }
+        Assert.Equal(12, placeholders);
+    }
+
+    [Fact]
     public void ItemWithoutModel_IsNotReported()
     {
         var content = ContentLoader.Load(Path.Combine(FindRepoRoot(), "content"));

@@ -146,7 +146,9 @@ public sealed class TcpGameServer : IDisposable
                 e.Hp, e.MaxHp,
                 _sim.GetPlayer(e.Id)?.Mana ?? 0f,
                 _sim.GetPlayer(e.Id)?.MaxMana ?? 0f,
-                _sim.GetPlayer(e.Id)?.Level ?? 0))
+                _sim.GetPlayer(e.Id)?.Level ?? 0,
+                _sim.GetPlayer(e.Id)?.Kills ?? 0,
+                _sim.GetPlayer(e.Id)?.Deaths ?? 0))
             .ToList();
     }
 

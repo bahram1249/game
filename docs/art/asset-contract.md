@@ -39,8 +39,26 @@ final Meshy assets must satisfy the budgets in `content/style/STYLE_BIBLE_V1.jso
 
 ## Replacing with Meshy
 
-1. `cd moba-tools && dotnet run --project src/Moba.Tools -- prompts` → 15 prompts
-2. Generate in Meshy, download GLB
-3. Overwrite the path in `content/assets/...`
-4. Re-run `moba-tools assets` + update `manifest.json`
-5. Re-sync to `moba-game-client/content/assets/`
+Track how many are still placeholders:
+
+```
+cd moba-tools && dotnet run --project src/Moba.Tools -- assets --placeholders
+# e.g. "placeholder (unapproved) assets=12"
+```
+
+Swap workflow per asset:
+
+1. `cd moba-tools && dotnet run --project src/Moba.Tools -- prompts` → 15 ready prompts
+   (one per hero/minion/tower/item; also `ai/prompts/*.md` templates)
+2. Generate in Meshy (Image-to-3D preferred for heroes), download GLB
+3. Validate the GLB against style-bible budgets: `moba-tools assets` + triangle
+   budget checks (hero ≤ 40k, minion ≤ 14k, tower ≤ 22k, item ≤ 6k tris)
+4. Overwrite the path in `content/assets/...` (lowercase_snake_case, 1m scale,
+   Y-up, −Z forward)
+5. Set `validationStatus: "approved"` in `content/assets/manifest.json`
+6. Re-run `moba-tools assets --placeholders` (count should drop) + `moba-tools docs`
+7. Re-sync to `moba-game-client/content/assets/` and rebuild the APK
+
+Note: this repository contains no Meshy API key; actual generation happens on
+meshy.ai with the generated prompts. The validator keeps placeholder swaps
+trackable until all 12 are approved.

@@ -35,6 +35,7 @@ var target: Node3D = null
 var _content: Node
 var _health_bar: HealthBar
 var _base_stats := {}
+var touch_velocity := Vector2.ZERO
 
 func _ready() -> void:
 	add_to_group("units")
@@ -104,7 +105,9 @@ func _physics_process(delta: float) -> void:
 		_move_from_input(delta)
 
 func _move_from_input(delta: float) -> void:
-	var input := Input.get_vector("move_left", "move_right", "move_forward", "move_back")
+	var input := touch_velocity
+	if input == Vector2.ZERO:
+		input = Input.get_vector("move_left", "move_right", "move_forward", "move_back")
 	if input.length() > 1.0:
 		input = input.normalized()
 	if input.length() >= INPUT_DEADZONE:

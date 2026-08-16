@@ -26,6 +26,8 @@ public sealed class PlayerState
     public int Kills { get; set; }
     public int Deaths { get; set; }
     public double RespawnTimer { get; set; }
+    public bool IsBot { get; set; }
+    public int TickOffset { get; set; }
     public string? TargetId { get; set; }
     public double AttackTimer { get; set; }
     public bool IsDead { get; set; }

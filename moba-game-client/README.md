@@ -65,12 +65,13 @@ godot --path moba-game-client
 ```
 
 Controls:
-- WASD: move
-- Left-click unit: basic attack (hero walks into range and attacks)
-- Left-click ground: move
-- Q/W/E/R: cast ability toward the direction the hero faces (cooldowns on HUD)
+- WASD: move (desktop)
+- Left-click unit: basic attack; left-click ground: move
+- Q/W/E/R: cast ability (cooldowns on HUD)
 - Click ability buttons: cast toward hero facing
-- B: open/close shop; buy/sell items with gold (items modify hero stats)
+- B: open/close shop; buy/sell items with gold
+- `--touch`: enable on-screen virtual joystick (left) + touch-friendly ability
+  buttons (for Android/mobile); touch drag on joystick moves, tap ability buttons cast
 
 Minions auto-spawn in waves on top/mid/bottom lanes (blue vs red), march along the
 map DSL lane paths, and fight towers/bases. Killing a minion grants gold/XP. Destroy

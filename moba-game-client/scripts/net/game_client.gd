@@ -25,6 +25,7 @@ var _buffer := PackedByteArray()
 var _tick := 0.0
 var _want_connect := false
 var _joined := false
+var auto_join := true
 
 func _ready() -> void:
 	_tcp = StreamPeerTCP.new()
@@ -38,7 +39,8 @@ func _process(_delta: float) -> void:
 		if not is_connected:
 			is_connected = true
 			connected.emit()
-			_send_join()
+			if auto_join:
+				send_join(hero_id, team)
 		_poll_connected()
 	elif status == StreamPeerTCP.STATUS_ERROR or status == StreamPeerTCP.STATUS_NONE:
 		_poll_connecting()
@@ -113,10 +115,14 @@ func _handle_disconnect() -> void:
 	_joined = false
 	disconnected.emit()
 
-func _send_join() -> void:
-	var join := { "type": "join", "name": "godot_player", "team": 0 }
-	if not hero_id.is_empty():
-		join["heroId"] = hero_id
+func send_join(join_hero: String, join_team: int) -> void:
+	if not is_connected or _joined:
+		return
+	hero_id = join_hero
+	team = join_team
+	var join := { "type": "join", "name": "godot_player", "team": join_team }
+	if not join_hero.is_empty():
+		join["heroId"] = join_hero
 	_send_line(JSON.stringify(join))
 
 func send_intent(move: Vector2 = Vector2.ZERO, cast_slot: String = "", cast_target: Vector3 = Vector3.ZERO, attack_target: String = "", buy_item: String = "") -> void:

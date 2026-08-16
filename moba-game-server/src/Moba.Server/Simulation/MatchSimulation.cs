@@ -137,6 +137,16 @@ public sealed class MatchSimulation
 
     public PlayerState? AddPlayer(string playerId, string name, int team, string? requestedHeroId = null)
     {
+        return CreatePlayer(playerId, name, team, requestedHeroId, isBot: false);
+    }
+
+    public PlayerState? AddBot(string playerId, string name, int team, string? requestedHeroId = null)
+    {
+        return CreatePlayer(playerId, name, team, requestedHeroId, isBot: true);
+    }
+
+    private PlayerState? CreatePlayer(string playerId, string name, int team, string? requestedHeroId, bool isBot)
+    {
         if (team is < 0 or > 1) return null;
         if (_players.Values.Count(p => p.Team == team) >= MaxPlayersPerTeam) return null;
 
@@ -152,6 +162,7 @@ public sealed class MatchSimulation
             HeroId = heroDef.Id,
             Team = team,
             Position = spawn,
+            IsBot = isBot,
         };
         player.ApplyStats(heroDef);
         _players[playerId] = player;
@@ -287,11 +298,21 @@ public sealed class MatchSimulation
         _matchTime += delta;
         DecayStatuses(delta);
         UpdatePlayers(delta);
+        UpdateBots(delta);
         UpdateRespawns(delta);
         SpawnWaves(delta);
         UpdateMinions(delta);
         UpdateTowers(delta);
         CheckVictory();
+    }
+
+    private void UpdateBots(float delta)
+    {
+        foreach (var player in _players.Values)
+        {
+            if (!player.IsBot || player.IsDead) continue;
+            BotBrain.Drive(this, player, delta);
+        }
     }
 
     private void DecayStatuses(float delta)
@@ -624,6 +645,84 @@ public sealed class MatchSimulation
     {
         var p = _players.GetValueOrDefault(playerId);
         return p is not null && !p.IsDead;
+    }
+
+    public bool TryCastBotAbility(PlayerState caster, string slot, SimEntity? target)
+    {
+        if (caster is null || caster.IsDead) return false;
+        var ability = GetAbilityForSlot(caster.HeroId, slot);
+        if (ability is null || !SpendMana(caster, ability.Cost)) return false;
+        var targetPos = target is null ? caster.Position : target.Position;
+        var radius = ability.Radius ?? 1.5f;
+        foreach (var e in _entities.Values)
+        {
+            if (e.Type == "base" || e.IsDead || e.Team == caster.Team) continue;
+            var pos = e.Type == "hero" && _players.TryGetValue(e.Id, out var hp) ? hp.Position : e.Position;
+            if (pos.DistanceSq(targetPos) > radius * radius) continue;
+            foreach (var effect in ability.Effects)
+            {
+                if (effect.Type == "damage")
+                {
+                    var amount = (float)(effect.Base ?? 10f) + (float)(effect.Scaling ?? 0f) * caster.Attack;
+                    e.TakeDamage(amount, effect.DamageType ?? "magic");
+                    e.LastDamagedBy = caster.PlayerId;
+                    if (e.Type == "hero" && _players.TryGetValue(e.Id, out var victim))
+                    {
+                        victim.Hp = e.Hp;
+                        victim.MaxHp = e.MaxHp;
+                        if (e.IsDead && !victim.IsDead)
+                        {
+                            HandleKill(e, caster);
+                        }
+                    }
+                    else
+                    {
+                        SyncHeroFromEntity(e);
+                    }
+                }
+                else if (effect.Type is "slow" or "stun" or "root" or "silence" or "burn" or "mark" or "knockback" or "shield")
+                {
+                    ApplyStatus(e, effect.Type, (float)(effect.Duration ?? 0f));
+                }
+            }
+        }
+        return true;
+    }
+
+    public SimEntity? FindBotEnemy(PlayerState bot, float range)
+    {
+        SimEntity? best = null;
+        var bestDist = float.MaxValue;
+        foreach (var e in _entities.Values)
+        {
+            if (e.Id == bot.PlayerId || e.IsDead || e.Team == bot.Team || e.Type == "base") continue;
+            var pos = e.Type == "hero" && _players.TryGetValue(e.Id, out var hp) ? hp.Position : e.Position;
+            var d = bot.Position.DistanceSq(pos);
+            if (d < bestDist)
+            {
+                bestDist = d;
+                best = e;
+            }
+        }
+        if (best is not null && MathF.Sqrt(bestDist) <= range) return best;
+        return null;
+    }
+
+    public void BotAttackHero(PlayerState bot, SimEntity target)
+    {
+        var dealt = target.TakeDamage(bot.Attack, "physical");
+        target.LastDamagedBy = bot.PlayerId;
+        if (target.Type == "hero" && _players.TryGetValue(target.Id, out var victim))
+        {
+            victim.Hp = target.Hp;
+            victim.MaxHp = target.MaxHp;
+            if (target.IsDead && !victim.IsDead)
+            {
+                HandleKill(target, bot);
+                SyncHeroFromEntity(target);
+            }
+        }
+        _ = dealt;
     }
 
     private static SimVec ClampToMap(SimVec v)

@@ -68,6 +68,25 @@ static int RunAssets(ContentRegistry registry, string assetsRoot, string[] args)
         Console.WriteLine($"[ASSET] {issue.Kind} {issue.AssetId}: {issue.Message}");
     }
     Console.WriteLine($"asset issues={issues.Count} (references: {registry.Heroes.Count + registry.Minions.Count + registry.Towers.Count + registry.Items.Count})");
+
+    if (args.Contains("--placeholders"))
+    {
+        var manifest = Path.Combine(assetsRoot, "assets", "manifest.json");
+        var placeholders = 0;
+        if (File.Exists(manifest))
+        {
+            using var doc = System.Text.Json.JsonDocument.Parse(File.ReadAllText(manifest));
+            var assets = doc.RootElement.GetProperty("assets");
+            foreach (var prop in assets.EnumerateObject())
+            {
+                if (prop.Value.TryGetProperty("validationStatus", out var vs) && vs.GetString() != "approved")
+                {
+                    placeholders++;
+                }
+            }
+        }
+        Console.WriteLine($"placeholder (unapproved) assets={placeholders} — run Meshy + update manifest.json to clear");
+    }
     return issues.Count == 0 ? 0 : 1;
 }
 

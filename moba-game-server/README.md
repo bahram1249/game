@@ -62,7 +62,13 @@ docker build -f moba-game-server/Dockerfile -t moba-server .
 docker run -p 7777:7777 moba-server
 ```
 
-Container bundles `content/` under `/app/content`.
+Full stack (Postgres + Redis + game server):
+
+```
+docker compose -f infra/docker-compose.yml up -d
+```
+
+Container bundles `content/` under `/app/content`. Bots: `--bots N` fills each team.
 
 ## Roadmap (next)
 

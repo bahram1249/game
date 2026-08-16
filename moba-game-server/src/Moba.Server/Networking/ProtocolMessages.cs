@@ -29,7 +29,9 @@ public sealed record EntitySnapshot(
     float MaxHp,
     float Mana,
     float MaxMana,
-    int Level);
+    int Level,
+    int Kills,
+    int Deaths);
 
 public sealed record WelcomeMessage(string PlayerId, string HeroId, int TickRate, int Team);
 

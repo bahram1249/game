@@ -22,6 +22,9 @@ var _last_send := 0.0
 var _hero_override := "hero_fire_mage"
 var _profile := false
 var _profiler: ProfilerOverlay
+var _touch_move := Vector2.ZERO
+var _touch_mode := false
+var _joy: Control
 
 func _ready() -> void:
 	_content = get_node("/root/Content")
@@ -44,6 +47,19 @@ func _parse_args() -> void:
 			_hero_override = arg.trim_prefix("--hero=")
 		elif arg == "--profile":
 			_profile = true
+		elif arg == "--touch":
+			_touch_mode = true
+
+func _setup_touch() -> void:
+	if not _touch_mode:
+		return
+	var joy_script: GDScript = load("res://scripts/ui/virtual_joystick.gd")
+	var joy: Control = joy_script.new()
+	add_child(joy)
+	joy.z_index = 10
+	joy.moved.connect(func(v: Vector2) -> void:
+		_touch_move = v)
+	_joy = joy
 
 func _setup_offline() -> void:
 	_ability_system = AbilitySystem.new()
@@ -70,6 +86,7 @@ func _setup_offline() -> void:
 	_connect_structures()
 	_print_content_summary()
 	_setup_profiler()
+	_setup_touch()
 
 func _setup_online() -> void:
 	print("[NET] connecting to %s:%d" % [_server_host, _server_port])
@@ -79,6 +96,7 @@ func _setup_online() -> void:
 
 	_client = GameClient.new()
 	add_child(_client)
+	_client.auto_join = false
 	_client.hero_id = _hero_override if _content.heroes.has(_hero_override) else ""
 	_client.connect_to_server(_server_host, _server_port)
 	_client.welcome_received.connect(_on_welcome)
@@ -90,6 +108,17 @@ func _setup_online() -> void:
 	_hud = load("res://scenes/ui/hud.tscn").instantiate()
 	add_child(_hud)
 	_setup_profiler()
+	_setup_touch()
+
+	if _client.hero_id.is_empty():
+		_show_hero_select()
+
+func _show_hero_select() -> void:
+	var select: CanvasLayer = load("res://scenes/ui/hero_select.tscn").instantiate()
+	add_child(select)
+	select.ready_pressed.connect(func(hero_id: String, team: int) -> void:
+		_client.send_join(hero_id, team)
+		select.queue_free())
 
 func _on_welcome(welcome: Dictionary) -> void:
 	_my_player_id = welcome.get("playerId", "")
@@ -103,17 +132,34 @@ func _on_snapshot(snapshot: Dictionary) -> void:
 		_hud.update_from_snapshot(snapshot, _my_player_id)
 
 func _physics_process(delta: float) -> void:
-	if not _online or _client == null or not _client.is_connected:
-		return
-	_last_send += delta
-	if _last_send >= 1.0 / 20.0:
-		_last_send = 0.0
-		var input := Input.get_vector("move_left", "move_right", "move_forward", "move_back")
-		if input.length() > 1.0:
-			input = input.normalized()
-		if input != _pending_move:
+	if _touch_mode:
+		_process_touch_move(delta)
+	elif _online and _client != null and _client.is_connected:
+		_last_send += delta
+		if _last_send >= 1.0 / 20.0:
+			_last_send = 0.0
+			var input := _effective_move()
+			if input != _pending_move:
+				_pending_move = input
+				_client.send_intent(input, "", Vector3.ZERO, "", "")
+
+func _effective_move() -> Vector2:
+	if _touch_mode:
+		return _touch_move
+	return Input.get_vector("move_left", "move_right", "move_forward", "move_back")
+
+func _process_touch_move(_delta: float) -> void:
+	var input := _touch_move
+	if input.length() > 1.0:
+		input = input.normalized()
+	if _online and _client != null and _client.is_connected:
+		_last_send += 1.0 / 20.0
+		if _last_send >= 1.0 / 20.0 or input != _pending_move:
+			_last_send = 0.0
 			_pending_move = input
 			_client.send_intent(input, "", Vector3.ZERO, "", "")
+	elif _hero != null:
+		_hero.touch_velocity = input
 
 func _spawn_world() -> void:
 	_add_lighting()

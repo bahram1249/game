@@ -4,6 +4,7 @@ using Moba.Server.Networking;
 using Moba.Server.Simulation;
 
 var port = ParsePort(args);
+var botTeams = ParseBotTeams(args);
 var contentRoot = FindContentRoot();
 var registry = ContentLoader.Load(contentRoot);
 
@@ -23,6 +24,7 @@ if (issues.Count > 0)
 }
 
 var sim = new MatchSimulation(registry);
+FillBots(sim, botTeams);
 using var server = new TcpGameServer(sim, registry, port);
 server.Start();
 Console.WriteLine($"[NET] listening on 0.0.0.0:{server.LocalPort}");
@@ -53,11 +55,51 @@ return 0;
 
 static int ParsePort(string[] args)
 {
-    if (args.Length >= 2 && args[0] == "--port" && int.TryParse(args[1], out var port))
+    for (var i = 0; i < args.Length - 1; i++)
     {
-        return port;
+        if (args[i] == "--port" && int.TryParse(args[i + 1], out var port))
+        {
+            return port;
+        }
     }
     return TcpGameServer.DefaultPort;
+}
+
+static (int Blue, int Red) ParseBotTeams(string[] args)
+{
+    for (var i = 0; i < args.Length - 1; i++)
+    {
+        if (args[i] == "--bots" && int.TryParse(args[i + 1], out var total))
+        {
+            return (total, total);
+        }
+    }
+    return (0, 0);
+}
+
+static void FillBots(MatchSimulation sim, (int Blue, int Red) bots)
+{
+    var blueHeroes = new[] { "hero_iron_guardian", "hero_blade_dancer", "hero_fire_mage" };
+    var redHeroes = new[] { "hero_shadow_blade", "hero_arcane_archer", "hero_iron_guardian" };
+    var seq = 0;
+    for (var i = 0; i < bots.Blue; i++)
+    {
+        var hero = blueHeroes[i % blueHeroes.Length];
+        if (sim.AddBot($"bot_b{i}", "Bot", 0, hero) is { } b)
+        {
+            Console.WriteLine($"[BOT] {b.PlayerId} ({b.HeroId}) team 0");
+            seq++;
+        }
+    }
+    for (var i = 0; i < bots.Red; i++)
+    {
+        var hero = redHeroes[i % redHeroes.Length];
+        if (sim.AddBot($"bot_r{i}", "Bot", 1, hero) is { } b)
+        {
+            Console.WriteLine($"[BOT] {b.PlayerId} ({b.HeroId}) team 1");
+            seq++;
+        }
+    }
 }
 
 static string FindContentRoot()

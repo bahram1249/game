@@ -72,8 +72,8 @@ public class NetworkingTests
     {
         var snapshot = new SnapshotMessage(42, 100, 50, 2, -1, "base_destroyed", true, 600.0, new[]
         {
-            new EntitySnapshot("p1", "hero", "hero_fire_mage", "blue", 0, -20f, -20f, 550f, 550f, 350f, 350f, 1),
-            new EntitySnapshot("mn_1", "minion", "", "red", 1, 10f, 10f, 420f, 420f, 0f, 0f, 0),
+            new EntitySnapshot("p1", "hero", "hero_fire_mage", "blue", 0, -20f, -20f, 550f, 550f, 350f, 350f, 1, 3, 1),
+            new EntitySnapshot("mn_1", "minion", "", "red", 1, 10f, 10f, 420f, 420f, 0f, 0f, 0, 0, 0),
         }, Array.Empty<string>());
 
         var json = Protocol.SerializeSnapshot(snapshot);
@@ -246,6 +246,56 @@ public class NetworkingTests
         sim.ApplyIntent("p1", 1, null, new IntentCast("q", ally.Position.X, ally.Position.Z), null, null);
 
         Assert.Equal(before, ally.Hp);
+    }
+
+    [Fact]
+    public void Simulation_AddBot_MovesTowardEnemyAndFights()
+    {
+        var sim = CreateSim(LoadContent());
+        var bot = sim.AddBot("bot1", "Bot", 0, "hero_fire_mage");
+        Assert.NotNull(bot);
+        Assert.True(bot!.IsBot);
+        var enemy = sim.AddPlayer("p1", "alice", 1, "hero_iron_guardian");
+        Assert.NotNull(enemy);
+        enemy!.Position = bot.Position + new SimVec(3, 0);
+
+        var start = bot.Position;
+        for (var i = 0; i < 30 * 8; i++)
+        {
+            sim.Tick(1f / 30f);
+        }
+
+        Assert.True(bot.Position.Distance(start) > 0.5f, "bot should move toward enemy");
+        Assert.True(bot.Position.Distance(enemy.Position) < start.Distance(enemy.Position), "bot should close distance");
+    }
+
+    [Fact]
+    public void Simulation_BotKillsEnemyHero_GrantsRewards()
+    {
+        var sim = CreateSim(LoadContent());
+        var bot = sim.AddBot("bot1", "Bot", 0, "hero_shadow_blade");
+        var enemy = sim.AddPlayer("p1", "alice", 1, "hero_fire_mage");
+        enemy!.Position = bot!.Position + new SimVec(2, 0);
+
+        for (var i = 0; i < 30 * 60 && !enemy.IsDead; i++)
+        {
+            sim.Tick(1f / 30f);
+        }
+
+        Assert.True(enemy.IsDead, "bot should eventually kill the enemy hero");
+        Assert.True(bot.Kills >= 1, "bot should get kill credit");
+    }
+
+    [Fact]
+    public void Simulation_AddBot_FillsTeamToCap()
+    {
+        var sim = CreateSim(LoadContent());
+        for (var i = 0; i < 5; i++)
+        {
+            Assert.NotNull(sim.AddBot($"bot{i}", "Bot", 0));
+        }
+        Assert.Null(sim.AddBot("bot6", "Bot", 0));
+        Assert.Equal(5, sim.PlayerCount);
     }
 
     [Fact]

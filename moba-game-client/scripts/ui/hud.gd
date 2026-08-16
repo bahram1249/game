@@ -11,6 +11,7 @@ class_name HUD
 @onready var shop_panel: PanelContainer = %ShopPanel
 @onready var item_list: VBoxContainer = %ItemList
 @onready var victory_label: Label = %VictoryLabel
+@onready var scoreboard_label: Label = %ScoreboardLabel
 @onready var q_button: Button = %QButton
 @onready var w_button: Button = %WButton
 @onready var e_button: Button = %EButton
@@ -160,6 +161,27 @@ func update_from_snapshot(snapshot: Dictionary, my_player_id: String) -> void:
 			victory_label.text = "TIME EXPIRED — TEAM %d WINS" % (victory + 1)
 		else:
 			victory_label.text = "TEAM %d WINS" % (victory + 1)
+		_build_scoreboard(snapshot)
+
+func _build_scoreboard(snapshot: Dictionary) -> void:
+	var lines := ["", "=== SCOREBOARD ===", "  Team Blue                     Team Red"]
+	var heroes := {}
+	for e in snapshot.get("entities", []):
+		if e.get("type", "") != "hero":
+			continue
+		var team := int(e.get("team", 0))
+		var kills := int(e.get("kills", 0))
+		var deaths := int(e.get("deaths", 0))
+		var hero_id: String = e.get("heroId", "?")
+		heroes[team] = heroes.get(team, []) + ["%s  %d/%d" % [hero_id, kills, deaths]]
+	var blue: Array = heroes.get(0, [])
+	var red: Array = heroes.get(1, [])
+	for i in range(maxf(blue.size(), red.size())):
+		var b: String = blue[i] if i < blue.size() else ""
+		var r: String = red[i] if i < red.size() else ""
+		lines.append("  %-24s  %s" % [b, r])
+	scoreboard_label.text = "\n".join(lines)
+	scoreboard_label.visible = true
 
 func _format_time(seconds: float) -> String:
 	var s := int(ceil(seconds))

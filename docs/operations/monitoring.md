@@ -32,8 +32,22 @@ Delta snapshots (`full:false` + `removed[]`) cut steady-state snapshot bytes by
 ~98% compared to full snapshots. The `welcome` count, `snapshot` tick, and
 `entities` length in the headless online test give a quick bandwidth signal.
 
+## Infra health
+
+`infra/docker-compose.yml` provisions Postgres + Redis + the game server. The
+server image runs `dotnet Moba.Server.dll --port 7777 [--bots N]` and logs:
+
+- `[NET] listening on 0.0.0.0:PORT`
+- `[SIM] tick N @ 30hz players=X entities=Y victory=Z` every ~10s
+- `[BOT] <id> (<hero>) team <n>` for each bot
+
+Postgres (`pg_isready`) and Redis (`redis-cli ping`) have healthchecks so the game
+server only starts after they are healthy. On this dev machine port 6379 may already
+be taken by the Docker embedded DNS; use `docker-compose -p moba` or remap ports.
+
 ## Mobile
 
 Android export preset exists (`moba-game-client/export_presets.cfg`). Profile on a
 real device; watch FPS, draw calls, memory (see profiler), then tune texture sizes,
 LOD distances and shadow resolution (`project.godot` `[rendering]`).
+

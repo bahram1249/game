@@ -1,0 +1,47 @@
+# MOBA infrastructure
+# Postgres (persistence) + Redis (ephemeral coordination) + game server.
+# Game server does not yet use Postgres/Redis; they are provisioned for the
+# next milestones (matchmaking, persistence, anti-cheat coordination).
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: moba
+      POSTGRES_PASSWORD: moba
+      POSTGRES_DB: moba
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U moba"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  game-server:
+    build:
+      context: ..
+      dockerfile: moba-game-server/Dockerfile
+    ports:
+      - "7777:7777"
+    command: ["dotnet", "Moba.Server.dll", "--port", "7777", "--bots", "2"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+volumes:
+  postgres_data:

@@ -1,0 +1,79 @@
+[gd_scene load_steps=2 format=3 uid="uid://moba_select"]
+
+[ext_resource type="Script" path="res://scripts/ui/hero_select.gd" id="1_sel"]
+
+[node name="HeroSelect" type="CanvasLayer"]
+script = ExtResource("1_sel")
+
+[node name="Root" type="Control" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="Root"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -380.0
+offset_top = -260.0
+offset_right = 380.0
+offset_bottom = 260.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="Root/Panel"]
+theme_override_constants/separation = 10
+
+[node name="Title" type="Label" parent="Root/Panel/VBox"]
+text = "Choose Your Hero"
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 24
+
+[node name="TeamRow" type="HBoxContainer" parent="Root/Panel/VBox"]
+alignment = 1
+theme_override_constants/separation = 12
+
+[node name="Team0" type="Button" parent="Root/Panel/VBox/TeamRow"]
+custom_minimum_size = Vector2(140, 40)
+text = "Blue Team"
+
+[node name="Team1" type="Button" parent="Root/Panel/VBox/TeamRow"]
+custom_minimum_size = Vector2(140, 40)
+text = "Red Team"
+
+[node name="HeroGrid" type="GridContainer" parent="Root/Panel/VBox"]
+columns = 3
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 10
+
+[node name="Hero0" type="Button" parent="Root/Panel/VBox/HeroGrid"]
+custom_minimum_size = Vector2(200, 52)
+text = "hero_fire_mage"
+
+[node name="Hero1" type="Button" parent="Root/Panel/VBox/HeroGrid"]
+custom_minimum_size = Vector2(200, 52)
+text = "hero_iron_guardian"
+
+[node name="Hero2" type="Button" parent="Root/Panel/VBox/HeroGrid"]
+custom_minimum_size = Vector2(200, 52)
+text = "hero_blade_dancer"
+
+[node name="Hero3" type="Button" parent="Root/Panel/VBox/HeroGrid"]
+custom_minimum_size = Vector2(200, 52)
+text = "hero_shadow_blade"
+
+[node name="Hero4" type="Button" parent="Root/Panel/VBox/HeroGrid"]
+custom_minimum_size = Vector2(200, 52)
+text = "hero_arcane_archer"
+
+[node name="Status" type="Label" parent="Root/Panel/VBox"]
+text = "Pick a hero and team, then press Ready."
+horizontal_alignment = 1
+
+[node name="Ready" type="Button" parent="Root/Panel/VBox"]
+custom_minimum_size = Vector2(200, 44)
+text = "Ready"

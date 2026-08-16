@@ -110,6 +110,8 @@ public static class Protocol
                 ["mana"] = e.Mana,
                 ["maxMana"] = e.MaxMana,
                 ["level"] = e.Level,
+                ["kills"] = e.Kills,
+                ["deaths"] = e.Deaths,
             });
         }
 
