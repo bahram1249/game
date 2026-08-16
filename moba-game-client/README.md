@@ -108,8 +108,19 @@ godot --path moba-game-client -- --online --port=7777 --profile
 
 The client targets the Mobile renderer with ETC2/ASTC compression, capped shadow
 resolution and no MSAA (`project.godot` `[rendering]`). Snapshot renderer applies
-distance culling to minions/towers. `export_presets.cfg` provides the Android preset
-(arm64-v8a, min SDK 24).
+distance culling to minions/towers. `export_presets.cfg` provides the Android preset.
+
+### Android APK
+
+```
+# prerequisites: Godot 4.7.1 export templates, JDK, Android SDK (platform 34, build-tools)
+cd moba-game-client
+godot --headless --path . --export-debug "Android" build/android/moba-game-client.apk
+```
+
+Produces a signed debug APK at `build/android/` (git-ignored). The game connects to
+the server on port 7777; use `--command_line.extra_args="--online --host=..."` or
+wire the host/port for your network. Full instructions: `docs/operations/deployment.md`.
 
 ## Tests
 
