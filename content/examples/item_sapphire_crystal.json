@@ -1,0 +1,21 @@
+{
+  "schemaVersion": "1.0",
+  "type": "item",
+  "id": "item_sapphire_crystal",
+  "contentVersion": 1,
+  "category": "magic",
+  "rarity": "common",
+  "price": 600,
+  "sellPrice": 420,
+  "stats": {
+    "mana": 250,
+    "manaRegen": 2
+  },
+  "passive": null,
+  "active": null,
+  "buildsFrom": [],
+  "assets": {
+    "icon": "assets/items/sapphire_crystal/icon.webp",
+    "model": null
+  }
+}

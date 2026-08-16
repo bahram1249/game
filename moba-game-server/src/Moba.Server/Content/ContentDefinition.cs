@@ -67,6 +67,23 @@ public sealed record MinionDefinition : ContentDefinition
     public required IReadOnlyDictionary<string, string> Assets { get; init; }
 }
 
+public sealed record MonsterDefinition : ContentDefinition
+{
+    public required string StyleRef { get; init; }
+    public required string CampType { get; init; }
+    public required IReadOnlyDictionary<string, double> Stats { get; init; }
+    public required IReadOnlyDictionary<string, string> Assets { get; init; }
+}
+
+public sealed record JungleCampDefinition : ContentDefinition
+{
+    public required string CampType { get; init; }
+    public required double RespawnInterval { get; init; }
+    public required IReadOnlyList<string> Composition { get; init; }
+    public string? Buff { get; init; }
+    public required IReadOnlyDictionary<string, string> Assets { get; init; }
+}
+
 public sealed record TowerDefinition : ContentDefinition
 {
     public required string TowerType { get; init; }

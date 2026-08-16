@@ -10,12 +10,18 @@ public sealed record IntentAttack(string TargetId);
 
 public sealed record IntentBuy(string ItemId);
 
+public sealed record IntentSell(string ItemId);
+
+public sealed record IntentRank(string Slot);
+
 public sealed record IntentMessage(
     int Seq,
     IntentMove? Move,
     IntentCast? Cast,
     IntentAttack? Attack,
-    IntentBuy? Buy);
+    IntentBuy? Buy,
+    IntentRank? Rank,
+    IntentSell? Sell);
 
 public sealed record EntitySnapshot(
     string Id,
@@ -31,7 +37,9 @@ public sealed record EntitySnapshot(
     float MaxMana,
     int Level,
     int Kills,
-    int Deaths);
+    int Deaths,
+    int AbilityPoints,
+    string AbilityRanks);
 
 public sealed record WelcomeMessage(string PlayerId, string HeroId, int TickRate, int Team);
 
@@ -40,6 +48,8 @@ public sealed record SnapshotMessage(
     int Gold,
     int Xp,
     int Level,
+    int AbilityPoints,
+    string AbilityRanks,
     int Victory,
     string VictoryReason,
     bool IsFull,

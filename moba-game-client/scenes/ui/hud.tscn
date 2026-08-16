@@ -155,3 +155,51 @@ text = "E"
 unique_name_in_owner = true
 custom_minimum_size = Vector2(70, 50)
 text = "R"
+
+[node name="RankBar" type="HBoxContainer" parent="Root"]
+offset_left = 100.0
+offset_top = 960.0
+offset_right = 420.0
+offset_bottom = 1010.0
+theme_override_constants/separation = 10
+
+[node name="RankQ" type="Button" parent="Root/RankBar"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(70, 50)
+text = "+Q"
+
+[node name="RankW" type="Button" parent="Root/RankBar"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(70, 50)
+text = "+W"
+
+[node name="RankE" type="Button" parent="Root/RankBar"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(70, 50)
+text = "+E"
+
+[node name="RankR" type="Button" parent="Root/RankBar"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(70, 50)
+text = "+R"
+
+[node name="AbilityPointsLabel" type="Label" parent="Root"]
+unique_name_in_owner = true
+offset_left = 20.0
+offset_top = 925.0
+offset_right = 220.0
+offset_bottom = 950.0
+text = "Upgrade points: 0"
+
+[node name="RewardToast" type="Label" parent="Root"]
+unique_name_in_owner = true
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -420.0
+offset_top = 60.0
+offset_right = -20.0
+offset_bottom = 120.0
+grow_horizontal = 0
+theme_override_font_sizes/font_size = 18
+horizontal_alignment = 2

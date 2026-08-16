@@ -1,0 +1,22 @@
+{
+  "schemaVersion": "1.0",
+  "type": "monster",
+  "id": "monster_gromp_v1",
+  "contentVersion": 1,
+  "styleRef": "MOBA_FANTASY_V1",
+  "campType": "gromp",
+  "stats": {
+    "health": 900,
+    "attack": 55,
+    "armor": 18,
+    "magicResist": 10,
+    "moveSpeed": 2.2,
+    "attackRange": 1.8,
+    "attackInterval": 1.4,
+    "goldReward": 130,
+    "xpReward": 110
+  },
+  "assets": {
+    "model": "assets/jungle/gromp/model.glb"
+  }
+}

@@ -16,7 +16,7 @@
     "description": "Grants a small shield after 5s out of combat."
   },
   "active": null,
-  "buildsFrom": [],
+  "buildsFrom": ["item_cloth_armor"],
   "assets": {
     "icon": "assets/items/aegis/icon.webp",
     "model": null

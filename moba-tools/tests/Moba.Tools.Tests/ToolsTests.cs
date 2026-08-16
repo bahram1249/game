@@ -31,7 +31,7 @@ public class PromptGeneratorTests
         var gen = new PromptGenerator(LoadContent(), FindPromptsRoot());
         var prompts = gen.GenerateAll();
 
-        Assert.Equal(5 + 3 + 3 + 4, prompts.Count);
+        Assert.Equal(5 + 3 + 3 + 7 + 2, prompts.Count);
         Assert.All(prompts, p => Assert.Contains("MOBA_FANTASY_V1", p.Prompt));
     }
 

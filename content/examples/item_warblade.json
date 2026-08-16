@@ -13,7 +13,7 @@
   },
   "passive": null,
   "active": null,
-  "buildsFrom": [],
+  "buildsFrom": ["item_long_sword", "item_cloth_armor"],
   "assets": {
     "icon": "assets/items/warblade/icon.webp",
     "model": null

@@ -1,0 +1,20 @@
+{
+  "schemaVersion": "1.0",
+  "type": "item",
+  "id": "item_long_sword",
+  "contentVersion": 1,
+  "category": "attack",
+  "rarity": "common",
+  "price": 500,
+  "sellPrice": 350,
+  "stats": {
+    "attack": 15
+  },
+  "passive": null,
+  "active": null,
+  "buildsFrom": [],
+  "assets": {
+    "icon": "assets/items/long_sword/icon.webp",
+    "model": null
+  }
+}

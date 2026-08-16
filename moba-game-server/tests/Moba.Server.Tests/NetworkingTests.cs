@@ -70,10 +70,10 @@ public class NetworkingTests
     [Fact]
     public void SerializeSnapshot_RoundTripsEntityCount()
     {
-        var snapshot = new SnapshotMessage(42, 100, 50, 2, -1, "base_destroyed", true, 600.0, new[]
+        var snapshot = new SnapshotMessage(42, 100, 50, 2, 1, "{\"q\":2}", -1, "base_destroyed", true, 600.0, new[]
         {
-            new EntitySnapshot("p1", "hero", "hero_fire_mage", "blue", 0, -20f, -20f, 550f, 550f, 350f, 350f, 1, 3, 1),
-            new EntitySnapshot("mn_1", "minion", "", "red", 1, 10f, 10f, 420f, 420f, 0f, 0f, 0, 0, 0),
+            new EntitySnapshot("p1", "hero", "hero_fire_mage", "blue", 0, -20f, -20f, 550f, 550f, 350f, 350f, 1, 3, 1, 1, "{\"q\":2}"),
+            new EntitySnapshot("mn_1", "minion", "", "red", 1, 10f, 10f, 420f, 420f, 0f, 0f, 0, 0, 0, 0, "{}"),
         }, Array.Empty<string>());
 
         var json = Protocol.SerializeSnapshot(snapshot);
@@ -210,12 +210,61 @@ public class NetworkingTests
         Assert.NotNull(player);
         player!.Gold = 5000;
 
-        sim.ApplyIntent("p1", 1, null, null, null, new IntentBuy("item_warblade"));
+        sim.ApplyIntent("p1", 1, null, null, null, new IntentBuy("item_long_sword"));
+        sim.ApplyIntent("p1", 2, null, null, null, new IntentBuy("item_cloth_armor"));
+        sim.ApplyIntent("p1", 3, null, null, null, new IntentBuy("item_warblade"));
 
         Assert.Single(player.Inventory);
-        Assert.Equal(5000 - 1300, player.Gold);
-        Assert.Equal(550f, player.MaxHp);
-        Assert.True(player.Attack > 0f);
+        Assert.Contains("item_warblade", player.Inventory);
+        Assert.Equal(5000 - 500 - 400 - (1300 - 500 - 400), player.Gold);
+        Assert.True(player.Armor > 18f, "cloth armor should apply armor");
+        Assert.True(player.Attack > 48f, "warblade attack should apply");
+    }
+
+    [Fact]
+    public void Simulation_BuyRecipe_ConsumesOwnedComponents()
+    {
+        var sim = CreateSim(LoadContent());
+        var player = sim.AddPlayer("p1", "alice", 0, "hero_fire_mage");
+        Assert.NotNull(player);
+        player!.Gold = 5000;
+
+        sim.ApplyIntent("p1", 1, null, null, null, new IntentBuy("item_long_sword"));
+        sim.ApplyIntent("p1", 2, null, null, null, new IntentBuy("item_cloth_armor"));
+        sim.ApplyIntent("p1", 3, null, null, null, new IntentBuy("item_warblade"));
+
+        Assert.Single(player.Inventory);
+        Assert.Contains("item_warblade", player.Inventory);
+    }
+
+    [Fact]
+    public void Simulation_BuyRecipe_WithoutComponents_Fails()
+    {
+        var sim = CreateSim(LoadContent());
+        var player = sim.AddPlayer("p1", "alice", 0, "hero_fire_mage");
+        Assert.NotNull(player);
+        player!.Gold = 5000;
+
+        sim.ApplyIntent("p1", 1, null, null, null, new IntentBuy("item_warblade"));
+
+        Assert.Empty(player.Inventory);
+    }
+
+    [Fact]
+    public void Simulation_SellItem_RefundsGoldAndRemovesStats()
+    {
+        var sim = CreateSim(LoadContent());
+        var player = sim.AddPlayer("p1", "alice", 0, "hero_fire_mage");
+        Assert.NotNull(player);
+        player!.Gold = 5000;
+
+        sim.ApplyIntent("p1", 1, null, null, null, new IntentBuy("item_long_sword"));
+        var attackWithItem = player.Attack;
+        sim.ApplyIntent("p1", 2, null, null, null, null, null, new IntentSell("item_long_sword"));
+
+        Assert.Empty(player.Inventory);
+        Assert.True(player.Gold >= 5000 - 500 + 350, "sell should refund sellPrice");
+        Assert.True(player.Attack < attackWithItem, "selling should remove item attack");
     }
 
     [Fact]
@@ -565,5 +614,279 @@ public class NetworkingTests
         using var cts = new CancellationTokenSource(timeout);
         var task = reader.ReadLineAsync(cts.Token);
         return await task;
+    }
+
+    [Fact]
+    public void Simulation_LevelUp_ScalesStatsAndGrantsAbilityPoint()
+    {
+        var sim = CreateSim(LoadContent());
+        var player = sim.AddPlayer("p1", "alice", 0, "hero_fire_mage")!;
+        var baseAttack = player.Attack;
+        var baseMaxHp = player.MaxHp;
+        var baseMana = player.MaxMana;
+
+        player.LevelUp();
+        player.LevelUp();
+
+        Assert.Equal(3, player.Level);
+        Assert.True(player.Attack > baseAttack, "attack should scale with level");
+        Assert.True(player.MaxHp > baseMaxHp, "hp should scale with level");
+        Assert.True(player.MaxMana > baseMana, "mana should scale with level");
+        Assert.Equal(2, player.AbilityPoints);
+    }
+
+    [Fact]
+    public void Simulation_SpendAbilityPoint_RaisesRank()
+    {
+        var sim = CreateSim(LoadContent());
+        var player = sim.AddPlayer("p1", "alice", 0, "hero_fire_mage")!;
+        player.AbilityPoints = 1;
+
+        Assert.True(player.SpendAbilityPoint("q"));
+        Assert.Equal(2, player.GetRank("q"));
+        Assert.Equal(0, player.AbilityPoints);
+    }
+
+    [Fact]
+    public void Simulation_SpendAbilityPoint_CapsUltimateAt3()
+    {
+        var sim = CreateSim(LoadContent());
+        var player = sim.AddPlayer("p1", "alice", 0, "hero_fire_mage")!;
+        player.AbilityPoints = 9;
+
+        for (var i = 0; i < 5; i++) player.SpendAbilityPoint("r");
+        Assert.Equal(3, player.GetRank("r"));
+        Assert.True(player.AbilityPoints > 0, "points beyond ultimate cap should remain");
+    }
+
+    [Fact]
+    public void Simulation_ManaRegens_OverTime()
+    {
+        var sim = CreateSim(LoadContent());
+        var player = sim.AddPlayer("p1", "alice", 0, "hero_fire_mage")!;
+        player.Mana = 0f;
+        player.ManaRegen = 10f;
+
+        for (var i = 0; i < 30 * 5; i++) sim.Tick(1f / 30f);
+
+        Assert.True(player.Mana > 0f, "mana should regenerate");
+        Assert.True(player.Mana <= player.MaxMana, "mana should not exceed max");
+    }
+
+    [Fact]
+    public void Simulation_RankedAbility_DealsMoreDamage()
+    {
+        var sim = CreateSim(LoadContent());
+        var caster = sim.AddPlayer("p1", "alice", 0, "hero_fire_mage")!;
+        caster.Mana = caster.MaxMana;
+
+        var target1 = sim.AddPlayer("p2", "bob", 1, "hero_shadow_blade")!;
+        target1.Position = caster.Position + new SimVec(3, 0);
+        var rank1Before = target1.Hp;
+        sim.ApplyIntent("p1", 1, null, new IntentCast("q", target1.Position.X, target1.Position.Z), null, null);
+        var rank1Loss = rank1Before - target1.Hp;
+
+        caster.AbilityPoints = 1;
+        caster.SpendAbilityPoint("q");
+        var target2 = sim.AddPlayer("p3", "carl", 1, "hero_shadow_blade")!;
+        target2.Position = caster.Position + new SimVec(-3, 0);
+        var rank2Before = target2.Hp;
+        sim.ApplyIntent("p1", 2, null, new IntentCast("q", target2.Position.X, target2.Position.Z), null, null);
+        var rank2Loss = rank2Before - target2.Hp;
+
+        Assert.Equal(2, caster.GetRank("q"));
+        Assert.True(rank2Loss > rank1Loss, $"rank 2 ({rank2Loss}) should out-damage rank 1 ({rank1Loss})");
+    }
+
+    [Fact]
+    public void Simulation_PassiveGold_AccruesPerSecond()
+    {
+        var sim = CreateSim(LoadContent());
+        var player = sim.AddPlayer("p1", "alice", 0, "hero_fire_mage")!;
+        var start = player.Gold;
+
+        for (var i = 0; i < 30 * 10; i++) sim.Tick(1f / 30f);
+
+        Assert.True(player.Gold >= start + 10, $"should accrue ~2 gold/sec over 10s, got {player.Gold - start}");
+    }
+
+    [Fact]
+    public void Simulation_HeroKill_SharedRewardsToNearbyAlly()
+    {
+        var sim = CreateSim(LoadContent());
+        var killer = sim.AddPlayer("p1", "alice", 0, "hero_shadow_blade")!;
+        var ally = sim.AddPlayer("p2", "zoe", 0, "hero_fire_mage")!;
+        var victim = sim.AddPlayer("p3", "bob", 1, "hero_iron_guardian")!;
+        victim.Position = killer.Position + new SimVec(2, 0);
+        ally.Position = killer.Position + new SimVec(1, 0);
+        var allyGoldStart = ally.Gold;
+
+        sim.ApplyIntent("p1", 1, null, null, new IntentAttack("p3"), null);
+        for (var i = 0; i < 30 * 90; i++)
+        {
+            sim.Tick(1f / 30f);
+            if (victim.IsDead) break;
+        }
+
+        Assert.True(victim.IsDead, "victim should die");
+        Assert.True(ally.Gold > allyGoldStart, "nearby ally should earn shared kill gold");
+        Assert.True(ally.Xp > 0, "nearby ally should earn shared kill xp");
+    }
+
+    [Fact]
+    public void Simulation_TowerKill_GrantsRewardToAttacker()
+    {
+        var sim = CreateSim(LoadContent());
+        var player = sim.AddPlayer("p1", "alice", 0, "hero_fire_mage")!;
+        var tower = sim.Entities.OfType<TowerState>().First(t => t.Team == 1);
+        tower.Position = player.Position + new SimVec(1, 0);
+        tower.Hp = 10f;
+        var goldStart = player.Gold;
+
+        sim.ApplyIntent("p1", 1, null, null, new IntentAttack(tower.Id), null);
+        for (var i = 0; i < 30 * 10; i++)
+        {
+            sim.Tick(1f / 30f);
+            if (tower.IsDead) break;
+        }
+
+        Assert.True(tower.IsDead, "tower should die");
+        Assert.True(player.Gold >= goldStart + 150, $"tower kill should grant 150 gold, got {player.Gold - goldStart}");
+    }
+
+    [Fact]
+    public void Simulation_JungleCamps_SpawnNeutralMonsters()
+    {
+        var sim = CreateSim(LoadContent());
+        var monsters = sim.Entities.OfType<MonsterState>().ToList();
+
+        Assert.NotEmpty(monsters);
+        Assert.All(monsters, m => Assert.Equal(2, m.Team));
+        Assert.Contains(monsters, m => m.CampId.Contains("wolves"));
+    }
+
+    [Fact]
+    public void Simulation_MonsterKill_GrantsGoldAndXp()
+    {
+        var sim = CreateSim(LoadContent());
+        var player = sim.AddPlayer("p1", "alice", 0, "hero_fire_mage")!;
+        var monster = sim.Entities.OfType<MonsterState>().First();
+        player.Position = monster.CampAnchor + new SimVec(1, 0);
+        monster.Hp = 5f;
+        var goldStart = player.Gold;
+
+        sim.ApplyIntent("p1", 1, null, null, new IntentAttack(monster.Id), null);
+        for (var i = 0; i < 30 * 10; i++)
+        {
+            sim.Tick(1f / 30f);
+            if (monster.IsDead) break;
+        }
+
+        Assert.True(monster.IsDead, "monster should die");
+        Assert.True(player.Gold > goldStart, "monster kill should grant gold");
+        Assert.True(player.Xp > 0, "monster kill should grant xp");
+    }
+
+    [Fact]
+    public void Simulation_JungleCamp_RespawnsAfterInterval()
+    {
+        var sim = CreateSim(LoadContent());
+        var camp = sim.Entities.OfType<MonsterState>().First();
+        var campId = camp.CampId;
+        var originalIds = sim.Entities.OfType<MonsterState>().Where(m => m.CampId == campId).Select(m => m.Id).ToHashSet();
+
+        foreach (var m in sim.Entities.OfType<MonsterState>().Where(m => m.CampId == campId))
+        {
+            m.Hp = 0f;
+            m.IsDead = true;
+        }
+
+        var respawnInterval = FindRespawnInterval(campId);
+        for (var i = 0; i < (int)(respawnInterval * 30) + 30; i++) sim.Tick(1f / 30f);
+
+        var respawned = sim.Entities.OfType<MonsterState>().Where(m => m.CampId == campId && !m.IsDead).Select(m => m.Id).ToList();
+        Assert.NotEmpty(respawned);
+        Assert.DoesNotContain(respawned, id => originalIds.Contains(id));
+    }
+
+    private static float FindRespawnInterval(string campId)
+    {
+        using var doc = System.Text.Json.JsonDocument.Parse(File.ReadAllText(FindContentRoot() + "/examples/camp_wolves_v1.json"));
+        if (doc.RootElement.TryGetProperty("respawnInterval", out var ri)) return ri.GetSingle();
+        using var doc2 = System.Text.Json.JsonDocument.Parse(File.ReadAllText(FindContentRoot() + "/examples/camp_gromp_v1.json"));
+        return doc2.RootElement.TryGetProperty("respawnInterval", out var ri2) ? ri2.GetSingle() : 90f;
+    }
+
+    [Fact]
+    public void Simulation_Monster_LeashesBackWhenChasedOut()
+    {
+        var sim = CreateSim(LoadContent());
+        var monster = sim.Entities.OfType<MonsterState>().First();
+        var player = sim.AddPlayer("p1", "alice", 0, "hero_fire_mage")!;
+        var anchor = monster.CampAnchor;
+        player.Position = anchor;
+
+        sim.ApplyIntent("p1", 1, null, null, new IntentAttack(monster.Id), null);
+        var attacked = false;
+        for (var i = 0; i < 30 * 2; i++)
+        {
+            sim.Tick(1f / 30f);
+            if (monster.Hp < monster.MaxHp) attacked = true;
+        }
+        Assert.True(attacked, "monster should aggro and attack the player");
+
+        // Drag the player far away and cancel their chase so the monster exceeds its leash range.
+        player.Position = anchor + new SimVec(30, 30);
+        player.TargetId = null;
+        player.PendingMove = null;
+        for (var i = 0; i < 30 * 20; i++) sim.Tick(1f / 30f);
+
+        Assert.Equal(anchor.X, monster.Position.X, 1f);
+        Assert.Equal(anchor.Z, monster.Position.Z, 1f);
+        Assert.Equal(monster.MaxHp, monster.Hp);
+    }
+
+    [Fact]
+    public void Simulation_Bot_BuysItemWithGold()
+    {
+        var sim = CreateSim(LoadContent());
+        var bot = sim.AddBot("b1", "rex", 0)!;
+        bot.Gold = 700;
+
+        sim.BotBuyUpgrade(bot);
+
+        Assert.NotEmpty(bot.Inventory);
+        Assert.True(bot.Gold < 700, "bot should spend gold on an item");
+        Assert.True(bot.Attack > 0f || bot.Armor > 0f, "item stats should apply");
+    }
+
+    [Fact]
+    public void Simulation_Bot_BuysRecipeFromOwnedComponents()
+    {
+        var sim = CreateSim(LoadContent());
+        var bot = sim.AddBot("b1", "rex", 0)!;
+        bot.Gold = 5000;
+        sim.ApplyIntent("b1", 1, null, null, null, new IntentBuy("item_long_sword"));
+        sim.ApplyIntent("b1", 2, null, null, null, new IntentBuy("item_cloth_armor"));
+
+        sim.BotBuyUpgrade(bot);
+
+        Assert.Contains("item_warblade", bot.Inventory);
+        Assert.DoesNotContain("item_long_sword", bot.Inventory);
+        Assert.DoesNotContain("item_cloth_armor", bot.Inventory);
+    }
+
+    [Fact]
+    public void Simulation_Bot_SpendsAbilityPointsOnLevelUp()
+    {
+        var sim = CreateSim(LoadContent());
+        var bot = sim.AddBot("b1", "rex", 0, "hero_fire_mage")!;
+        bot.AbilityPoints = 2;
+        bot.IsDead = false;
+
+        for (var i = 0; i < 30 * 3; i++) sim.Tick(1f / 30f);
+
+        Assert.Equal(0, bot.AbilityPoints);
+        Assert.True(bot.GetRank("q") >= 2, "bot should rank up Q with its ability points");
     }
 }

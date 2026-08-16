@@ -1,0 +1,22 @@
+{
+  "schemaVersion": "1.0",
+  "type": "monster",
+  "id": "monster_wolf_v1",
+  "contentVersion": 1,
+  "styleRef": "MOBA_FANTASY_V1",
+  "campType": "wolves",
+  "stats": {
+    "health": 480,
+    "attack": 32,
+    "armor": 10,
+    "magicResist": 5,
+    "moveSpeed": 2.6,
+    "attackRange": 1.5,
+    "attackInterval": 1.1,
+    "goldReward": 60,
+    "xpReward": 45
+  },
+  "assets": {
+    "model": "assets/jungle/wolf/model.glb"
+  }
+}

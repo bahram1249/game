@@ -10,6 +10,12 @@ public sealed class MatchSimulation
     public const float DefaultMatchDuration = 600f;
     public const int KillGoldReward = 250;
     public const int KillXpReward = 150;
+    public const float PassiveGoldPerSecond = 2f;
+    public const float SharedXpRadius = 12f;
+    public const int TowerKillGoldReward = 150;
+    public const int TowerKillXpReward = 100;
+    public const int BaseKillGoldReward = 300;
+    public const int BaseKillXpReward = 150;
 
     private readonly ContentRegistry _content;
     private readonly MapDefinition _map;
@@ -19,10 +25,31 @@ public sealed class MatchSimulation
     private readonly Dictionary<string, PlayerState> _players = new();
     private readonly Dictionary<string, SimEntity> _entities = new();
     private readonly Dictionary<string, List<SimVec>> _lanePaths = new();
+    private readonly List<CampSpawn> _camps = new();
+
+    private sealed class CampSpawn
+    {
+        public CampSpawn(string campId, string name, SimVec position, JungleCampDefinition def)
+        {
+            CampId = campId;
+            Name = name;
+            Position = position;
+            Def = def;
+            RespawnTimer = (float)def.RespawnInterval;
+        }
+
+        public string CampId { get; }
+        public string Name { get; }
+        public SimVec Position { get; }
+        public JungleCampDefinition Def { get; }
+        public float RespawnTimer { get; set; }
+    }
 
     private int _minionSeq;
+    private int _campSeq;
     private double _matchTime;
     private double _waveElapsed;
+    private double _goldElapsed;
     private int _waveIndex;
     public int VictoryTeam { get; private set; } = -1;
     public string? VictoryReason { get; private set; }
@@ -36,6 +63,7 @@ public sealed class MatchSimulation
         _matchDuration = matchDuration > 0 ? matchDuration : DefaultMatchDuration;
         ParseLanePaths();
         BuildStructures();
+        BuildJungleCamps();
     }
 
     public double MatchTimeRemaining => Math.Max(0, _matchDuration - _matchTime);
@@ -133,6 +161,61 @@ public sealed class MatchSimulation
         _ => "tower_outer_v1",
     };
 
+    private void BuildJungleCamps()
+    {
+        if (!_map.Gameplay.TryGetValue("jungleSpawns", out var spawns)) return;
+        foreach (var spawn in spawns)
+        {
+            var parts = spawn.Split(':');
+            if (parts.Length < 3) continue;
+            var campId = parts[0];
+            var campName = parts[1];
+            var xy = parts[2].Split(',');
+            if (xy.Length != 2 || !float.TryParse(xy[0], out var x) || !float.TryParse(xy[1], out var z)) continue;
+            var def = _content.JungleCamps.GetValueOrDefault(campId);
+            if (def is null) continue;
+            var anchor = new SimVec(x, z);
+            _camps.Add(new CampSpawn(campId, campName, anchor, def));
+            SpawnCampMonsters(campName, def, anchor);
+        }
+    }
+
+    private void SpawnCampMonsters(string campName, JungleCampDefinition def, SimVec anchor)
+    {
+        foreach (var monsterId in def.Composition)
+        {
+            if (!_content.Monsters.TryGetValue(monsterId, out var mdef)) continue;
+            var offset = _campSeq % 3;
+            var pos = new SimVec(
+                anchor.X + (offset == 0 ? 1f : -1f),
+                anchor.Z + (offset == 2 ? 1f : -1f));
+            var monster = new MonsterState
+            {
+                Id = $"jc_{campName}_{++_campSeq}",
+                Type = "monster",
+                Faction = "neutral",
+                Team = 2,
+                MonsterId = mdef.Id,
+                CampId = def.Id,
+                CampName = campName,
+                Buff = def.Buff ?? "",
+                Position = pos,
+                CampAnchor = pos,
+                AlertRadius = 6f,
+                MaxHp = GetFloat(mdef.Stats, "health", 400f),
+                Hp = GetFloat(mdef.Stats, "health", 400f),
+                Attack = GetFloat(mdef.Stats, "attack", 30f),
+                Armor = GetFloat(mdef.Stats, "armor", 10f),
+                MagicResist = GetFloat(mdef.Stats, "magicResist", 5f),
+                AttackRange = GetFloat(mdef.Stats, "attackRange", 1.5f),
+                AttackInterval = GetFloat(mdef.Stats, "attackInterval", 1.2f),
+                GoldReward = GetFloat(mdef.Stats, "goldReward", 60f),
+                XpReward = GetFloat(mdef.Stats, "xpReward", 45f),
+            };
+            _entities[monster.Id] = monster;
+        }
+    }
+
     public const int MaxPlayersPerTeam = 5;
 
     public PlayerState? AddPlayer(string playerId, string name, int team, string? requestedHeroId = null)
@@ -199,7 +282,7 @@ public sealed class MatchSimulation
 
     public PlayerState? GetPlayer(string playerId) => _players.GetValueOrDefault(playerId);
 
-    public void ApplyIntent(string playerId, long seq, IntentMove? move, IntentCast? cast, IntentAttack? attack, IntentBuy? buy)
+    public void ApplyIntent(string playerId, long seq, IntentMove? move, IntentCast? cast, IntentAttack? attack, IntentBuy? buy, IntentRank? rank = null, IntentSell? sell = null)
     {
         var player = _players.GetValueOrDefault(playerId);
         if (player is null) return;
@@ -208,6 +291,8 @@ public sealed class MatchSimulation
         if (move is not null) player.PendingMove = move;
         if (attack is not null) player.TargetId = attack.TargetId;
         if (buy is not null) BuyItem(player, buy.ItemId);
+        if (sell is not null) SellItem(player, sell.ItemId);
+        if (rank is not null) player.SpendAbilityPoint(rank.Slot);
         if (cast is not null) CastAbility(player, cast);
     }
 
@@ -215,10 +300,43 @@ public sealed class MatchSimulation
     {
         if (player.Inventory.Count >= 6) return;
         var item = _content.Items.GetValueOrDefault(itemId);
-        if (item is null || player.Gold < item.Price) return;
-        player.Gold -= item.Price;
+        if (item is null) return;
+        var componentCost = 0;
+        var owned = new HashSet<string>();
+        if (item.BuildsFrom is not null)
+        {
+            foreach (var componentId in item.BuildsFrom)
+            {
+                if (!player.Inventory.Remove(componentId))
+                {
+                    foreach (var id in owned) player.Inventory.Add(id);
+                    return;
+                }
+                owned.Add(componentId);
+                if (_content.Items.TryGetValue(componentId, out var comp)) componentCost += comp.Price;
+            }
+        }
+        var netCost = Math.Max(item.Price - componentCost, 0);
+        if (player.Gold < netCost)
+        {
+            foreach (var id in owned) player.Inventory.Add(id);
+            return;
+        }
+        player.Gold -= netCost;
         player.Inventory.Add(itemId);
         player.ApplyItemStats(item.Stats);
+    }
+
+    public bool SellItem(PlayerState player, string itemId)
+    {
+        if (player is null || !player.Inventory.Contains(itemId)) return false;
+        var item = _content.Items.GetValueOrDefault(itemId);
+        if (item is null) return false;
+        var sellPrice = item.SellPrice ?? (int)(item.Price * 0.7f);
+        player.Inventory.Remove(itemId);
+        player.RemoveItemStats(item.Stats);
+        player.Gold += sellPrice;
+        return true;
     }
 
     private void CastAbility(PlayerState player, IntentCast cast)
@@ -240,7 +358,8 @@ public sealed class MatchSimulation
             {
                 if (effect.Type == "damage")
                 {
-                    var amount = (float)(effect.Base ?? 10f) + (float)(effect.Scaling ?? 0f) * player.Attack;
+                    var rankMult = RankMult(player.GetRank(cast.Slot));
+                    var amount = ((float)(effect.Base ?? 10f) + (float)(effect.Scaling ?? 0f) * player.Attack) * rankMult;
                     var damageType = effect.DamageType ?? "magic";
                     e.TakeDamage(amount, damageType);
                     applied = true;
@@ -254,6 +373,14 @@ public sealed class MatchSimulation
             if (applied)
             {
                 e.LastDamagedBy = player.PlayerId;
+                if (e.IsDead && e.Type == "hero" && _players.TryGetValue(e.Id, out var victim))
+                {
+                    HandleKill(e, player);
+                }
+                else if (e.IsDead && e.Type is "minion" or "monster" or "tower" or "base")
+                {
+                    HandleKill(e, player);
+                }
                 SyncHeroFromEntity(e);
             }
         }
@@ -297,11 +424,14 @@ public sealed class MatchSimulation
         TickCount++;
         _matchTime += delta;
         DecayStatuses(delta);
+        ApplyManaRegen(delta);
+        ApplyPassiveGold(delta);
         UpdatePlayers(delta);
         UpdateBots(delta);
         UpdateRespawns(delta);
         SpawnWaves(delta);
         UpdateMinions(delta);
+        UpdateMonsters(delta);
         UpdateTowers(delta);
         CheckVictory();
     }
@@ -400,10 +530,47 @@ public sealed class MatchSimulation
             killer.Kills++;
             victim.Deaths++;
             MaybeLevelUp(killer);
+            ShareHeroKillRewards(target.Position, killer.Team, killer.PlayerId);
             victim.IsDead = true;
             victim.RespawnTimer = HeroRespawnDelay;
             victim.TargetId = null;
             target.IsDead = true;
+        }
+        else if (target.Type == "tower")
+        {
+            killer.Gold += TowerKillGoldReward;
+            killer.Xp += TowerKillXpReward;
+            killer.Kills++;
+            MaybeLevelUp(killer);
+        }
+        else if (target.Type is "monster" or "jungle")
+        {
+            var monster = (MonsterState)target;
+            killer.Gold += (int)monster.GoldReward;
+            killer.Xp += (int)monster.XpReward;
+            MaybeLevelUp(killer);
+            if (monster.Buff.Length > 0)
+            {
+                killer.Statuses[monster.Buff] = 30f;
+            }
+        }
+        else if (target.Type == "base")
+        {
+            killer.Gold += BaseKillGoldReward;
+            killer.Xp += BaseKillXpReward;
+            MaybeLevelUp(killer);
+        }
+    }
+
+    private void ShareHeroKillRewards(SimVec killPos, int killerTeam, string killerId)
+    {
+        foreach (var ally in _players.Values)
+        {
+            if (ally.Team != killerTeam || ally.PlayerId == killerId || ally.IsDead) continue;
+            if (ally.Position.DistanceSq(killPos) > SharedXpRadius * SharedXpRadius) continue;
+            ally.Gold += KillGoldReward / 3;
+            ally.Xp += KillXpReward / 2;
+            MaybeLevelUp(ally);
         }
     }
 
@@ -443,13 +610,32 @@ public sealed class MatchSimulation
         while (player.Xp >= XpToNext(player.Level))
         {
             player.Xp -= XpToNext(player.Level);
-            player.Level++;
-            player.MaxHp += 40f;
-            player.Hp = player.MaxHp;
+            player.LevelUp();
         }
     }
 
     private static int XpToNext(int level) => 100 + 60 * (level - 1);
+
+    private void ApplyManaRegen(float delta)
+    {
+        foreach (var player in _players.Values)
+        {
+            if (player.IsDead) continue;
+            player.Mana = MathF.Min(player.MaxMana, player.Mana + player.ManaRegen * delta);
+        }
+    }
+
+    private void ApplyPassiveGold(float delta)
+    {
+        _goldElapsed += delta;
+        if (_goldElapsed < 1f) return;
+        _goldElapsed = 0f;
+        foreach (var player in _players.Values)
+        {
+            if (player.IsDead) continue;
+            player.Gold += (int)PassiveGoldPerSecond;
+        }
+    }
 
     private void SpawnWaves(float delta)
     {
@@ -538,6 +724,97 @@ public sealed class MatchSimulation
         }
     }
 
+    private void UpdateMonsters(float delta)
+    {
+        foreach (var monster in _entities.Values.OfType<MonsterState>())
+        {
+            if (monster.IsDead) continue;
+
+            // Leash: too far from camp -> reset and heal.
+            if (monster.LeashTimer > 0f) monster.LeashTimer -= delta;
+            if (monster.TargetId is not null && monster.Position.DistanceSq(monster.CampAnchor) > (monster.AlertRadius * 2f) * (monster.AlertRadius * 2f))
+            {
+                monster.TargetId = null;
+                monster.Position = monster.CampAnchor;
+                monster.Hp = monster.MaxHp;
+                monster.LeashTimer = 0f;
+            }
+
+            if (monster.TargetId is not null && _entities.TryGetValue(monster.TargetId, out var t))
+            {
+                if (t.IsDead)
+                {
+                    monster.TargetId = null;
+                }
+                else if (monster.Position.Distance(t.Position) <= monster.AttackRange)
+                {
+                    monster.AttackTimer += delta;
+                    if (monster.AttackTimer >= monster.AttackInterval)
+                    {
+                        monster.AttackTimer = 0f;
+                        t.TakeDamage(monster.Attack, "physical");
+                        t.LastDamagedBy = monster.Id;
+                        if (t.Type == "hero" && _players.TryGetValue(t.Id, out var hp))
+                        {
+                            hp.Hp = t.Hp;
+                        }
+                    }
+                    continue;
+                }
+                else
+                {
+                    var dir = monster.Position.DirectionTo(t.Position);
+                    monster.Position += dir * (2.6f * delta);
+                }
+            }
+
+            if (monster.TargetId is null)
+            {
+                monster.TargetId = FindNearbyEnemy(monster, monster.AlertRadius)?.Id;
+                if (monster.TargetId is not null)
+                {
+                    monster.LeashTimer = MonsterState.MaxLeash;
+                }
+            }
+        }
+
+        // Respawn dead camps after interval.
+        RespawnJungleCamps(delta);
+    }
+
+    private void RespawnJungleCamps(float delta)
+    {
+        foreach (var camp in _camps)
+        {
+            var alive = _entities.Values.OfType<MonsterState>().Any(m => m.CampId == camp.CampId && !m.IsDead);
+            if (alive) continue;
+            camp.RespawnTimer -= delta;
+            if (camp.RespawnTimer <= 0f)
+            {
+                camp.RespawnTimer = (float)camp.Def.RespawnInterval;
+                SpawnCampMonsters(camp.Name, camp.Def, camp.Position);
+            }
+        }
+    }
+
+    private SimEntity? FindNearbyEnemy(SimEntity self, float radius)
+    {
+        SimEntity? best = null;
+        var bestDist = float.MaxValue;
+        foreach (var e in _entities.Values)
+        {
+            if (e.Id == self.Id || e.IsDead) continue;
+            if (e.Type == "base" || e.Type == "tower") continue;
+            if (e.Team == self.Team) continue;
+            var pos = e.Type == "hero" && _players.TryGetValue(e.Id, out var hp) ? hp.Position : e.Position;
+            var d = self.Position.DistanceSq(pos);
+            if (d > radius * radius || d >= bestDist) continue;
+            bestDist = d;
+            best = e;
+        }
+        return best;
+    }
+
     private void MoveAlongPath(MinionState minion, float delta)
     {
         if (minion.PathIndex >= minion.LanePath.Count) return;
@@ -589,6 +866,7 @@ public sealed class MatchSimulation
         foreach (var e in _entities.Values)
         {
             if (e.Id == self.Id || e.IsDead || e.Team == self.Team || e.Type == "hero") continue;
+            if (e.Type == "monster") continue;
             if (!allowBase && e.Type == "base") continue;
             var d = self.Position.DistanceSq(e.Position);
             if (d < bestDist)
@@ -663,7 +941,8 @@ public sealed class MatchSimulation
             {
                 if (effect.Type == "damage")
                 {
-                    var amount = (float)(effect.Base ?? 10f) + (float)(effect.Scaling ?? 0f) * caster.Attack;
+                    var rankMult = RankMult(caster.GetRank(slot));
+                    var amount = ((float)(effect.Base ?? 10f) + (float)(effect.Scaling ?? 0f) * caster.Attack) * rankMult;
                     e.TakeDamage(amount, effect.DamageType ?? "magic");
                     e.LastDamagedBy = caster.PlayerId;
                     if (e.Type == "hero" && _players.TryGetValue(e.Id, out var victim))
@@ -696,6 +975,7 @@ public sealed class MatchSimulation
         foreach (var e in _entities.Values)
         {
             if (e.Id == bot.PlayerId || e.IsDead || e.Team == bot.Team || e.Type == "base") continue;
+            if (e.Type == "monster") continue;
             var pos = e.Type == "hero" && _players.TryGetValue(e.Id, out var hp) ? hp.Position : e.Position;
             var d = bot.Position.DistanceSq(pos);
             if (d < bestDist)
@@ -706,6 +986,51 @@ public sealed class MatchSimulation
         }
         if (best is not null && MathF.Sqrt(bestDist) <= range) return best;
         return null;
+    }
+
+    public void BotBuyUpgrade(PlayerState bot)
+    {
+        if (bot.Inventory.Count >= 6 || bot.Gold < 300) return;
+        // Preferred item tier: buy a recipe item only if we already own its components;
+        // otherwise buy the most expensive affordable component.
+        var recipes = _content.Items.Values
+            .Where(i => i.BuildsFrom is not null && i.BuildsFrom.Count > 0)
+            .OrderByDescending(i => i.BuildsFrom!.Count(x => bot.Inventory.Contains(x)))
+            .ThenByDescending(i => i.Price);
+        foreach (var item in recipes)
+        {
+            if (TryBuyRecipe(bot, item)) return;
+        }
+        foreach (var item in _content.Items.Values.OrderByDescending(i => i.Price))
+        {
+            if (item.BuildsFrom is not null && item.BuildsFrom.Count > 0) continue;
+            if (item.Price <= bot.Gold)
+            {
+                BuyItem(bot, item.Id);
+                return;
+            }
+        }
+    }
+
+    private bool TryBuyRecipe(PlayerState bot, ItemDefinition item)
+    {
+        if (bot.Inventory.Count >= 6) return false;
+        var componentCost = 0;
+        foreach (var componentId in item.BuildsFrom)
+        {
+            if (!bot.Inventory.Contains(componentId)) return false;
+            if (_content.Items.TryGetValue(componentId, out var comp)) componentCost += comp.Price;
+        }
+        var netCost = Math.Max(item.Price - componentCost, 0);
+        if (bot.Gold < netCost) return false;
+        BuyItem(bot, item.Id);
+        return true;
+    }
+
+    public void BotSpendAbilityPoint(PlayerState bot)
+    {
+        if (bot.AbilityPoints <= 0) return;
+        bot.SpendAbilityPoint("q");
     }
 
     public void BotAttackHero(PlayerState bot, SimEntity target)
@@ -729,6 +1054,8 @@ public sealed class MatchSimulation
     {
         return new SimVec(MathF.Max(-MapHalf, MathF.Min(MapHalf, v.X)), MathF.Max(-MapHalf, MathF.Min(MapHalf, v.Z)));
     }
+
+    private static float RankMult(int rank) => 1f + MathF.Max(rank - 1, 0) * 0.15f;
 
     private static float GetFloat(IReadOnlyDictionary<string, double> stats, string key, float fallback)
     {

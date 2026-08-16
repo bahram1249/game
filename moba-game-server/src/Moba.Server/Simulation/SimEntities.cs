@@ -50,6 +50,24 @@ public sealed class MinionState : SimEntity
     public float XpReward { get; set; }
 }
 
+public sealed class MonsterState : SimEntity
+{
+    public required string MonsterId { get; init; }
+    public required string CampId { get; init; }
+    public required string CampName { get; init; }
+    public required string Buff { get; init; }
+    public SimVec CampAnchor { get; set; }
+    public float AlertRadius { get; set; }
+    public float AttackRange { get; set; }
+    public float AttackInterval { get; set; }
+    public double AttackTimer { get; set; }
+    public string? TargetId { get; set; }
+    public float GoldReward { get; set; }
+    public float XpReward { get; set; }
+    public double LeashTimer { get; set; }
+    public const double MaxLeash = 6f;
+}
+
 public sealed class TowerState : SimEntity
 {
     public required string TowerId { get; init; }

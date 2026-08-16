@@ -125,7 +125,7 @@ func send_join(join_hero: String, join_team: int) -> void:
 		join["heroId"] = join_hero
 	_send_line(JSON.stringify(join))
 
-func send_intent(move: Vector2 = Vector2.ZERO, cast_slot: String = "", cast_target: Vector3 = Vector3.ZERO, attack_target: String = "", buy_item: String = "") -> void:
+func send_intent(move: Vector2 = Vector2.ZERO, cast_slot: String = "", cast_target: Vector3 = Vector3.ZERO, attack_target: String = "", buy_item: String = "", rank_slot: String = "", sell_item: String = "") -> void:
 	if not is_connected:
 		return
 	_last_seq += 1
@@ -138,10 +138,20 @@ func send_intent(move: Vector2 = Vector2.ZERO, cast_slot: String = "", cast_targ
 		intent["attack"] = { "targetId": attack_target }
 	if not buy_item.is_empty():
 		intent["buy"] = { "itemId": buy_item }
+	if not sell_item.is_empty():
+		intent["sell"] = { "itemId": sell_item }
+	if not rank_slot.is_empty():
+		intent["rank"] = { "slot": rank_slot }
 	_send_line(JSON.stringify(intent))
 
 func send_buy(item_id: String) -> void:
 	send_intent(Vector2.ZERO, "", Vector3.ZERO, "", item_id)
+
+func send_sell(item_id: String) -> void:
+	send_intent(Vector2.ZERO, "", Vector3.ZERO, "", "", "", item_id)
+
+func send_rank_up(slot: String) -> void:
+	send_intent(Vector2.ZERO, "", Vector3.ZERO, "", "", slot)
 
 func _send_line(text: String) -> void:
 	var payload := (text + "\n").to_utf8_buffer()

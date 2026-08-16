@@ -45,6 +45,14 @@
       "bases",
       "jungle_camps"
     ],
+    "jungleSpawns": [
+      "camp_wolves_v1:top_jungle_blue:-8,-8:blue",
+      "camp_gromp_v1:mid_jungle_blue:-8,0:blue",
+      "camp_wolves_v1:bottom_jungle_blue:0,-8:blue",
+      "camp_gromp_v1:top_jungle_red:8,8:red",
+      "camp_wolves_v1:mid_jungle_red:8,0:red",
+      "camp_wolves_v1:bottom_jungle_red:0,8:red"
+    ],
     "waveRefs": [
       "wave_classic_v1"
     ]

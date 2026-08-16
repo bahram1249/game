@@ -9,6 +9,8 @@ public sealed class ContentRegistry
     public IReadOnlyDictionary<string, AbilityDefinition> Abilities => _abilities;
     public IReadOnlyDictionary<string, ItemDefinition> Items => _items;
     public IReadOnlyDictionary<string, MinionDefinition> Minions => _minions;
+    public IReadOnlyDictionary<string, MonsterDefinition> Monsters => _monsters;
+    public IReadOnlyDictionary<string, JungleCampDefinition> JungleCamps => _jungleCamps;
     public IReadOnlyDictionary<string, TowerDefinition> Towers => _towers;
     public IReadOnlyDictionary<string, MapDefinition> Maps => _maps;
     public IReadOnlyDictionary<string, StyleDefinition> Styles => _styles;
@@ -18,6 +20,8 @@ public sealed class ContentRegistry
     private readonly Dictionary<string, AbilityDefinition> _abilities = new();
     private readonly Dictionary<string, ItemDefinition> _items = new();
     private readonly Dictionary<string, MinionDefinition> _minions = new();
+    private readonly Dictionary<string, MonsterDefinition> _monsters = new();
+    private readonly Dictionary<string, JungleCampDefinition> _jungleCamps = new();
     private readonly Dictionary<string, TowerDefinition> _towers = new();
     private readonly Dictionary<string, MapDefinition> _maps = new();
     private readonly Dictionary<string, StyleDefinition> _styles = new();
@@ -27,12 +31,14 @@ public sealed class ContentRegistry
     public void AddAbility(AbilityDefinition def) => _abilities[def.Id] = def;
     public void AddItem(ItemDefinition def) => _items[def.Id] = def;
     public void AddMinion(MinionDefinition def) => _minions[def.Id] = def;
+    public void AddMonster(MonsterDefinition def) => _monsters[def.Id] = def;
+    public void AddJungleCamp(JungleCampDefinition def) => _jungleCamps[def.Id] = def;
     public void AddTower(TowerDefinition def) => _towers[def.Id] = def;
     public void AddMap(MapDefinition def) => _maps[def.Id] = def;
     public void AddStyle(StyleDefinition def) => _styles[def.Id] = def;
     public void AddWave(WaveDefinition def) => _waves[def.Id] = def;
 
-    public int TotalCount => _heroes.Count + _abilities.Count + _items.Count + _minions.Count + _towers.Count + _maps.Count + _styles.Count + _waves.Count;
+    public int TotalCount => _heroes.Count + _abilities.Count + _items.Count + _minions.Count + _monsters.Count + _jungleCamps.Count + _towers.Count + _maps.Count + _styles.Count + _waves.Count;
 }
 
 public static class ContentLoader
@@ -76,6 +82,12 @@ public static class ContentLoader
                     break;
                 case "minion":
                     registry.AddMinion(root.Deserialize<MinionDefinition>(Options)!);
+                    break;
+                case "monster":
+                    registry.AddMonster(root.Deserialize<MonsterDefinition>(Options)!);
+                    break;
+                case "jungle_camp":
+                    registry.AddJungleCamp(root.Deserialize<JungleCampDefinition>(Options)!);
                     break;
                 case "tower":
                     registry.AddTower(root.Deserialize<TowerDefinition>(Options)!);

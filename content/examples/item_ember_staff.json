@@ -16,7 +16,7 @@
     "description": "Basic attacks apply a small magic burn."
   },
   "active": null,
-  "buildsFrom": [],
+  "buildsFrom": ["item_sapphire_crystal"],
   "assets": {
     "icon": "assets/items/ember_staff/icon.webp",
     "model": null

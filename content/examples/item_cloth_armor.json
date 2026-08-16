@@ -1,0 +1,20 @@
+{
+  "schemaVersion": "1.0",
+  "type": "item",
+  "id": "item_cloth_armor",
+  "contentVersion": 1,
+  "category": "defense",
+  "rarity": "common",
+  "price": 400,
+  "sellPrice": 280,
+  "stats": {
+    "armor": 12
+  },
+  "passive": null,
+  "active": null,
+  "buildsFrom": [],
+  "assets": {
+    "icon": "assets/items/cloth_armor/icon.webp",
+    "model": null
+  }
+}

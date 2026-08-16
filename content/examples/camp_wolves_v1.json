@@ -1,0 +1,16 @@
+{
+  "schemaVersion": "1.0",
+  "type": "jungle_camp",
+  "id": "camp_wolves_v1",
+  "contentVersion": 1,
+  "campType": "wolves",
+  "respawnInterval": 90.0,
+  "composition": [
+    "monster_wolf_v1",
+    "monster_wolf_v1"
+  ],
+  "buff": null,
+  "assets": {
+    "icon": "assets/jungle/camp_wolves/icon.webp"
+  }
+}

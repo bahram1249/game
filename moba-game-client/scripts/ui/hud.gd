@@ -1,6 +1,10 @@
 extends CanvasLayer
 class_name HUD
 
+signal rank_pressed(slot: String)
+signal shop_buy(item_id: String)
+signal shop_sell(item_id: String)
+
 @onready var health_bar: ProgressBar = %HealthBar
 @onready var mana_bar: ProgressBar = %ManaBar
 @onready var hero_label: Label = %HeroLabel
@@ -16,18 +20,34 @@ class_name HUD
 @onready var w_button: Button = %WButton
 @onready var e_button: Button = %EButton
 @onready var r_button: Button = %RButton
+@onready var rank_q_button: Button = %RankQ
+@onready var rank_w_button: Button = %RankW
+@onready var rank_e_button: Button = %RankE
+@onready var rank_r_button: Button = %RankR
+@onready var ability_points_label: Label = %AbilityPointsLabel
+@onready var reward_toast: Label = %RewardToast
 
 var _hero: Node3D = null
 var _ability_system: Node = null
 var _match: Node = null
-var _slot_buttons := {}
+var _rank_buttons := {}
+var _toast_tween: Tween = null
+var _ability_points := 0
+var _ability_ranks := {}
+var _last_gold := -1
 
 func _ready() -> void:
 	_slot_buttons = {
 		"q": q_button, "w": w_button, "e": e_button, "r": r_button,
 	}
+	_rank_buttons = {
+		"q": rank_q_button, "w": rank_w_button, "e": rank_e_button, "r": rank_r_button,
+	}
 	for slot in _slot_buttons:
 		_slot_buttons[slot].pressed.connect(_on_ability_pressed.bind(slot))
+	for slot in _rank_buttons:
+		_rank_buttons[slot].pressed.connect(_on_rank_pressed.bind(slot))
+	reward_toast.visible = false
 
 func bind(hero: Node3D, ability_system: Node, match: Node) -> void:
 	_hero = hero
@@ -115,10 +135,12 @@ func _update_shop() -> void:
 		item_list.add_child(row)
 
 func _on_buy(item_id: String) -> void:
+	shop_buy.emit(item_id)
 	if _match != null:
 		_match.buy_item(item_id)
 
 func _on_sell(item_id: String) -> void:
+	shop_sell.emit(item_id)
 	if _match != null:
 		_match.sell_item(item_id)
 
@@ -138,20 +160,31 @@ func _update_cooldowns() -> void:
 				button.text = "%s\n%.1fs" % [slot.to_upper(), float(def.get("cooldown", 0.0))]
 
 func update_from_snapshot(snapshot: Dictionary, my_player_id: String) -> void:
-	gold_label.text = "Gold: %d" % int(snapshot.get("gold", 0))
+	var new_gold := int(snapshot.get("gold", 0))
+	if _last_gold >= 0 and new_gold > _last_gold:
+		show_reward("+%d gold" % (new_gold - _last_gold))
+	_last_gold = new_gold
+
+	gold_label.text = "Gold: %d" % new_gold
 	xp_label.text = "Level %d  XP: %d" % [int(snapshot.get("level", 1)), int(snapshot.get("xp", 0))]
 	hero_label.text = "Online  (%s)" % my_player_id
 
 	var time_left := float(snapshot.get("matchTimeLeft", 600.0))
 	match_timer.text = _format_time(time_left)
 
+	var my_ap := 0
+	var my_ranks := {}
 	for e in snapshot.get("entities", []):
 		if e.get("id", "") == my_player_id:
 			health_bar.max_value = e.get("maxHp", 1.0)
 			health_bar.value = e.get("hp", 0.0)
 			mana_bar.max_value = e.get("maxMana", 1.0)
 			mana_bar.value = e.get("mana", 0.0)
+			my_ap = int(e.get("abilityPoints", 0))
+			var ranks_raw: Dictionary = e.get("abilityRanks", {})
+			my_ranks = ranks_raw if ranks_raw is Dictionary else {}
 			break
+	update_ability_ranks(my_ap, my_ranks)
 
 	var victory := int(snapshot.get("victory", -1))
 	if victory >= 0:
@@ -195,3 +228,26 @@ func _on_ability_pressed(slot: String) -> void:
 	var targeting: String = _hero.get_ability_definition(slot).get("targeting", "self")
 	var target_pos := _hero.global_position + (-_hero.global_transform.basis.z * 5.0)
 	_ability_system.cast(_hero, slot, target_pos, null)
+
+func _on_rank_pressed(slot: String) -> void:
+	rank_pressed.emit(slot)
+	if _match != null and _match.has_method("rank_up"):
+		_match.rank_up(slot)
+
+func show_reward(text: String) -> void:
+	reward_toast.text = text
+	reward_toast.visible = true
+	if _toast_tween != null:
+		_toast_tween.kill()
+	_toast_tween = create_tween()
+	_toast_tween.tween_interval(2.0)
+	_toast_tween.tween_callback(func() -> void: reward_toast.visible = false)
+
+func update_ability_ranks(points: int, ranks: Dictionary) -> void:
+	_ability_points = points
+	_ability_ranks = ranks
+	ability_points_label.text = "Upgrade points: %d" % points
+	for slot in _rank_buttons:
+		var rank: int = int(ranks.get(slot, 1))
+		_rank_buttons[slot].text = "+%s (%d)" % [slot.to_upper(), rank]
+		_rank_buttons[slot].disabled = points <= 0

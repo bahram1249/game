@@ -92,7 +92,7 @@ public sealed class TcpGameServer : IDisposable
                         if (playerId is not null)
                         {
                             var intent = msg.Intent!;
-                            _sim.ApplyIntent(playerId, intent.Seq, intent.Move, intent.Cast, intent.Attack, intent.Buy);
+                            _sim.ApplyIntent(playerId, intent.Seq, intent.Move, intent.Cast, intent.Attack, intent.Buy, intent.Rank, intent.Sell);
                         }
                         break;
                     default:
@@ -138,29 +138,42 @@ public sealed class TcpGameServer : IDisposable
     private List<EntitySnapshot> BuildEntityList()
     {
         return _sim.Entities
-            .Select(e => new EntitySnapshot(
-                e.Id, e.Type,
-                _sim.GetPlayer(e.Id)?.HeroId ?? "",
-                e.Faction, e.Team,
-                e.Position.X, e.Position.Z,
-                e.Hp, e.MaxHp,
-                _sim.GetPlayer(e.Id)?.Mana ?? 0f,
-                _sim.GetPlayer(e.Id)?.MaxMana ?? 0f,
-                _sim.GetPlayer(e.Id)?.Level ?? 0,
-                _sim.GetPlayer(e.Id)?.Kills ?? 0,
-                _sim.GetPlayer(e.Id)?.Deaths ?? 0))
+            .Select(e =>
+            {
+                var p = _sim.GetPlayer(e.Id);
+                return new EntitySnapshot(
+                    e.Id, e.Type,
+                    p?.HeroId ?? "",
+                    e.Faction, e.Team,
+                    e.Position.X, e.Position.Z,
+                    e.Hp, e.MaxHp,
+                    p?.Mana ?? 0f,
+                    p?.MaxMana ?? 0f,
+                    p?.Level ?? 0,
+                    p?.Kills ?? 0,
+                    p?.Deaths ?? 0,
+                    p?.AbilityPoints ?? 0,
+                    RankString(p));
+            })
             .ToList();
+    }
+
+    private static string RankString(PlayerState? p)
+    {
+        if (p is null) return "{}";
+        return System.Text.Json.JsonSerializer.Serialize(p.AbilityRanks);
     }
 
     private string BuildSnapshot(long tick, ClientConnection conn, List<EntitySnapshot> allEntities, bool forceFull)
     {
         var isFull = forceFull || conn.LastSent.Count == 0;
         var current = allEntities.ToDictionary(e => e.Id);
+        var p = _sim.GetPlayer(conn.PlayerId);
 
         if (isFull)
         {
             conn.LastSent = current;
-            return Protocol.SerializeSnapshot(new SnapshotMessage(tick, 0, 0, 0, _sim.VictoryTeam, _sim.VictoryReason ?? "", true, _sim.MatchTimeRemaining, allEntities, Array.Empty<string>()));
+            return Protocol.SerializeSnapshot(BuildSnapshotMessage(tick, p, true, allEntities, Array.Empty<string>()));
         }
 
         var delta = new List<EntitySnapshot>();
@@ -190,7 +203,24 @@ public sealed class TcpGameServer : IDisposable
         }
 
         conn.LastSent = current;
-        return Protocol.SerializeSnapshot(new SnapshotMessage(tick, 0, 0, 0, _sim.VictoryTeam, _sim.VictoryReason ?? "", false, _sim.MatchTimeRemaining, delta, removed));
+        return Protocol.SerializeSnapshot(BuildSnapshotMessage(tick, p, false, delta, removed));
+    }
+
+    private SnapshotMessage BuildSnapshotMessage(long tick, PlayerState? p, bool isFull, IReadOnlyList<EntitySnapshot> entities, IReadOnlyList<string> removed)
+    {
+        return new SnapshotMessage(
+            tick,
+            p?.Gold ?? 0,
+            p?.Xp ?? 0,
+            p?.Level ?? 0,
+            p?.AbilityPoints ?? 0,
+            p is null ? "{}" : System.Text.Json.JsonSerializer.Serialize(p.AbilityRanks),
+            _sim.VictoryTeam,
+            _sim.VictoryReason ?? "",
+            isFull,
+            _sim.MatchTimeRemaining,
+            entities,
+            removed);
     }
 
     private static bool EntityChanged(EntitySnapshot a, EntitySnapshot b)

@@ -10,10 +10,13 @@ signal shop_toggled(open: bool)
 const BASE_XP_TO_LEVEL := 100
 const XP_PER_LEVEL := 60
 const MAX_ITEMS := 6
+const MAX_SKILL_POINTS := 12
 
 var gold := 0
 var xp := 0
 var level := 1
+var ability_points := 0
+var ability_ranks := { "q": 1, "w": 1, "e": 1, "r": 1 }
 var inventory: Array[String] = []
 var team := 0
 var is_over := false
@@ -36,7 +39,19 @@ func grant_xp(amount: float) -> void:
 	while xp >= xp_to_next():
 		xp -= xp_to_next()
 		level += 1
+		ability_points += 1
 	xp_changed.emit(xp, level)
+
+func rank_up(slot: String) -> void:
+	if is_over or ability_points <= 0:
+		return
+	var max_rank := 5 if slot in ["q", "w", "e"] else 3
+	if int(ability_ranks.get(slot, 1)) >= max_rank:
+		return
+	var ranks: Dictionary = ability_ranks.duplicate()
+	ranks[slot] = int(ranks.get(slot, 1)) + 1
+	ability_ranks = ranks
+	ability_points -= 1
 
 func xp_to_next() -> int:
 	return BASE_XP_TO_LEVEL + XP_PER_LEVEL * (level - 1)

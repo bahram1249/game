@@ -28,7 +28,7 @@ public class ContentLoaderTests
 
         Assert.Equal(5, registry.Heroes.Count);
         Assert.Equal(20, registry.Abilities.Count);
-        Assert.Equal(4, registry.Items.Count);
+        Assert.Equal(7, registry.Items.Count);
         Assert.Equal(3, registry.Minions.Count);
         Assert.Equal(3, registry.Towers.Count);
         Assert.Single(registry.Maps);

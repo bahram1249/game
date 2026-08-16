@@ -25,7 +25,47 @@ public sealed class PromptGenerator
         foreach (var minion in Content.Minions.Values) prompts.Add(ResolveMinion(minion));
         foreach (var tower in Content.Towers.Values) prompts.Add(ResolveTower(tower));
         foreach (var item in Content.Items.Values) prompts.Add(ResolveItem(item));
+        foreach (var monster in Content.Monsters.Values) prompts.Add(ResolveMonster(monster));
         return prompts;
+    }
+
+    public ResolvedPrompt ResolveMonster(MonsterDefinition monster)
+    {
+        var template = ReadTemplate("monster.md");
+        var vars = new Dictionary<string, string>
+        {
+            ["display_name"] = Humanize(monster.Id),
+            ["camp_type"] = monster.CampType,
+            ["body_type"] = monster.CampType switch
+            {
+                "gromp" => "bulky horned beast",
+                "wolves" => "lean pack predator",
+                _ => "hostile jungle creature",
+            },
+            ["silhouette"] = monster.CampType switch
+            {
+                "gromp" => "massive low-slung silhouette with horns",
+                "wolves" => "low hunting silhouette with fangs",
+                _ => "threatening jungle silhouette",
+            },
+            ["weapon"] = monster.CampType switch
+            {
+                "gromp" => "razor horns and claws",
+                "wolves" => "fangs and claws",
+                _ => "natural weapons",
+            },
+            ["armor"] = monster.CampType switch
+            {
+                "gromp" => "thick stony hide",
+                "wolves" => "dark matted fur",
+                _ => "jungle hide",
+            },
+            ["primary_colors"] = "moss green, dark brown",
+            ["secondary_colors"] = "bone white, amber",
+            ["materials"] = "thick hide, horn, bone",
+            ["faction"] = "neutral",
+        };
+        return new ResolvedPrompt("monster.md", "monster", monster.Id, Resolve(template, vars));
     }
 
     public ResolvedPrompt ResolveHero(HeroDefinition hero)

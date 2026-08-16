@@ -76,7 +76,19 @@ public static class Protocol
             buy = new IntentBuy(by["itemId"]?.GetValue<string>() ?? "");
         }
 
-        return new ClientMessage(ClientMessageKind.Intent, null, new IntentMessage(seq, move, cast, attack, buy));
+        IntentRank? rank = null;
+        if (node["rank"] is JsonObject rk)
+        {
+            rank = new IntentRank(rk["slot"]?.GetValue<string>() ?? "");
+        }
+
+        IntentSell? sell = null;
+        if (node["sell"] is JsonObject sl)
+        {
+            sell = new IntentSell(sl["itemId"]?.GetValue<string>() ?? "");
+        }
+
+        return new ClientMessage(ClientMessageKind.Intent, null, new IntentMessage(seq, move, cast, attack, buy, rank, sell));
     }
 
     public static string SerializeWelcome(WelcomeMessage msg)
@@ -112,6 +124,8 @@ public static class Protocol
                 ["level"] = e.Level,
                 ["kills"] = e.Kills,
                 ["deaths"] = e.Deaths,
+                ["abilityPoints"] = e.AbilityPoints,
+                ["abilityRanks"] = e.AbilityRanks,
             });
         }
 
@@ -128,6 +142,8 @@ public static class Protocol
             ["gold"] = msg.Gold,
             ["xp"] = msg.Xp,
             ["level"] = msg.Level,
+            ["abilityPoints"] = msg.AbilityPoints,
+            ["abilityRanks"] = msg.AbilityRanks,
             ["victory"] = msg.Victory,
             ["victoryReason"] = msg.VictoryReason,
             ["matchTimeLeft"] = msg.MatchTimeLeft,

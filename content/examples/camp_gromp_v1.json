@@ -1,0 +1,15 @@
+{
+  "schemaVersion": "1.0",
+  "type": "jungle_camp",
+  "id": "camp_gromp_v1",
+  "contentVersion": 1,
+  "campType": "gromp",
+  "respawnInterval": 120.0,
+  "composition": [
+    "monster_gromp_v1"
+  ],
+  "buff": "gromp_buff",
+  "assets": {
+    "icon": "assets/jungle/camp_gromp/icon.webp"
+  }
+}

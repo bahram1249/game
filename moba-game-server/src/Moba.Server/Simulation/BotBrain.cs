@@ -11,6 +11,8 @@ public static class BotBrain
         var ent = sim.Entities.FirstOrDefault(e => e.Id == bot.PlayerId);
         if (ent is null || bot.IsDead || ent.HasStatus("stun") || ent.HasStatus("silence")) return;
 
+        MaybeManageEconomy(sim, bot);
+
         var enemy = sim.FindBotEnemy(bot, range: 12f);
 
         if (enemy is not null)
@@ -64,6 +66,15 @@ public static class BotBrain
                 bot.TickOffset = (bot.TickOffset + 1) % Slots.Length;
                 break;
             }
+        }
+    }
+
+    private static void MaybeManageEconomy(MatchSimulation sim, PlayerState bot)
+    {
+        sim.BotSpendAbilityPoint(bot);
+        if (bot.Gold >= 300)
+        {
+            sim.BotBuyUpgrade(bot);
         }
     }
 

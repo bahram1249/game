@@ -109,6 +109,14 @@ func _setup_online() -> void:
 	add_child(_hud)
 	_setup_profiler()
 	_setup_touch()
+	_hud.rank_pressed.connect(func(slot: String) -> void:
+		_client.send_rank_up(slot))
+	_hud.shop_buy.connect(func(item_id: String) -> void:
+		if _client.is_connected:
+			_client.send_buy(item_id))
+	_hud.shop_sell.connect(func(item_id: String) -> void:
+		if _client.is_connected:
+			_client.send_sell(item_id))
 
 	if _client.hero_id.is_empty():
 		_show_hero_select()
