@@ -1,0 +1,231 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "description": "Map DSL v2. Backward-compatible: the string-based `gameplay` block is preserved; typed spatial `regions`, `bounds`, and `chunks` are added alongside. schemaVersion = '2.0' for maps that use the new blocks.",
+  "required": [
+    "schemaVersion",
+    "type",
+    "id",
+    "contentVersion",
+    "styleRef",
+    "lanes",
+    "gameplay",
+    "assets"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "string"
+    },
+    "type": {
+      "const": "map"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:_[a-z0-9]+)*$"
+    },
+    "contentVersion": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "styleRef": {
+      "type": "string"
+    },
+    "lanes": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "top",
+          "mid",
+          "bottom"
+        ]
+      }
+    },
+    "gameplay": {
+      "type": "object",
+      "description": "Backward-compatible string-based spatial data.",
+      "properties": {
+        "spawnPoints": { "type": "array", "items": { "type": "string" } },
+        "towerSockets": { "type": "array", "items": { "type": "string" } },
+        "lanePaths": { "type": "array", "items": { "type": "string" } },
+        "jungleSpawns": { "type": "array", "items": { "type": "string" } },
+        "walkableAreas": { "type": "array", "items": { "type": "string" } },
+        "visionZones": { "type": "array", "items": { "type": "string" } },
+        "waveRefs": { "type": "array", "items": { "type": "string" } }
+      },
+      "additionalProperties": { "type": "array", "items": { "type": "string" } }
+    },
+    "mapSize": {
+      "type": "object",
+      "properties": {
+        "width": { "type": "number" },
+        "depth": { "type": "number" },
+        "unit": { "type": "string", "enum": ["meters"] }
+      },
+      "required": ["width", "depth"]
+    },
+    "heroSpawnPoints": {
+      "type": "object",
+      "additionalProperties": { "type": "string" }
+    },
+    "bounds": {
+      "type": "object",
+      "description": "Typed world/playable/navigation/camera bounds (v2).",
+      "properties": {
+        "world": { "$ref": "#/definitions/rect" },
+        "playable": { "$ref": "#/definitions/rect" },
+        "navigation": { "$ref": "#/definitions/rect" },
+        "camera": {
+          "type": "object",
+          "properties": {
+            "hardBounds": { "$ref": "#/definitions/rect" },
+            "softBounds": { "$ref": "#/definitions/rect" },
+            "minZoom": { "type": "number" },
+            "maxZoom": { "type": "number" },
+            "followHeight": { "type": "number" }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "regions": {
+      "type": "object",
+      "description": "Typed spatial regions (v2).",
+      "properties": {
+        "lanes": {
+          "type": "object",
+          "additionalProperties": { "$ref": "#/definitions/lane" }
+        },
+        "jungles": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/jungle" }
+        },
+        "rivers": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/river" }
+        },
+        "objectives": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/objective" }
+        }
+      },
+      "additionalProperties": false
+    },
+    "chunks": {
+      "type": "object",
+      "description": "Typed chunk layout for modular map assembly (v2).",
+      "properties": {
+        "gridSize": { "type": "number" },
+        "chunks": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/chunk" }
+        }
+      },
+      "additionalProperties": false
+    },
+    "assets": {
+      "type": "object",
+      "properties": {
+        "environment": { "type": "string" },
+        "chunks": {
+          "type": "object",
+          "additionalProperties": { "type": "string" }
+        }
+      },
+      "additionalProperties": { "type": "string" }
+    }
+  },
+  "definitions": {
+    "vec2": {
+      "type": "object",
+      "properties": { "x": { "type": "number" }, "z": { "type": "number" } },
+      "required": ["x", "z"],
+      "additionalProperties": false
+    },
+    "rect": {
+      "type": "object",
+      "description": "Bounds in world meters, origin at map center.",
+      "properties": {
+        "minX": { "type": "number" },
+        "maxX": { "type": "number" },
+        "minZ": { "type": "number" },
+        "maxZ": { "type": "number" }
+      },
+      "required": ["minX", "maxX", "minZ", "maxZ"],
+      "additionalProperties": false
+    },
+    "lane": {
+      "type": "object",
+      "properties": {
+        "laneRef": { "type": "string" },
+        "centerPath": { "type": "array", "items": { "$ref": "#/definitions/vec2" } },
+        "waypoints": { "type": "array", "items": { "$ref": "#/definitions/vec2" } },
+        "width": { "type": "number" },
+        "towerPositions": { "type": "array", "items": { "$ref": "#/definitions/vec2" } },
+        "brushZones": { "type": "array", "items": { "$ref": "#/definitions/vec2" } },
+        "navigationTags": { "type": "array", "items": { "type": "string" } },
+        "visionZones": { "type": "array", "items": { "$ref": "#/definitions/vec2" } }
+      },
+      "additionalProperties": false
+    },
+    "jungle": {
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "camps": { "type": "array", "items": { "$ref": "#/definitions/vec2" } },
+        "paths": { "type": "array", "items": { "type": "array", "items": { "$ref": "#/definitions/vec2" } } },
+        "chokePoints": { "type": "array", "items": { "$ref": "#/definitions/vec2" } },
+        "visionZones": { "type": "array", "items": { "$ref": "#/definitions/vec2" } }
+      },
+      "additionalProperties": false
+    },
+    "river": {
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "centerline": { "type": "array", "items": { "$ref": "#/definitions/vec2" } },
+        "width": { "type": "number" },
+        "bridges": { "type": "array", "items": { "$ref": "#/definitions/vec2" } },
+        "objectiveAreas": { "type": "array", "items": { "$ref": "#/definitions/vec2" } }
+      },
+      "additionalProperties": false
+    },
+    "objective": {
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "type": { "type": "string" },
+        "location": { "$ref": "#/definitions/vec2" },
+        "spawnTime": { "type": "number" },
+        "respawnTime": { "type": "number" },
+        "leashRadius": { "type": "number" },
+        "reward": { "type": "object", "additionalProperties": { "type": "number" } }
+      },
+      "required": ["id", "type", "location"],
+      "additionalProperties": false
+    },
+    "chunk": {
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "gridX": { "type": "integer" },
+        "gridZ": { "type": "integer" },
+        "origin": { "$ref": "#/definitions/vec2" },
+        "size": { "type": "number" },
+        "regionType": { "type": "string" },
+        "neighbors": {
+          "type": "array",
+          "items": { "enum": ["n", "s", "e", "w", "ne", "nw", "se", "sw"] }
+        },
+        "navigationPortals": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/vec2" }
+        },
+        "visualModule": { "type": "string" }
+      },
+      "required": ["id", "gridX", "gridZ", "origin", "size", "regionType"],
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

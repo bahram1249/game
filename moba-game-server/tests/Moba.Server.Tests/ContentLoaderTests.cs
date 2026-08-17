@@ -31,7 +31,7 @@ public class ContentLoaderTests
         Assert.Equal(7, registry.Items.Count);
         Assert.Equal(3, registry.Minions.Count);
         Assert.Equal(3, registry.Towers.Count);
-        Assert.Single(registry.Maps);
+        Assert.Equal(2, registry.Maps.Count);
         Assert.Single(registry.Styles);
         Assert.Single(registry.Waves);
     }

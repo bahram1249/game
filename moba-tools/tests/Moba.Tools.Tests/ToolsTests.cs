@@ -122,9 +122,9 @@ public class AssetValidatorTests
                 approved++;
             }
         }
-        // After procedural migration, only the map environment remains a placeholder.
-        Assert.Equal(1, placeholders);
-        Assert.Equal(11, approved);
+        // All runtime assets are now procedurally generated and approved.
+        Assert.Equal(0, placeholders);
+        Assert.Equal(12, approved);
     }
 
     [Fact]

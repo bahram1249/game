@@ -936,4 +936,68 @@ public class NetworkingTests
         Assert.Equal(56, map.MapSize.Depth);
         Assert.Equal(2, map.HeroSpawnPoints!.Count);
     }
+
+    [Fact]
+    public void V2Map_ParsesBoundsRegionsObjectivesChunks()
+    {
+        var content = LoadContent();
+        var map = content.Maps.GetValueOrDefault("map_classic_3_lane_v2");
+        Assert.NotNull(map);
+        Assert.Equal("2.0", map!.SchemaVersion);
+
+        // Map size -> map half derived at 150m => 75.
+        Assert.Equal(150, map.MapSize!.Width);
+        Assert.Equal(150, map.MapSize.Depth);
+
+        // Bounds
+        Assert.NotNull(map.Bounds);
+        Assert.NotNull(map.Bounds!.World);
+        Assert.Equal(-75, map.Bounds.World!.MinX);
+        Assert.Equal(75, map.Bounds.World.MaxX);
+        Assert.NotNull(map.Bounds.Camera);
+        Assert.Equal(40, map.Bounds.Camera!.FollowHeight);
+
+        // Regions (lanes + objectives)
+        Assert.NotNull(map.Regions);
+        Assert.Equal(3, map.Regions!.Lanes!.Count);
+        Assert.NotNull(map.Regions.Lanes["top"]);
+        Assert.True(map.Regions.Lanes["top"]!.Width > 0);
+        Assert.Equal(3, map.Regions.Objectives!.Count);
+
+        // Chunk assets
+        Assert.NotNull(map.ChunkAssets);
+        Assert.True(map.ChunkAssets!.ContainsKey("base_chunk"));
+    }
+
+    [Fact]
+    public void V2Map_DerivesMapHalfFromSize()
+    {
+        var content = LoadContent();
+        var sim = new MatchSimulation(content, "map_classic_3_lane_v2");
+        Assert.Equal(75f, sim.MapHalf);
+
+        // Spawn from v2 heroSpawnPoints: team0 = -64,-64
+        var blue = sim.AddPlayer("v1p", "x", 0)!;
+        Assert.Equal(-64f, blue.Position.X, 0.1f);
+        Assert.Equal(-64f, blue.Position.Z, 0.1f);
+    }
+
+    [Fact]
+    public void V2Map_ParsesChunks()
+    {
+        var content = LoadContent();
+        var map = content.Maps.GetValueOrDefault("map_classic_3_lane_v2");
+        Assert.NotNull(map);
+        Assert.NotNull(map!.Chunks);
+        Assert.Equal(30.0, map.Chunks!.GridSize);
+        Assert.True(map.Chunks.Chunks!.Count >= 3);
+
+        var first = map.Chunks.Chunks![0];
+        Assert.Equal("c_0_0", first.Id);
+        Assert.Equal(0, first.GridX);
+        Assert.Equal(-60, first.Origin!.X);
+        Assert.Equal(-60, first.Origin.Z);
+        Assert.Equal("base_chunk", first.RegionType);
+        Assert.Contains("e", first.Neighbors!);
+    }
 }

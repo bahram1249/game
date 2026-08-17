@@ -1,0 +1,184 @@
+{
+  "schemaVersion": "2.0",
+  "type": "map",
+  "id": "map_classic_3_lane_v2",
+  "contentVersion": 1,
+  "styleRef": "MOBA_FANTASY_V1",
+  "lanes": ["top", "mid", "bottom"],
+  "mapSize": {
+    "width": 150,
+    "depth": 150,
+    "unit": "meters"
+  },
+  "heroSpawnPoints": {
+    "0": "-64,-64",
+    "1": "64,64"
+  },
+  "bounds": {
+    "world": { "minX": -75, "maxX": 75, "minZ": -75, "maxZ": 75 },
+    "playable": { "minX": -70, "maxX": 70, "minZ": -70, "maxZ": 70 },
+    "navigation": { "minX": -70, "maxX": 70, "minZ": -70, "maxZ": 70 },
+    "camera": {
+      "hardBounds": { "minX": -75, "maxX": 75, "minZ": -75, "maxZ": 75 },
+      "softBounds": { "minX": -68, "maxX": 68, "minZ": -68, "maxZ": 68 },
+      "minZoom": 0.6,
+      "maxZoom": 2.0,
+      "followHeight": 40.0
+    }
+  },
+  "gameplay": {
+    "spawnPoints": [
+      "team_blue_base:-68,-68",
+      "team_red_base:68,68"
+    ],
+    "towerSockets": [
+      "top_outer_blue:-55,-55",
+      "top_inner_blue:-40,-40",
+      "top_inner_red:40,40",
+      "top_outer_red:55,55",
+      "mid_outer_blue:-55,0",
+      "mid_inner_blue:-40,0",
+      "mid_inner_red:40,0",
+      "mid_outer_red:55,0",
+      "bottom_outer_blue:0,-55",
+      "bottom_inner_blue:0,-40",
+      "bottom_inner_red:0,40",
+      "bottom_outer_red:0,55"
+    ],
+    "lanePaths": [
+      "top:-68,-68|-55,-55|-40,-40|-25,-25|-12,-12|0,0|12,12|25,25|40,40|55,55|68,68",
+      "mid:-68,0|-55,0|-40,0|-25,0|-12,0|0,0|12,0|25,0|40,0|55,0|68,0",
+      "bottom:0,-68|0,-55|0,-40|0,-25|0,-12|0,0|0,12|0,25|0,40|0,55|0,68"
+    ],
+    "walkableAreas": ["bases", "lanes", "jungle", "river_banks", "river"],
+    "visionZones": ["towers", "bases", "jungle_camps", "objectives"],
+    "jungleSpawns": [
+      "camp_wolves_v1:blue_jungle_topleft:-35,-45:blue",
+      "camp_gromp_v1:blue_jungle_midleft:-45,-20:blue",
+      "camp_wolves_v1:blue_jungle_bottomleft:-20,-45:blue",
+      "camp_wolves_v1:blue_jungle_midright:-45,20:blue",
+      "camp_gromp_v1:red_jungle_topright:35,45:red",
+      "camp_wolves_v1:red_jungle_midright:45,20:red",
+      "camp_wolves_v1:red_jungle_bottomright:20,45:red",
+      "camp_gromp_v1:red_jungle_midleft:45,-20:red"
+    ],
+    "waveRefs": ["wave_classic_v1"]
+  },
+  "regions": {
+    "lanes": {
+      "top": {
+        "laneRef": "top",
+        "width": 6.0,
+        "centerPath": [
+          { "x": -68, "z": -68 }, { "x": 0, "z": 0 }, { "x": 68, "z": 68 }
+        ],
+        "waypoints": [
+          { "x": -68, "z": -68 }, { "x": -55, "z": -55 }, { "x": -40, "z": -40 },
+          { "x": -25, "z": -25 }, { "x": -12, "z": -12 }, { "x": 0, "z": 0 },
+          { "x": 12, "z": 12 }, { "x": 25, "z": 25 }, { "x": 40, "z": 40 },
+          { "x": 55, "z": 55 }, { "x": 68, "z": 68 }
+        ],
+        "towerPositions": [
+          { "x": -55, "z": -55 }, { "x": -40, "z": -40 },
+          { "x": 40, "z": 40 }, { "x": 55, "z": 55 }
+        ],
+        "brushZones": [
+          { "x": -25, "z": -25 }, { "x": 25, "z": 25 }
+        ],
+        "navigationTags": ["lane", "walkable", "minion_path"],
+        "visionZones": [
+          { "x": -55, "z": -55 }, { "x": 0, "z": 0 }, { "x": 55, "z": 55 }
+        ]
+      },
+      "mid": {
+        "laneRef": "mid",
+        "width": 6.0,
+        "centerPath": [
+          { "x": -68, "z": 0 }, { "x": 0, "z": 0 }, { "x": 68, "z": 0 }
+        ],
+        "waypoints": [
+          { "x": -68, "z": 0 }, { "x": -55, "z": 0 }, { "x": -40, "z": 0 },
+          { "x": -25, "z": 0 }, { "x": -12, "z": 0 }, { "x": 0, "z": 0 },
+          { "x": 12, "z": 0 }, { "x": 25, "z": 0 }, { "x": 40, "z": 0 },
+          { "x": 55, "z": 0 }, { "x": 68, "z": 0 }
+        ],
+        "towerPositions": [
+          { "x": -55, "z": 0 }, { "x": -40, "z": 0 },
+          { "x": 40, "z": 0 }, { "x": 55, "z": 0 }
+        ],
+        "brushZones": [{ "x": -25, "z": 0 }, { "x": 25, "z": 0 }],
+        "navigationTags": ["lane", "walkable", "minion_path"],
+        "visionZones": [{ "x": -55, "z": 0 }, { "x": 0, "z": 0 }, { "x": 55, "z": 0 }]
+      },
+      "bottom": {
+        "laneRef": "bottom",
+        "width": 6.0,
+        "centerPath": [
+          { "x": 0, "z": -68 }, { "x": 0, "z": 0 }, { "x": 0, "z": 68 }
+        ],
+        "waypoints": [
+          { "x": 0, "z": -68 }, { "x": 0, "z": -55 }, { "x": 0, "z": -40 },
+          { "x": 0, "z": -25 }, { "x": 0, "z": -12 }, { "x": 0, "z": 0 },
+          { "x": 0, "z": 12 }, { "x": 0, "z": 25 }, { "x": 0, "z": 40 },
+          { "x": 0, "z": 55 }, { "x": 0, "z": 68 }
+        ],
+        "towerPositions": [
+          { "x": 0, "z": -55 }, { "x": 0, "z": -40 },
+          { "x": 0, "z": 40 }, { "x": 0, "z": 55 }
+        ],
+        "brushZones": [{ "x": 0, "z": -25 }, { "x": 0, "z": 25 }],
+        "navigationTags": ["lane", "walkable", "minion_path"],
+        "visionZones": [{ "x": 0, "z": -55 }, { "x": 0, "z": 0 }, { "x": 0, "z": 55 }]
+      }
+    },
+    "objectives": [
+      {
+        "id": "river_herald",
+        "type": "neutral_objective",
+        "location": { "x": 0, "z": 0 },
+        "spawnTime": 180.0,
+        "respawnTime": 300.0,
+        "leashRadius": 12.0,
+        "reward": { "gold": 500, "experience": 300 }
+      },
+      {
+        "id": "blue_brav",
+        "type": "epic_monster",
+        "location": { "x": -40, "z": 0 },
+        "spawnTime": 300.0,
+        "respawnTime": 300.0,
+        "leashRadius": 15.0,
+        "reward": { "gold": 1000, "experience": 600 }
+      },
+      {
+        "id": "red_brav",
+        "type": "epic_monster",
+        "location": { "x": 40, "z": 0 },
+        "spawnTime": 300.0,
+        "respawnTime": 300.0,
+        "leashRadius": 15.0,
+        "reward": { "gold": 1000, "experience": 600 }
+      }
+    ]
+  },
+  "chunks": {
+    "gridSize": 30.0,
+    "chunks": [
+      { "id": "c_0_0", "gridX": 0, "gridZ": 0, "origin": { "x": -60, "z": -60 }, "size": 30, "regionType": "base_chunk", "neighbors": ["e", "s"], "navigationPortals": [{ "x": -45, "z": -45 }], "visualModule": "base" },
+      { "id": "c_0_1", "gridX": 0, "gridZ": 1, "origin": { "x": -30, "z": -60 }, "size": 30, "regionType": "lane_chunk", "neighbors": ["w", "e", "s"], "navigationPortals": [{ "x": -15, "z": -45 }], "visualModule": "lane_top" },
+      { "id": "c_0_2", "gridX": 0, "gridZ": 2, "origin": { "x": 0, "z": -60 }, "size": 30, "regionType": "lane_chunk", "neighbors": ["w", "e", "s"], "navigationPortals": [{ "x": 15, "z": -45 }], "visualModule": "lane_mid" },
+      { "id": "c_0_3", "gridX": 0, "gridZ": 3, "origin": { "x": 30, "z": -60 }, "size": 30, "regionType": "lane_chunk", "neighbors": ["w", "e", "s"], "navigationPortals": [{ "x": 45, "z": -45 }], "visualModule": "lane_bottom" },
+      { "id": "c_0_4", "gridX": 0, "gridZ": 4, "origin": { "x": 60, "z": -60 }, "size": 30, "regionType": "base_chunk", "neighbors": ["w", "s"], "navigationPortals": [{ "x": 45, "z": -45 }], "visualModule": "base" },
+      { "id": "c_4_0", "gridX": 4, "gridZ": 0, "origin": { "x": -60, "z": 60 }, "size": 30, "regionType": "base_chunk", "neighbors": ["n"], "navigationPortals": [], "visualModule": "base" }
+    ]
+  },
+  "assets": {
+    "environment": "assets/maps/classic_3_lane_v2/environment.glb"
+  },
+  "chunkAssets": {
+    "base_chunk": "assets/maps/classic_3_lane_v2/chunks/base.glb",
+    "lane_chunk": "assets/maps/classic_3_lane_v2/chunks/lane.glb",
+    "jungle_chunk": "assets/maps/classic_3_lane_v2/chunks/jungle.glb",
+    "river_chunk": "assets/maps/classic_3_lane_v2/chunks/river.glb"
+  }
+}

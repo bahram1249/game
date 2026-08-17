@@ -5,7 +5,7 @@ namespace Moba.Server.Simulation;
 
 public sealed class MatchSimulation
 {
-    public const float MapHalf = 28f;
+    public const float MapHalfDefault = 28f;
     public const float HeroRespawnDelay = 8f;
     public const float DefaultMatchDuration = 600f;
     public const int KillGoldReward = 250;
@@ -27,6 +27,12 @@ public sealed class MatchSimulation
     private readonly Dictionary<string, List<SimVec>> _lanePaths = new();
     private readonly List<CampSpawn> _camps = new();
     private readonly Dictionary<int, SimVec> _teamSpawns = new();
+
+    public float MapHalf { get; }
+
+    public BoundRect? WorldBounds => _map.Bounds?.World;
+    public BoundRect? PlayableBounds => _map.Bounds?.Playable;
+    public CameraBoundsDefinition? CameraBounds => _map.Bounds?.Camera;
 
     private sealed class CampSpawn
     {
@@ -62,6 +68,23 @@ public sealed class MatchSimulation
         _map = content.Maps.Values.First();
         _wave = content.Waves.Values.First();
         _matchDuration = matchDuration > 0 ? matchDuration : DefaultMatchDuration;
+        MapHalf = _map.MapSize is { } size && size.Width is { } w && size.Depth is { } d
+            ? MathF.Min((float)w, (float)d) / 2f
+            : MapHalfDefault;
+        ParseLanePaths();
+        BuildStructures();
+        BuildJungleCamps();
+    }
+
+    public MatchSimulation(ContentRegistry content, string mapId, float matchDuration = DefaultMatchDuration)
+    {
+        _content = content;
+        _map = content.Maps.GetValueOrDefault(mapId) ?? content.Maps.Values.First();
+        _wave = content.Waves.Values.First();
+        _matchDuration = matchDuration > 0 ? matchDuration : DefaultMatchDuration;
+        MapHalf = _map.MapSize is { } size && size.Width is { } w && size.Depth is { } d
+            ? MathF.Min((float)w, (float)d) / 2f
+            : MapHalfDefault;
         ParseLanePaths();
         BuildStructures();
         BuildJungleCamps();
@@ -177,8 +200,9 @@ public sealed class MatchSimulation
         {
             return pos;
         }
-        // 3) Classic corners fallback
-        return team == 0 ? new SimVec(-24, -24) : new SimVec(24, 24);
+        // 3) Classic corners fallback derived from map half-size
+        var corner = MapHalf * 0.85f;
+        return team == 0 ? new SimVec(-corner, -corner) : new SimVec(corner, corner);
     }
 
     private static string TowerIdFor(string type) => type switch
@@ -1077,7 +1101,7 @@ public sealed class MatchSimulation
         _ = dealt;
     }
 
-    private static SimVec ClampToMap(SimVec v)
+    private SimVec ClampToMap(SimVec v)
     {
         return new SimVec(MathF.Max(-MapHalf, MathF.Min(MapHalf, v.X)), MathF.Max(-MapHalf, MathF.Min(MapHalf, v.Z)));
     }
