@@ -26,6 +26,7 @@ signal shop_sell(item_id: String)
 @onready var rank_r_button: Button = %RankR
 @onready var ability_points_label: Label = %AbilityPointsLabel
 @onready var reward_toast: Label = %RewardToast
+@onready var minimap: Control = %Minimap
 
 var _hero: Node3D = null
 var _ability_system: Node = null
@@ -73,6 +74,10 @@ func _setup_match_signals() -> void:
 	_match.victory.connect(func(team: int) -> void:
 		victory_label.visible = true
 		victory_label.text = "TEAM %d WINS" % (team + 1))
+
+func configure_minimap(bounds: Rect2) -> void:
+	if minimap != null and minimap.has_method("configure"):
+		minimap.configure(bounds)
 
 func _set_ability_labels() -> void:
 	if _hero == null or not _hero.has_method("abilities"):
@@ -188,6 +193,10 @@ func update_from_snapshot(snapshot: Dictionary, my_player_id: String) -> void:
 			my_ranks = ranks_raw if ranks_raw is Dictionary else {}
 			break
 	update_ability_ranks(my_ap, my_ranks)
+
+	# Minimap: feed entity positions from the snapshot.
+	if minimap != null and minimap.has_method("set_entities"):
+		minimap.set_entities(snapshot.get("entities", []), my_player_id)
 
 	var victory := int(snapshot.get("victory", -1))
 	if victory >= 0:

@@ -32,6 +32,66 @@ from scales import SCALE
 from materials import factory as material_factory
 
 
+def build_map_chunk(visual, chunk):
+    """Build a single modular map chunk (base/lane/jungle/river etc).
+
+    Returns a root empty object at the chunk's world origin. The chunk is a
+    self-contained ground plate + region-appropriate details, so adjacent
+    chunks tile seamlessly (0,0 origin; size-aligned).
+    """
+    x0, z0 = 0.0, 0.0
+    if isinstance(chunk.get("origin"), dict):
+        o = chunk["origin"]
+        x0 = float(o.get("x", 0.0))
+        z0 = float(o.get("z", 0.0))
+    size = float(chunk.get("size", 30.0))
+    region = chunk.get("regionType", "decorative_chunk")
+
+    root = bpy.data.objects.new(f"chunk_{chunk.get('id','chunk')}", None)
+    bpy.context.collection.objects.link(root)
+    root.location = (x0, z0, 0.0)
+    mats = material_factory("blue")
+
+    # Chunk ground plate (local 0..size, so tiles align; origin placed at world origin).
+    plate = prim.make_box("chunk_ground", size=(size, 0.3, size), y_offset=0.0)
+    plate.parent = root
+    plate.location = (size / 2.0, size / 2.0, -0.15)
+    prim.apply_material(plate, mats["stone"])
+
+    if region in ("lane_chunk",):
+        # lane strip down the chunk center (modular lane tile)
+        lane = prim.make_box("chunk_lane", size=(size, 0.08, 6.0), y_offset=0.0)
+        lane.parent = root
+        lane.location = (size / 2.0, size / 2.0, 0.0)
+        prim.apply_material(lane, mats["cloth"])
+    elif region in ("river_chunk",):
+        # river band across the chunk
+        from materials import make_material
+        river = prim.make_box("chunk_river", size=(size, 0.06, 8.0), y_offset=0.0)
+        river.parent = root
+        river.location = (size / 2.0, size / 2.0, 0.0)
+        prim.apply_material(river, make_material("water", (0.2, 0.5, 0.8, 1.0), 0.2, 0.0))
+    elif region in ("base_chunk",):
+        # base platform
+        platform = prim.make_box("chunk_base", size=(size * 0.5, 0.5, size * 0.5), y_offset=0.0)
+        platform.parent = root
+        platform.location = (size * 0.5, size * 0.5, 0.25)
+        prim.apply_material(platform, mats["stone"])
+    elif region in ("jungle_chunk",):
+        # jungle floor tint + few rocks
+        from materials import make_material
+        floor = prim.make_box("chunk_jungle_floor", size=(size, 0.06, size), y_offset=0.0)
+        floor.parent = root
+        floor.location = (size / 2.0, size / 2.0, 0.0)
+        prim.apply_material(floor, make_material("jungle_floor", (0.16, 0.4, 0.2, 1.0), 0.8, 0.0))
+        for i in range(3):
+            rock = prim.make_sphere(f"chunk_rock_{i}", radius=0.5, segments=5, rings=4)
+            rock.parent = root
+            rock.location = (3.0 + i * 9.0, 4.0 + (i * 7) % 20, 0.5)
+            prim.apply_material(rock, mats["stone"])
+    return root
+
+
 def build_map(visual):
     """Build the map environment from a visual spec. Returns root empty object."""
     root = bpy.data.objects.new("map_environment", None)

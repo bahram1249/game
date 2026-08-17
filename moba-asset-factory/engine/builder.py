@@ -85,6 +85,10 @@ def build(spec):
     if asset_type == "map":
         return mapgen.build_map(visual), {}
 
+    if asset_type == "map_chunk":
+        chunk = visual.get("chunk", {})
+        return mapgen.build_map_chunk(visual, chunk), {}
+
     raise ValueError(f"unsupported assetType {asset_type}")
 
 

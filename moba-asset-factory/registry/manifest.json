@@ -1497,6 +1497,32 @@
           "validated": true
         }
       ]
+    },
+    "map_classic_3_lane_v2": {
+      "assetId": "map_classic_3_lane_v2",
+      "assetType": "map",
+      "templateRef": "MAP_TEMPLATE_V1",
+      "styleRef": "MOBA_FANTASY_V1",
+      "contentVersion": 1,
+      "sourceDslPath": "content/examples/map_classic_3_lane_v2.json",
+      "generationSpecPath": "specs/map/map_classic_3_lane_v2.spec.json",
+      "glbPath": "moba-asset-factory/output/map/map_classic_3_lane_v2/model.glb",
+      "previewPath": "moba-asset-factory/output/preview/map_classic_3_lane_v2/preview.png",
+      "generatorVersion": "0.1.0",
+      "blenderVersion": "5.2.0",
+      "generationStatus": "generated",
+      "validationStatus": "approved",
+      "triangles": 4476,
+      "createdAt": "2026-08-17T14:43:08.8417450\u002B00:00",
+      "updatedAt": "2026-08-17T14:43:08.8417450\u002B00:00",
+      "history": [
+        {
+          "at": "2026-08-17T14:43:08.8417450\u002B00:00",
+          "contentVersion": 1,
+          "status": "generated",
+          "validated": true
+        }
+      ]
     }
   }
 }
