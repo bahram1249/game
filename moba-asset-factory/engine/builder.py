@@ -25,9 +25,18 @@ import architecture
 import items
 import abilities
 import mapgen
+import quality
 
 
 def build(spec):
+    """Build scene objects for a spec. Returns (root_obj, report_meta)."""
+    root, meta = _build_inner(spec)
+    if root is not None:
+        quality.apply_quality(root, spec.get("assetType"))
+    return root, meta
+
+
+def _build_inner(spec):
     """Build scene objects for a spec. Returns (root_obj, report_meta)."""
     _ctx = Context()
     prim.clear_scene()
