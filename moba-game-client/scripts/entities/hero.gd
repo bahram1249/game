@@ -1,6 +1,8 @@
 extends CharacterBody3D
 class_name Hero
 
+const ANIMATION_CONTROLLER_SCRIPT := preload("res://scripts/core/animation_controller.gd")
+
 signal attack_landed(target: Node3D, damage: float)
 
 const DAMAGE_TYPE := "physical"
@@ -36,6 +38,8 @@ var _content: Node
 var _health_bar: HealthBar
 var _base_stats := {}
 var touch_velocity := Vector2.ZERO
+var _animation: Node = null
+var _last_velocity := Vector3.ZERO
 
 func _ready() -> void:
 	add_to_group("units")
@@ -43,6 +47,19 @@ func _ready() -> void:
 	_content = get_node("/root/Content")
 	_setup_from_content()
 	_setup_health_bar()
+
+func _setup_animation() -> void:
+	if _animation == null:
+		for child in get_children():
+			if child.get_script() != null and child.get_script().resource_path == "res://scripts/core/animation_controller.gd":
+				_animation = child
+				break
+	if _animation == null:
+		_animation = ANIMATION_CONTROLLER_SCRIPT.new()
+		add_child(_animation)
+	# Rebind if the model (with AnimationPlayer) arrived after the first setup.
+	if _animation.has_method("has_animations_bound") and not _animation.has_animations_bound():
+		_animation.setup(self)
 
 func _setup_from_content() -> void:
 	if _content == null:
@@ -89,6 +106,8 @@ func _setup_health_bar() -> void:
 	_health_bar.set_values(health, max_health)
 
 func _physics_process(delta: float) -> void:
+	_setup_animation()
+	var moved := false
 	if target != null and is_instance_valid(target):
 		var dist := global_position.distance_to(target.global_position)
 		if dist <= _attack_range:
@@ -101,10 +120,16 @@ func _physics_process(delta: float) -> void:
 			var dir := global_position.direction_to(target.global_position)
 			velocity = Vector3(dir.x, 0.0, dir.z) * move_speed
 			move_and_slide()
+			moved = true
+			if _animation != null:
+				_animation.set_facing(dir)
 	else:
-		_move_from_input(delta)
+		moved = _move_from_input(delta)
 
-func _move_from_input(delta: float) -> void:
+	if _animation != null:
+		_animation.update(velocity if not is_dead else Vector3.ZERO, delta)
+
+func _move_from_input(delta: float) -> bool:
 	var input := touch_velocity
 	if input == Vector2.ZERO:
 		input = Input.get_vector("move_left", "move_right", "move_forward", "move_back")
@@ -115,10 +140,16 @@ func _move_from_input(delta: float) -> void:
 		velocity.x = direction.x * move_speed
 		velocity.z = direction.z * move_speed
 		move_and_slide()
+		if _animation != null:
+			_animation.set_facing(direction)
+		return true
+	return false
 
 func _basic_attack() -> void:
 	if target == null or not is_instance_valid(target):
 		return
+	if _animation != null:
+		_animation.play_basic_attack()
 	var damage := _compute_attack_damage(target)
 	var dealt: float = target.take_damage(damage, DAMAGE_TYPE)
 	attack_landed.emit(target, dealt)
@@ -149,6 +180,10 @@ func take_damage(amount: float, damage_type: String) -> float:
 	_on_health_changed(health, max_health)
 	if health <= 0.0:
 		is_dead = true
+		if _animation != null:
+			_animation.play_death()
+	elif _animation != null:
+		_animation.play_hit()
 	return amount
 
 func _on_mana_changed(current: float, max_value: float) -> void:
@@ -168,3 +203,15 @@ func slot_to_index(slot: String) -> int:
 		"e": return 2
 		"r": return 3
 	return -1
+
+func play_ability_animation(slot: String) -> void:
+	if _animation != null:
+		_animation.play_ability(slot)
+
+func respawn() -> void:
+	is_dead = false
+	health = max_health
+	_on_health_changed(health, max_health)
+	if _animation != null:
+		_animation.update(Vector3.ZERO, 0.0)
+		_animation.play("idle")

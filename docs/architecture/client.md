@@ -34,6 +34,9 @@ res://content/*.json  ->  Content autoload (content_loader.gd)  ->  Dictionaries
   movement, basic attack, item stat application.
 - `scripts/entities/minion.gd` — `Minion`: data-driven, lane path navigation, nearest-
   enemy targeting, wave scaling, gold/XP reward on death.
+- `scripts/core/animation_controller.gd` — `AnimationController`: plays the semantic
+  animation contract (idle/walk/run/basic_attack/hit/death/q/w/e/r) from generated
+  GLBs, rotates the model toward movement/target. Wired into Hero + Minion + AbilitySystem.
 - `scripts/entities/tower.gd` — `Tower`: data-driven, deterministic target rules
   (minions first, nearest, never towers), auto-attack, destroy.
 - `scripts/entities/base.gd` — `Base`: team base, destruction → victory.

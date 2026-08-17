@@ -1,0 +1,24 @@
+{
+  "assetType": "ability",
+  "assetId": "ability_artillery_barrage",
+  "template": "ABILITY_TEMPLATE_V1",
+  "styleRef": "MOBA_FANTASY_V1",
+  "contentVersion": 1,
+  "schemaVersion": "1.0",
+  "faction": "blue",
+  "visual": {
+    "targeting": "ground",
+    "radius": 4,
+    "range": 12,
+    "effects": [
+      {
+        "type": "damage",
+        "damageType": "physical"
+      },
+      {
+        "type": "slow",
+        "damageType": "magic"
+      }
+    ]
+  }
+}

@@ -28,6 +28,9 @@ switch (args[0].ToLowerInvariant())
     case "docs":
         return RunDocs(registry);
 
+    case "asset":
+        return Moba.Tools.AssetFactory.AssetFactoryCommands.Run(args, registry, FindRepoRoot());
+
     default:
         PrintUsage();
         return 1;
@@ -111,6 +114,7 @@ static void PrintUsage()
     Console.WriteLine("  prompts                   resolve Meshy prompt templates from content");
     Console.WriteLine("  assets                    check GLB references/naming/format");
     Console.WriteLine("  docs                      regenerate gameplay docs from content");
+    Console.WriteLine("  asset <sub>               procedural 3D asset factory (see: moba asset)");
 }
 
 static string FindRepoRoot()

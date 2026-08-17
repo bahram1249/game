@@ -1,0 +1,21 @@
+{
+  "assetType": "hero",
+  "assetId": "hero_shadow_blade",
+  "template": "HERO_TEMPLATE_V1",
+  "styleRef": "MOBA_FANTASY_V1",
+  "contentVersion": 1,
+  "schemaVersion": "1.0",
+  "faction": "blue",
+  "visual": {
+    "scaleStep": 1,
+    "role": "assassin",
+    "weapon": "sword",
+    "headwear": "hood",
+    "stance": "A",
+    "bodyType": "lean agile",
+    "colors": {
+      "primary": "#2e3a4a",
+      "secondary": "gold"
+    }
+  }
+}

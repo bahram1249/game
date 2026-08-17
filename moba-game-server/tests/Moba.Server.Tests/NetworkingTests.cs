@@ -889,4 +889,51 @@ public class NetworkingTests
         Assert.Equal(0, bot.AbilityPoints);
         Assert.True(bot.GetRank("q") >= 2, "bot should rank up Q with its ability points");
     }
+
+    [Fact]
+    public void Simulation_HeroSpawn_ComesFromMap()
+    {
+        var sim = CreateSim(LoadContent());
+        var blue = sim.AddPlayer("p1", "alice", 0)!;
+        var red = sim.AddPlayer("p2", "bob", 1)!;
+
+        // map_classic_3_lane heroSpawnPoints: team0 = -22,-22 ; team1 = 22,22
+        Assert.Equal(-22f, blue.Position.X, 0.1f);
+        Assert.Equal(-22f, blue.Position.Z, 0.1f);
+        Assert.Equal(22f, red.Position.X, 0.1f);
+        Assert.Equal(22f, red.Position.Z, 0.1f);
+    }
+
+    [Fact]
+    public void Simulation_Respawn_UsesMapSpawn()
+    {
+        var sim = CreateSim(LoadContent());
+        var blue = sim.AddPlayer("p1", "alice", 0)!;
+        var red = sim.AddPlayer("p2", "bob", 1)!;
+        red.Position = blue.Position + new SimVec(1, 0);
+
+        sim.ApplyIntent("p1", 1, null, null, new IntentAttack("p2"), null);
+        for (var i = 0; i < 30 * 60; i++)
+        {
+            sim.Tick(1f / 30f);
+            if (red.IsDead) break;
+        }
+        Assert.True(red.IsDead, "red should die");
+
+        for (var i = 0; i < 30 * 20; i++) sim.Tick(1f / 30f);
+        Assert.False(red.IsDead, "red should respawn");
+        Assert.Equal(22f, red.Position.X, 0.1f);
+        Assert.Equal(22f, red.Position.Z, 0.1f);
+    }
+
+    [Fact]
+    public void Simulation_MapSize_ParsedFromDsl()
+    {
+        var content = LoadContent();
+        var map = content.Maps.Values.First();
+        Assert.NotNull(map.MapSize);
+        Assert.Equal(56, map.MapSize!.Width);
+        Assert.Equal(56, map.MapSize.Depth);
+        Assert.Equal(2, map.HeroSpawnPoints!.Count);
+    }
 }

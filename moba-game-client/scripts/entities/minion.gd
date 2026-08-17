@@ -1,6 +1,8 @@
 extends CharacterBody3D
 class_name Minion
 
+const ANIMATION_CONTROLLER_SCRIPT := preload("res://scripts/core/animation_controller.gd")
+
 signal minion_died(minion: Minion, reward_gold: float, reward_xp: float)
 
 var minion_id := ""
@@ -27,6 +29,19 @@ var _attack_timer := 0.0
 var _current_target: Node3D = null
 var _content: Node
 var _health_bar: HealthBar
+var _animation: Node = null
+
+func _setup_animation() -> void:
+	if _animation == null:
+		for child in get_children():
+			if child.get_script() != null and child.get_script().resource_path == "res://scripts/core/animation_controller.gd":
+				_animation = child
+				break
+	if _animation == null:
+		_animation = ANIMATION_CONTROLLER_SCRIPT.new()
+		add_child(_animation)
+	if _animation.has_method("has_animations_bound") and not _animation.has_animations_bound():
+		_animation.setup(self)
 
 func _ready() -> void:
 	add_to_group("units")
@@ -80,11 +95,14 @@ func _setup_health_bar() -> void:
 func _physics_process(delta: float) -> void:
 	if is_dead:
 		return
+	_setup_animation()
 	_acquire_target()
 	if _current_target != null and is_instance_valid(_current_target):
 		var dist := global_position.distance_to(_current_target.global_position)
 		if dist <= attack_range:
 			velocity = Vector3.ZERO
+			if _animation != null:
+				_animation.set_facing(_current_target.global_position - global_position)
 			_attack_timer += delta
 			if _attack_timer >= attack_interval:
 				_attack_timer = 0.0
@@ -93,6 +111,9 @@ func _physics_process(delta: float) -> void:
 			_move_towards(_current_target.global_position, delta)
 	else:
 		_follow_path(delta)
+
+	if _animation != null:
+		_animation.update(velocity, delta)
 
 func _acquire_target() -> void:
 	var target := _nearest_enemy()
@@ -124,6 +145,8 @@ func _is_enemy(node: Node3D) -> bool:
 func _attack() -> void:
 	if _current_target == null or not is_instance_valid(_current_target):
 		return
+	if _animation != null:
+		_animation.play_basic_attack()
 	var damage := attack * (100.0 / (100.0 + maxf(_current_target.armor, 0.0)))
 	_current_target.take_damage(damage, "physical")
 
@@ -161,6 +184,8 @@ func take_damage(amount: float, damage_type: String) -> float:
 	_health_bar.set_values(health, max_health)
 	if health <= 0.0:
 		die()
+	elif _animation != null:
+		_animation.play_hit()
 	return amount
 
 func die() -> void:

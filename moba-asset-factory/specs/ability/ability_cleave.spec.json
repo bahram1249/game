@@ -1,0 +1,20 @@
+{
+  "assetType": "ability",
+  "assetId": "ability_cleave",
+  "template": "ABILITY_TEMPLATE_V1",
+  "styleRef": "MOBA_FANTASY_V1",
+  "contentVersion": 1,
+  "schemaVersion": "1.0",
+  "faction": "blue",
+  "visual": {
+    "targeting": "cone",
+    "radius": 2.5,
+    "range": 3.5,
+    "effects": [
+      {
+        "type": "damage",
+        "damageType": "physical"
+      }
+    ]
+  }
+}

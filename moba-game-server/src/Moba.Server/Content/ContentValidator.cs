@@ -72,6 +72,69 @@ public static class ContentValidator
                 }
             }
 
+            // Per-map positioning: spawnPoints must cover both teams, and each
+            // spawn entry must be "name:x,z" with numeric coords.
+            if (map.Gameplay.TryGetValue("spawnPoints", out var spawnPoints))
+            {
+                var blue = false;
+                var red = false;
+                foreach (var spawn in spawnPoints)
+                {
+                    var parts = spawn.Split(':');
+                    if (parts.Length != 2 || !HasNumericPair(parts[1]))
+                    {
+                        issues.Add(new ValidationIssue(map.Id, "map.spawnPoints", $"Map '{map.Id}' has malformed spawnPoint '{spawn}' (expected name:x,z)."));
+                        continue;
+                    }
+                    if (parts[0].Contains("blue")) blue = true;
+                    if (parts[0].Contains("red")) red = true;
+                }
+                if (!blue) issues.Add(new ValidationIssue(map.Id, "map.spawnPoints", $"Map '{map.Id}' has no blue spawn point."));
+                if (!red) issues.Add(new ValidationIssue(map.Id, "map.spawnPoints", $"Map '{map.Id}' has no red spawn point."));
+            }
+
+            // heroSpawnPoints must be per-team 0/1 with numeric x,z.
+            if (map.HeroSpawnPoints is not null)
+            {
+                foreach (var (team, coords) in map.HeroSpawnPoints)
+                {
+                    if (team is not ("0" or "1"))
+                    {
+                        issues.Add(new ValidationIssue(map.Id, "map.heroSpawnPoints", $"Map '{map.Id}' heroSpawnPoints key '{team}' is not a team (0/1)."));
+                    }
+                    if (!HasNumericPair(coords))
+                    {
+                        issues.Add(new ValidationIssue(map.Id, "map.heroSpawnPoints", $"Map '{map.Id}' heroSpawnPoints['{team}'] '{coords}' is not x,z."));
+                    }
+                }
+            }
+
+            // towerSockets: "name:x,z" numeric.
+            if (map.Gameplay.TryGetValue("towerSockets", out var sockets))
+            {
+                foreach (var socket in sockets)
+                {
+                    var parts = socket.Split(':');
+                    if (parts.Length != 2 || !HasNumericPair(parts[1]))
+                    {
+                        issues.Add(new ValidationIssue(map.Id, "map.towerSockets", $"Map '{map.Id}' has malformed towerSocket '{socket}'."));
+                    }
+                }
+            }
+
+            // jungleSpawns reference real camps.
+            if (map.Gameplay.TryGetValue("jungleSpawns", out var jungleSpawns))
+            {
+                foreach (var js in jungleSpawns)
+                {
+                    var parts = js.Split(':');
+                    if (parts.Length < 3 || !registry.JungleCamps.ContainsKey(parts[0]))
+                    {
+                        issues.Add(new ValidationIssue(map.Id, "map.jungleSpawns", $"Map '{map.Id}' references unknown jungle camp '{parts[0]}' in '{js}'."));
+                    }
+                }
+            }
+
             if (map.Gameplay.TryGetValue("waveRefs", out var waveRefs))
             {
                 foreach (var waveRef in waveRefs)
@@ -99,5 +162,11 @@ public static class ContentValidator
         }
 
         return issues;
+    }
+
+    private static bool HasNumericPair(string coords)
+    {
+        var xy = coords.Split(',');
+        return xy.Length == 2 && float.TryParse(xy[0], out _) && float.TryParse(xy[1], out _);
     }
 }

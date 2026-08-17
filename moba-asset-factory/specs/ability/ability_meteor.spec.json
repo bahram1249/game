@@ -1,0 +1,24 @@
+{
+  "assetType": "ability",
+  "assetId": "ability_meteor",
+  "template": "ABILITY_TEMPLATE_V1",
+  "styleRef": "MOBA_FANTASY_V1",
+  "contentVersion": 1,
+  "schemaVersion": "1.0",
+  "faction": "blue",
+  "visual": {
+    "targeting": "ground",
+    "radius": 4.5,
+    "range": 10,
+    "effects": [
+      {
+        "type": "damage",
+        "damageType": "magic"
+      },
+      {
+        "type": "stun",
+        "damageType": "magic"
+      }
+    ]
+  }
+}

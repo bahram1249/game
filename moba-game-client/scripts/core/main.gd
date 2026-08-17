@@ -231,13 +231,35 @@ func _spawn_hero() -> Node3D:
 	hero.name = "Hero"
 	hero.hero_id = _hero_override if _content.heroes.has(_hero_override) else "hero_fire_mage"
 	hero.faction = "blue"
-	hero.position = Vector3(-22, 0, -22)
+	var spawn_pos := _hero_spawn_for_team(0)
+	hero.position = Vector3(spawn_pos.x, 0, spawn_pos.y)
 	var hero_def: Dictionary = _content.heroes.get(hero.hero_id, {})
 	var model_path: String = hero_def.get("assets", {}).get("model", "")
 	ModelLoader.attach_model(hero, model_path, Color(0.9, 0.4, 0.2), Vector3(1.6, 1.8, 1.6), 0.9)
 	_add_collision(hero)
 	add_child(hero)
 	return hero
+
+## Per-map hero spawn (map.heroSpawnPoints -> gameplay.spawnPoints -> classic corner).
+func _hero_spawn_for_team(team: int) -> Vector2:
+	var map_def := _get_map_def()
+	if not map_def.is_empty():
+		var overrides: Dictionary = map_def.get("heroSpawnPoints", {})
+		var key := str(team)
+		if overrides.has(key):
+			var parts := String(overrides[key]).split(",")
+			if parts.size() == 2:
+				return Vector2(float(parts[0]), float(parts[1]))
+		var gameplay: Dictionary = map_def.get("gameplay", {})
+		for spawn_str in gameplay.get("spawnPoints", []):
+			var parts := String(spawn_str).split(":")
+			if parts.size() == 2:
+				var is_blue: bool = parts[0].contains("blue")
+				if (team == 0) == is_blue:
+					var xy := parts[1].split(",")
+					if xy.size() == 2:
+						return Vector2(float(xy[0]), float(xy[1]))
+	return Vector2(-22, -22) if team == 0 else Vector2(22, 22)
 
 func _spawn_structures() -> void:
 	var map_def := _get_map_def()
@@ -404,6 +426,8 @@ func _unhandled_input(event: InputEvent) -> void:
 				var target_pos := Vector3.ZERO
 				if _hero != null:
 					target_pos = _hero.global_position + (-_hero.global_transform.basis.z * 8.0)
+					if _hero.has_method("play_ability_animation"):
+						_hero.play_ability_animation(slot)
 				_client.send_intent(Vector2.ZERO, slot, target_pos, "", "")
 			elif _hero != null and _ability_system != null:
 				var target_pos := _hero.global_position + (-_hero.global_transform.basis.z * 8.0)

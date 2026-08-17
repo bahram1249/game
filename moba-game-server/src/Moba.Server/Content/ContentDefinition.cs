@@ -92,12 +92,21 @@ public sealed record TowerDefinition : ContentDefinition
     public required IReadOnlyDictionary<string, string> Assets { get; init; }
 }
 
+public sealed record MapSizeDefinition
+{
+    public double? Width { get; init; }
+    public double? Depth { get; init; }
+    public string? Unit { get; init; }
+}
+
 public sealed record MapDefinition : ContentDefinition
 {
     public required string StyleRef { get; init; }
     public required IReadOnlyList<string> Lanes { get; init; }
     public required IReadOnlyDictionary<string, IReadOnlyList<string>> Gameplay { get; init; }
     public required IReadOnlyDictionary<string, string> Assets { get; init; }
+    public MapSizeDefinition? MapSize { get; init; }
+    public IReadOnlyDictionary<string, string>? HeroSpawnPoints { get; init; }
 }
 
 public sealed record StyleDefinition

@@ -28,3 +28,12 @@ export_presets.cfg
 .vscode/
 *.swp
 *~
+
+# --- Blender asset factory ---
+# Generated artifacts are reproducible from DSL + specs; do not commit binaries.
+moba-asset-factory/output/
+moba-asset-factory/generated/
+__pycache__/
+*.pyc
+*.blend
+*.blend1

@@ -128,4 +128,35 @@ public class ContentLoaderTests
 
         Assert.Contains(issues, i => i.Kind == "hero.abilities" && i.Id == "hero_one_ability");
     }
+
+    [Fact]
+    public void Validate_MalformedMapPositions_ProducesIssues()
+    {
+        var registry = ContentLoader.Load(FindContentRoot());
+        registry.AddMap(new MapDefinition
+        {
+            Id = "map_bad",
+            Type = "map",
+            StyleRef = "MOBA_FANTASY_V1",
+            Lanes = new[] { "top", "mid", "bottom" },
+            Gameplay = new Dictionary<string, IReadOnlyList<string>>
+            {
+                ["spawnPoints"] = new[] { "badspawn", "team_red_base:24,24" },
+                ["towerSockets"] = new[] { "broken" },
+                ["lanePaths"] = new[] { "top:0,0|1,1" },
+                ["walkableAreas"] = Array.Empty<string>(),
+                ["visionZones"] = Array.Empty<string>(),
+                ["jungleSpawns"] = new[] { "camp_missing:x:-8,-8:blue" },
+            },
+            Assets = new Dictionary<string, string> { ["environment"] = "e.glb" },
+            HeroSpawnPoints = new Dictionary<string, string> { ["2"] = "notnum" },
+        });
+
+        var issues = ContentValidator.Validate(registry);
+
+        Assert.Contains(issues, i => i.Kind == "map.spawnPoints" && i.Id == "map_bad");
+        Assert.Contains(issues, i => i.Kind == "map.heroSpawnPoints" && i.Id == "map_bad");
+        Assert.Contains(issues, i => i.Kind == "map.towerSockets" && i.Id == "map_bad");
+        Assert.Contains(issues, i => i.Kind == "map.jungleSpawns" && i.Id == "map_bad");
+    }
 }

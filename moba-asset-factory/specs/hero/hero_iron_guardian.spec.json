@@ -1,0 +1,21 @@
+{
+  "assetType": "hero",
+  "assetId": "hero_iron_guardian",
+  "template": "HERO_TEMPLATE_V1",
+  "styleRef": "MOBA_FANTASY_V1",
+  "contentVersion": 1,
+  "schemaVersion": "1.0",
+  "faction": "blue",
+  "visual": {
+    "scaleStep": 1,
+    "role": "tank",
+    "weapon": "mace",
+    "headwear": "helmet",
+    "stance": "A",
+    "bodyType": "broad heavily armored",
+    "colors": {
+      "primary": "#3a5f9e",
+      "secondary": "gold"
+    }
+  }
+}

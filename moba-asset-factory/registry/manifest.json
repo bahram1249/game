@@ -1,0 +1,1224 @@
+{
+  "assets": {
+    "hero_fire_mage": {
+      "assetId": "hero_fire_mage",
+      "assetType": "hero",
+      "templateRef": "HERO_TEMPLATE_V1",
+      "styleRef": "MOBA_FANTASY_V1",
+      "contentVersion": 1,
+      "sourceDslPath": "content/examples/hero_fire_mage.json",
+      "generationSpecPath": "specs/hero/hero_fire_mage.spec.json",
+      "glbPath": "moba-asset-factory/output/hero/hero_fire_mage/model.glb",
+      "previewPath": "moba-asset-factory/output/preview/hero_fire_mage/preview.png",
+      "generatorVersion": "0.1.0",
+      "blenderVersion": "5.2.0",
+      "generationStatus": "generated",
+      "validationStatus": "approved",
+      "triangles": 644,
+      "createdAt": "2026-08-17T04:09:30.7685920\u002B00:00",
+      "updatedAt": "2026-08-17T04:19:46.7593340\u002B00:00",
+      "history": [
+        {
+          "at": "2026-08-17T04:14:14.6306920\u002B00:00",
+          "contentVersion": 1,
+          "status": "generated",
+          "validated": true
+        },
+        {
+          "at": "2026-08-17T04:14:37.1060950\u002B00:00",
+          "contentVersion": 2,
+          "status": "generated",
+          "validated": true
+        },
+        {
+          "at": "2026-08-17T04:18:06.9764540\u002B00:00",
+          "contentVersion": 1,
+          "status": "generated",
+          "validated": true
+        },
+        {
+          "at": "2026-08-17T04:19:46.7593340\u002B00:00",
+          "contentVersion": 1,
+          "status": "generated",
+          "validated": true
+        }
+      ]
+    },
+    "tower_outer_v1": {
+      "assetId": "tower_outer_v1",
+      "assetType": "tower",
+      "templateRef": "TOWER_TEMPLATE_V1",
+      "styleRef": "MOBA_FANTASY_V1",
+      "contentVersion": 1,
+      "sourceDslPath": "content/examples/tower_outer_v1.json",
+      "generationSpecPath": "specs/tower/tower_outer_v1.spec.json",
+      "glbPath": "moba-asset-factory/output/tower/tower_outer_v1/model.glb",
+      "previewPath": "moba-asset-factory/output/preview/tower_outer_v1/preview.png",
+      "generatorVersion": "0.1.0",
+      "blenderVersion": "5.2.0",
+      "generationStatus": "generated",
+      "validationStatus": "approved",
+      "triangles": 544,
+      "createdAt": "2026-08-17T04:09:38.4932530\u002B00:00",
+      "updatedAt": "2026-08-17T04:20:25.4223170\u002B00:00",
+      "history": [
+        {
+          "at": "2026-08-17T04:20:25.4223170\u002B00:00",
+          "contentVersion": 1,
+          "status": "generated",
+          "validated": true
+        }
+      ]
+    },
+    "minion_melee_v1": {
+      "assetId": "minion_melee_v1",
+      "assetType": "minion",
+      "templateRef": "MINION_TEMPLATE_V1",
+      "styleRef": "MOBA_FANTASY_V1",
+      "contentVersion": 1,
+      "sourceDslPath": "content/examples/minion_melee_v1.json",
+      "generationSpecPath": "specs/minion/minion_melee_v1.spec.json",
+      "glbPath": "moba-asset-factory/output/minion/minion_melee_v1/model.glb",
+      "previewPath": "moba-asset-factory/output/preview/minion_melee_v1/preview.png",
+      "generatorVersion": "0.1.0",
+      "blenderVersion": "5.2.0",
+      "generationStatus": "generated",
+      "validationStatus": "approved",
+      "triangles": 548,
+      "createdAt": "2026-08-17T04:09:39.9754610\u002B00:00",
+      "updatedAt": "2026-08-17T04:20:09.7207350\u002B00:00",
+      "history": [
+        {
+          "at": "2026-08-17T04:11:07.2646260\u002B00:00",
+          "contentVersion": 1,
+          "status": "generated",
+          "validated": true
+        },
+        {
+          "at": "2026-08-17T04:20:09.7207350\u002B00:00",
+          "contentVersion": 1,
+          "status": "generated",
+          "validated": true
+        }
+      ]
+    },
+    "item_warblade": {
+      "assetId": "item_warblade",
+      "assetType": "item",
+      "templateRef": "ITEM_TEMPLATE_V1",
+      "styleRef": "MOBA_FANTASY_V1",
+      "contentVersion": 1,
+      "sourceDslPath": "content/examples/item_warblade.json",
+      "generationSpecPath": "specs/item/item_warblade.spec.json",
+      "glbPath": "moba-asset-factory/output/item/item_warblade/model.glb",
+      "previewPath": "moba-asset-factory/output/preview/item_warblade/preview.png",
+      "generatorVersion": "0.1.0",
+      "blenderVersion": "5.2.0",
+      "generationStatus": "generated",
+      "validationStatus": "approved",
+      "triangles": 60,
+      "createdAt": "2026-08-17T04:09:41.3443840\u002B00:00",
+      "updatedAt": "2026-08-17T04:20:07.6005680\u002B00:00",
+      "history": [
+        {
+          "at": "2026-08-17T04:11:09.6635600\u002B00:00",
+          "contentVersion": 1,
+          "status": "generated",
+          "validated": true
+        },
+        {
+          "at": "2026-08-17T04:20:07.6005680\u002B00:00",
+          "contentVersion": 1,
+          "status": "generated",
+          "validated": true
+        }
+      ]
+    },
+    "monster_wolf_v1": {
+      "assetId": "monster_wolf_v1",
+      "assetType": "monster",
+      "templateRef": "MONSTER_TEMPLATE_V1",
+      "styleRef": "MOBA_FANTASY_V1",
+      "contentVersion": 1,
+      "sourceDslPath": "content/examples/monster_wolf_v1.json",
+      "generationSpecPath": "specs/monster/monster_wolf_v1.spec.json",
+      "glbPath": "moba-asset-factory/output/monster/monster_wolf_v1/model.glb",
+      "previewPath": "moba-asset-factory/output/preview/monster_wolf_v1/preview.png",
+      "generatorVersion": "0.1.0",
+      "blenderVersion": "5.2.0",
+      "generationStatus": "generated",
+      "validationStatus": "approved",
+      "triangles": 150,
+      "createdAt": "2026-08-17T04:09:43.6998280\u002B00:00",
+      "updatedAt": "2026-08-17T04:20:19.1549970\u002B00:00",
+      "history": [
+        {
+          "at": "2026-08-17T04:20:19.1549970\u002B00:00",
+          "contentVersion": 1,
+          "status": "generated",
+          "validated": true
+        }
+      ]
+    },
+    "hero_shadow_blade": {
+      "assetId": "hero_shadow_blade",
+      "assetType": "hero",
+      "templateRef": "HERO_TEMPLATE_V1",
+      "styleRef": "MOBA_FANTASY_V1",
+      "contentVersion": 1,
+      "sourceDslPath": "content/examples/hero_shadow_blade.json",
+      "generationSpecPath": "specs/hero/hero_shadow_blade.spec.json",
+      "glbPath": "moba-asset-factory/output/hero/hero_shadow_blade/model.glb",
+      "previewPath": "moba-asset-factory/output/preview/hero_shadow_blade/preview.png",
+      "generatorVersion": "0.1.0",
+      "blenderVersion": "5.2.0",
+      "generationStatus": "generated",
+      "validationStatus": "approved",
+      "triangles": 604,
+      "createdAt": "2026-08-17T04:12:54.7194580\u002B00:00",
+      "updatedAt": "2026-08-17T04:19:51.8443090\u002B00:00",
+      "history": [
+        {
+          "at": "2026-08-17T04:12:54.7194580\u002B00:00",
+          "contentVersion": 1,
+          "status": "generated",
+          "validated": true
+        },
+        {
+          "at": "2026-08-17T04:19:51.8443090\u002B00:00",
+          "contentVersion": 1,
+          "status": "generated",
+          "validated": true
+        }
+      ]
+    },
+    "hero_iron_guardian": {
+      "assetId": "hero_iron_guardian",
+      "assetType": "hero",
+      "templateRef": "HERO_TEMPLATE_V1",
+      "styleRef": "MOBA_FANTASY_V1",
+      "contentVersion": 1,
+      "sourceDslPath": "content/examples/hero_iron_guardian.json",
+      "generationSpecPath": "specs/hero/hero_iron_guardian.spec.json",
+      "glbPath": "moba-asset-factory/output/hero/hero_iron_guardian/model.glb",
+      "previewPath": "moba-asset-factory/output/preview/hero_iron_guardian/preview.png",
+      "generatorVersion": "0.1.0",
+      "blenderVersion": "5.2.0",
+      "generationStatus": "generated",
+      "validationStatus": "approved",
+      "triangles": 644,
+      "createdAt": "2026-08-17T04:12:57.1507750\u002B00:00",
+      "updatedAt": "2026-08-17T04:19:49.1619280\u002B00:00",
+      "history": [
+        {
+          "at": "2026-08-17T04:12:57.1507750\u002B00:00",
+          "contentVersion": 1,
+          "status": "generated",
+          "validated": true
+        },
+        {
+          "at": "2026-08-17T04:19:49.1619280\u002B00:00",
+          "contentVersion": 1,
+          "status": "generated",
+          "validated": true
+        }
+      ]
+    },
+    "hero_blade_dancer": {
+      "assetId": "hero_blade_dancer",
+      "assetType": "hero",
+      "templateRef": "HERO_TEMPLATE_V1",
+      "styleRef": "MOBA_FANTASY_V1",
+      "contentVersion": 1,
+      "sourceDslPath": "content/examples/hero_blade_dancer.json",
+      "generationSpecPath": "specs/hero/hero_blade_dancer.spec.json",
+      "glbPath": "moba-asset-factory/output/hero/hero_blade_dancer/model.glb",
+      "previewPath": "moba-asset-factory/output/preview/hero_blade_dancer/preview.png",
+      "generatorVersion": "0.1.0",
+      "blenderVersion": "5.2.0",
+      "generationStatus": "generated",
+      "validationStatus": "approved",
+      "triangles": 604,
+      "createdAt": "2026-08-17T04:12:59.6581130\u002B00:00",
+      "updatedAt": "2026-08-17T04:19:44.4439540\u002B00:00",
+      "history": [
+        {
+          "at": "2026-08-17T04:12:59.6581130\u002B00:00",
+          "contentVersion": 1,
+          "status": "generated",
+          "validated": true
+        },
+        {
+          "at": "2026-08-17T04:19:44.4439540\u002B00:00",
+          "contentVersion": 1,
+          "status": "generated",
+          "validated": true
+        }
+      ]
+    },
+    "hero_arcane_archer": {
+      "assetId": "hero_arcane_archer",
+      "assetType": "hero",
+      "templateRef": "HERO_TEMPLATE_V1",
+      "styleRef": "MOBA_FANTASY_V1",
+      "contentVersion": 1,
+      "sourceDslPath": "content/examples/hero_arcane_archer.json",
+      "generationSpecPath": "specs/hero/hero_arcane_archer.spec.json",
+      "glbPath": "moba-asset-factory/output/hero/hero_arcane_archer/model.glb",
+      "previewPath": "moba-asset-factory/output/preview/hero_arcane_archer/preview.png",
+      "generatorVersion": "0.1.0",
+      "blenderVersion": "5.2.0",
+      "generationStatus": "generated",
+      "validationStatus": "approved",
+      "triangles": 836,
+      "createdAt": "2026-08-17T04:13:01.1676820\u002B00:00",
+      "updatedAt": "2026-08-17T04:19:41.3051450\u002B00:00",
+      "history": [
+        {
+          "at": "2026-08-17T04:13:01.1676820\u002B00:00",
+          "contentVersion": 1,
+          "status": "generated",
+          "validated": false
+        },
+        {
+          "at": "2026-08-17T04:13:28.0362330\u002B00:00",
+          "contentVersion": 1,
+          "status": "generated",
+          "validated": true
+        },
+        {
+          "at": "2026-08-17T04:19:41.3051450\u002B00:00",
+          "contentVersion": 1,
+          "status": "generated",
+          "validated": true
+        }
+      ]
+    },
+    "tower_inner_v1": {
+      "assetId": "tower_inner_v1",
+      "assetType": "tower",
+      "templateRef": "TOWER_TEMPLATE_V1",
+      "styleRef": "MOBA_FANTASY_V1",
+      "contentVersion": 1,
+      "sourceDslPath": "content/examples/tower_inner_v1.json",
+      "generationSpecPath": "specs/tower/tower_inner_v1.spec.json",
+      "glbPath": "moba-asset-factory/output/tower/tower_inner_v1/model.glb",
+      "previewPath": "moba-asset-factory/output/preview/tower_inner_v1/preview.png",
+      "generatorVersion": "0.1.0",
+      "blenderVersion": "5.2.0",
+      "generationStatus": "generated",
+      "validationStatus": "approved",
+      "triangles": 544,
+      "createdAt": "2026-08-17T04:13:30.6506370\u002B00:00",
+      "updatedAt": "2026-08-17T04:20:23.2748490\u002B00:00",
+      "history": [
+        {
+          "at": "2026-08-17T04:13:30.6506370\u002B00:00",
+          "contentVersion": 1,
+          "status": "generated",
+          "validated": true
+        },
+        {
+          "at": "2026-08-17T04:20:23.2748490\u002B00:00",
+          "contentVersion": 1,
+          "status": "generated",
+          "validated": true
+        }
+      ]
+    },
+    "tower_base_v1": {
+      "assetId": "tower_base_v1",
+      "assetType": "tower",
+      "templateRef": "TOWER_TEMPLATE_V1",
+      "styleRef": "MOBA_FANTASY_V1",
+      "contentVersion": 1,
+      "sourceDslPath": "content/examples/tower_base_v1.json",
+      "generationSpecPath": "specs/tower/tower_base_v1.spec.json",
+      "glbPath": "moba-asset-factory/output/tower/tower_base_v1/model.glb",
+      "previewPath": "moba-asset-factory/output/preview/tower_base_v1/preview.png",
+      "generatorVersion": "0.1.0",
+      "blenderVersion": "5.2.0",
+      "generationStatus": "generated",
+      "validationStatus": "approved",
+      "triangles": 544,
+      "createdAt": "2026-08-17T04:13:33.0005240\u002B00:00",
+      "updatedAt": "2026-08-17T04:20:21.2871270\u002B00:00",
+      "history": [
+        {
+          "at": "2026-08-17T04:13:33.0005240\u002B00:00",
+          "contentVersion": 1,
+          "status": "generated",
+          "validated": true
+        },
+        {
+          "at": "2026-08-17T04:20:21.2871270\u002B00:00",
+          "contentVersion": 1,
+          "status": "generated",
+          "validated": true
+        }
+      ]
+    },
+    "minion_ranged_v1": {
+      "assetId": "minion_ranged_v1",
+      "assetType": "minion",
+      "templateRef": "MINION_TEMPLATE_V1",
+      "styleRef": "MOBA_FANTASY_V1",
+      "contentVersion": 1,
+      "sourceDslPath": "content/examples/minion_ranged_v1.json",
+      "generationSpecPath": "specs/minion/minion_ranged_v1.spec.json",
+      "glbPath": "moba-asset-factory/output/minion/minion_ranged_v1/model.glb",
+      "previewPath": "moba-asset-factory/output/preview/minion_ranged_v1/preview.png",
+      "generatorVersion": "0.1.0",
+      "blenderVersion": "5.2.0",
+      "generationStatus": "generated",
+      "validationStatus": "approved",
+      "triangles": 780,
+      "createdAt": "2026-08-17T04:13:35.1947140\u002B00:00",
+      "updatedAt": "2026-08-17T04:20:11.9680800\u002B00:00",
+      "history": [
+        {
+          "at": "2026-08-17T04:13:35.1947140\u002B00:00",
+          "contentVersion": 1,
+          "status": "generated",
+          "validated": true
+        },
+        {
+          "at": "2026-08-17T04:20:11.9680800\u002B00:00",
+          "contentVersion": 1,
+          "status": "generated",
+          "validated": true
+        }
+      ]
+    },
+    "minion_siege_v1": {
+      "assetId": "minion_siege_v1",
+      "assetType": "minion",
+      "templateRef": "MINION_TEMPLATE_V1",
+      "styleRef": "MOBA_FANTASY_V1",
+      "contentVersion": 1,
+      "sourceDslPath": "content/examples/minion_siege_v1.json",
+      "generationSpecPath": "specs/minion/minion_siege_v1.spec.json",
+      "glbPath": "moba-asset-factory/output/minion/minion_siege_v1/model.glb",
+      "previewPath": "moba-asset-factory/output/preview/minion_siege_v1/preview.png",
+      "generatorVersion": "0.1.0",
+      "blenderVersion": "5.2.0",
+      "generationStatus": "generated",
+      "validationStatus": "approved",
+      "triangles": 588,
+      "createdAt": "2026-08-17T04:13:37.7271040\u002B00:00",
+      "updatedAt": "2026-08-17T04:20:14.0900330\u002B00:00",
+      "history": [
+        {
+          "at": "2026-08-17T04:13:37.7271040\u002B00:00",
+          "contentVersion": 1,
+          "status": "generated",
+          "validated": true
+        },
+        {
+          "at": "2026-08-17T04:20:14.0900330\u002B00:00",
+          "contentVersion": 1,
+          "status": "generated",
+          "validated": true
+        }
+      ]
+    },
+    "item_aegis": {
+      "assetId": "item_aegis",
+      "assetType": "item",
+      "templateRef": "ITEM_TEMPLATE_V1",
+      "styleRef": "MOBA_FANTASY_V1",
+      "contentVersion": 1,
+      "sourceDslPath": "content/examples/item_aegis.json",
+      "generationSpecPath": "specs/item/item_aegis.spec.json",
+      "glbPath": "moba-asset-factory/output/item/item_aegis/model.glb",
+      "previewPath": "moba-asset-factory/output/preview/item_aegis/preview.png",
+      "generatorVersion": "0.1.0",
+      "blenderVersion": "5.2.0",
+      "generationStatus": "generated",
+      "validationStatus": "approved",
+      "triangles": 112,
+      "createdAt": "2026-08-17T04:13:39.8407920\u002B00:00",
+      "updatedAt": "2026-08-17T04:19:53.8829080\u002B00:00",
+      "history": [
+        {
+          "at": "2026-08-17T04:13:39.8407920\u002B00:00",
+          "contentVersion": 1,
+          "status": "generated",
+          "validated": true
+        },
+        {
+          "at": "2026-08-17T04:19:53.8829080\u002B00:00",
+          "contentVersion": 1,
+          "status": "generated",
+          "validated": true
+        }
+      ]
+    },
+    "item_ember_staff": {
+      "assetId": "item_ember_staff",
+      "assetType": "item",
+      "templateRef": "ITEM_TEMPLATE_V1",
+      "styleRef": "MOBA_FANTASY_V1",
+      "contentVersion": 1,
+      "sourceDslPath": "content/examples/item_ember_staff.json",
+      "generationSpecPath": "specs/item/item_ember_staff.spec.json",
+      "glbPath": "moba-asset-factory/output/item/item_ember_staff/model.glb",
+      "previewPath": "moba-asset-factory/output/preview/item_ember_staff/preview.png",
+      "generatorVersion": "0.1.0",
+      "blenderVersion": "5.2.0",
+      "generationStatus": "generated",
+      "validationStatus": "approved",
+      "triangles": 274,
+      "createdAt": "2026-08-17T04:13:41.8522850\u002B00:00",
+      "updatedAt": "2026-08-17T04:19:58.9762810\u002B00:00",
+      "history": [
+        {
+          "at": "2026-08-17T04:13:41.8522850\u002B00:00",
+          "contentVersion": 1,
+          "status": "generated",
+          "validated": true
+        },
+        {
+          "at": "2026-08-17T04:19:58.9762810\u002B00:00",
+          "contentVersion": 1,
+          "status": "generated",
+          "validated": true
+        }
+      ]
+    },
+    "item_speed_boots": {
+      "assetId": "item_speed_boots",
+      "assetType": "item",
+      "templateRef": "ITEM_TEMPLATE_V1",
+      "styleRef": "MOBA_FANTASY_V1",
+      "contentVersion": 1,
+      "sourceDslPath": "content/examples/item_speed_boots.json",
+      "generationSpecPath": "specs/item/item_speed_boots.spec.json",
+      "glbPath": "moba-asset-factory/output/item/item_speed_boots/model.glb",
+      "previewPath": "moba-asset-factory/output/preview/item_speed_boots/preview.png",
+      "generatorVersion": "0.1.0",
+      "blenderVersion": "5.2.0",
+      "generationStatus": "generated",
+      "validationStatus": "approved",
+      "triangles": 24,
+      "createdAt": "2026-08-17T04:13:44.2798280\u002B00:00",
+      "updatedAt": "2026-08-17T04:20:05.4813280\u002B00:00",
+      "history": [
+        {
+          "at": "2026-08-17T04:13:44.2798280\u002B00:00",
+          "contentVersion": 1,
+          "status": "generated",
+          "validated": true
+        },
+        {
+          "at": "2026-08-17T04:20:05.4813280\u002B00:00",
+          "contentVersion": 1,
+          "status": "generated",
+          "validated": true
+        }
+      ]
+    },
+    "monster_gromp_v1": {
+      "assetId": "monster_gromp_v1",
+      "assetType": "monster",
+      "templateRef": "MONSTER_TEMPLATE_V1",
+      "styleRef": "MOBA_FANTASY_V1",
+      "contentVersion": 1,
+      "sourceDslPath": "content/examples/monster_gromp_v1.json",
+      "generationSpecPath": "specs/monster/monster_gromp_v1.spec.json",
+      "glbPath": "moba-asset-factory/output/monster/monster_gromp_v1/model.glb",
+      "previewPath": "moba-asset-factory/output/preview/monster_gromp_v1/preview.png",
+      "generatorVersion": "0.1.0",
+      "blenderVersion": "5.2.0",
+      "generationStatus": "generated",
+      "validationStatus": "approved",
+      "triangles": 360,
+      "createdAt": "2026-08-17T04:13:46.6978880\u002B00:00",
+      "updatedAt": "2026-08-17T04:20:16.7069340\u002B00:00",
+      "history": [
+        {
+          "at": "2026-08-17T04:13:46.6978880\u002B00:00",
+          "contentVersion": 1,
+          "status": "generated",
+          "validated": true
+        },
+        {
+          "at": "2026-08-17T04:20:16.7069340\u002B00:00",
+          "contentVersion": 1,
+          "status": "generated",
+          "validated": true
+        }
+      ]
+    },
+    "item_cloth_armor": {
+      "assetId": "item_cloth_armor",
+      "assetType": "item",
+      "templateRef": "ITEM_TEMPLATE_V1",
+      "styleRef": "MOBA_FANTASY_V1",
+      "contentVersion": 1,
+      "sourceDslPath": "content/examples/item_cloth_armor.json",
+      "generationSpecPath": "specs/item/item_cloth_armor.spec.json",
+      "glbPath": "moba-asset-factory/output/item/item_cloth_armor/model.glb",
+      "previewPath": "moba-asset-factory/output/preview/item_cloth_armor/preview.png",
+      "generatorVersion": "0.1.0",
+      "blenderVersion": "5.2.0",
+      "generationStatus": "generated",
+      "validationStatus": "approved",
+      "triangles": 112,
+      "createdAt": "2026-08-17T04:19:56.0689990\u002B00:00",
+      "updatedAt": "2026-08-17T04:19:56.0689990\u002B00:00",
+      "history": [
+        {
+          "at": "2026-08-17T04:19:56.0689990\u002B00:00",
+          "contentVersion": 1,
+          "status": "generated",
+          "validated": true
+        }
+      ]
+    },
+    "item_long_sword": {
+      "assetId": "item_long_sword",
+      "assetType": "item",
+      "templateRef": "ITEM_TEMPLATE_V1",
+      "styleRef": "MOBA_FANTASY_V1",
+      "contentVersion": 1,
+      "sourceDslPath": "content/examples/item_long_sword.json",
+      "generationSpecPath": "specs/item/item_long_sword.spec.json",
+      "glbPath": "moba-asset-factory/output/item/item_long_sword/model.glb",
+      "previewPath": "moba-asset-factory/output/preview/item_long_sword/preview.png",
+      "generatorVersion": "0.1.0",
+      "blenderVersion": "5.2.0",
+      "generationStatus": "generated",
+      "validationStatus": "approved",
+      "triangles": 60,
+      "createdAt": "2026-08-17T04:20:01.1359100\u002B00:00",
+      "updatedAt": "2026-08-17T04:20:01.1359100\u002B00:00",
+      "history": [
+        {
+          "at": "2026-08-17T04:20:01.1359100\u002B00:00",
+          "contentVersion": 1,
+          "status": "generated",
+          "validated": true
+        }
+      ]
+    },
+    "item_sapphire_crystal": {
+      "assetId": "item_sapphire_crystal",
+      "assetType": "item",
+      "templateRef": "ITEM_TEMPLATE_V1",
+      "styleRef": "MOBA_FANTASY_V1",
+      "contentVersion": 1,
+      "sourceDslPath": "content/examples/item_sapphire_crystal.json",
+      "generationSpecPath": "specs/item/item_sapphire_crystal.spec.json",
+      "glbPath": "moba-asset-factory/output/item/item_sapphire_crystal/model.glb",
+      "previewPath": "moba-asset-factory/output/preview/item_sapphire_crystal/preview.png",
+      "generatorVersion": "0.1.0",
+      "blenderVersion": "5.2.0",
+      "generationStatus": "generated",
+      "validationStatus": "approved",
+      "triangles": 274,
+      "createdAt": "2026-08-17T04:20:03.2095570\u002B00:00",
+      "updatedAt": "2026-08-17T04:20:03.2095570\u002B00:00",
+      "history": [
+        {
+          "at": "2026-08-17T04:20:03.2095570\u002B00:00",
+          "contentVersion": 1,
+          "status": "generated",
+          "validated": true
+        }
+      ]
+    },
+    "ability_meteor": {
+      "assetId": "ability_meteor",
+      "assetType": "ability",
+      "templateRef": "ABILITY_TEMPLATE_V1",
+      "styleRef": "MOBA_FANTASY_V1",
+      "contentVersion": 1,
+      "sourceDslPath": "content/examples/ability_meteor.json",
+      "generationSpecPath": "specs/ability/ability_meteor.spec.json",
+      "glbPath": "moba-asset-factory/output/ability/ability_meteor/model.glb",
+      "previewPath": "moba-asset-factory/output/preview/ability_meteor/preview.png",
+      "generatorVersion": "0.1.0",
+      "blenderVersion": "5.2.0",
+      "generationStatus": "generated",
+      "validationStatus": "approved",
+      "triangles": 50,
+      "createdAt": "2026-08-17T13:07:37.8514330\u002B00:00",
+      "updatedAt": "2026-08-17T13:09:48.5602980\u002B00:00",
+      "history": [
+        {
+          "at": "2026-08-17T13:07:37.8514330\u002B00:00",
+          "contentVersion": 1,
+          "status": "validated_failed",
+          "validated": false
+        },
+        {
+          "at": "2026-08-17T13:09:04.5824740\u002B00:00",
+          "contentVersion": 1,
+          "status": "generated",
+          "validated": true
+        },
+        {
+          "at": "2026-08-17T13:09:48.5602980\u002B00:00",
+          "contentVersion": 1,
+          "status": "generated",
+          "validated": true
+        }
+      ]
+    },
+    "ability_charge": {
+      "assetId": "ability_charge",
+      "assetType": "ability",
+      "templateRef": "ABILITY_TEMPLATE_V1",
+      "styleRef": "MOBA_FANTASY_V1",
+      "contentVersion": 1,
+      "sourceDslPath": "content/examples/ability_charge.json",
+      "generationSpecPath": "specs/ability/ability_charge.spec.json",
+      "glbPath": "moba-asset-factory/output/ability/ability_charge/model.glb",
+      "previewPath": "moba-asset-factory/output/preview/ability_charge/preview.png",
+      "generatorVersion": "0.1.0",
+      "blenderVersion": "5.2.0",
+      "generationStatus": "generated",
+      "validationStatus": "approved",
+      "triangles": 50,
+      "createdAt": "2026-08-17T13:07:40.9333370\u002B00:00",
+      "updatedAt": "2026-08-17T13:09:56.9738870\u002B00:00",
+      "history": [
+        {
+          "at": "2026-08-17T13:07:40.9333370\u002B00:00",
+          "contentVersion": 1,
+          "status": "validated_failed",
+          "validated": false
+        },
+        {
+          "at": "2026-08-17T13:09:07.8103440\u002B00:00",
+          "contentVersion": 1,
+          "status": "generated",
+          "validated": true
+        },
+        {
+          "at": "2026-08-17T13:09:56.9738870\u002B00:00",
+          "contentVersion": 1,
+          "status": "generated",
+          "validated": true
+        }
+      ]
+    },
+    "ability_piercing_shot": {
+      "assetId": "ability_piercing_shot",
+      "assetType": "ability",
+      "templateRef": "ABILITY_TEMPLATE_V1",
+      "styleRef": "MOBA_FANTASY_V1",
+      "contentVersion": 1,
+      "sourceDslPath": "content/examples/ability_piercing_shot.json",
+      "generationSpecPath": "specs/ability/ability_piercing_shot.spec.json",
+      "glbPath": "moba-asset-factory/output/ability/ability_piercing_shot/model.glb",
+      "previewPath": "moba-asset-factory/output/preview/ability_piercing_shot/preview.png",
+      "generatorVersion": "0.1.0",
+      "blenderVersion": "5.2.0",
+      "generationStatus": "generated",
+      "validationStatus": "approved",
+      "triangles": 42,
+      "createdAt": "2026-08-17T13:07:43.5884010\u002B00:00",
+      "updatedAt": "2026-08-17T13:10:04.3931430\u002B00:00",
+      "history": [
+        {
+          "at": "2026-08-17T13:07:43.5884010\u002B00:00",
+          "contentVersion": 1,
+          "status": "validated_failed",
+          "validated": false
+        },
+        {
+          "at": "2026-08-17T13:09:10.3122560\u002B00:00",
+          "contentVersion": 1,
+          "status": "generated",
+          "validated": true
+        },
+        {
+          "at": "2026-08-17T13:10:04.3931430\u002B00:00",
+          "contentVersion": 1,
+          "status": "generated",
+          "validated": true
+        }
+      ]
+    },
+    "ability_iron_wall": {
+      "assetId": "ability_iron_wall",
+      "assetType": "ability",
+      "templateRef": "ABILITY_TEMPLATE_V1",
+      "styleRef": "MOBA_FANTASY_V1",
+      "contentVersion": 1,
+      "sourceDslPath": "content/examples/ability_iron_wall.json",
+      "generationSpecPath": "specs/ability/ability_iron_wall.spec.json",
+      "glbPath": "moba-asset-factory/output/ability/ability_iron_wall/model.glb",
+      "previewPath": "moba-asset-factory/output/preview/ability_iron_wall/preview.png",
+      "generatorVersion": "0.1.0",
+      "blenderVersion": "5.2.0",
+      "generationStatus": "generated",
+      "validationStatus": "approved",
+      "triangles": 424,
+      "createdAt": "2026-08-17T13:07:47.1591500\u002B00:00",
+      "updatedAt": "2026-08-17T13:10:23.0849410\u002B00:00",
+      "history": [
+        {
+          "at": "2026-08-17T13:07:47.1591500\u002B00:00",
+          "contentVersion": 1,
+          "status": "generated",
+          "validated": true
+        },
+        {
+          "at": "2026-08-17T13:10:23.0849410\u002B00:00",
+          "contentVersion": 1,
+          "status": "generated",
+          "validated": true
+        }
+      ]
+    },
+    "ability_flame_burst": {
+      "assetId": "ability_flame_burst",
+      "assetType": "ability",
+      "templateRef": "ABILITY_TEMPLATE_V1",
+      "styleRef": "MOBA_FANTASY_V1",
+      "contentVersion": 1,
+      "sourceDslPath": "content/examples/ability_flame_burst.json",
+      "generationSpecPath": "specs/ability/ability_flame_burst.spec.json",
+      "glbPath": "moba-asset-factory/output/ability/ability_flame_burst/model.glb",
+      "previewPath": "moba-asset-factory/output/preview/ability_flame_burst/preview.png",
+      "generatorVersion": "0.1.0",
+      "blenderVersion": "5.2.0",
+      "generationStatus": "generated",
+      "validationStatus": "approved",
+      "triangles": 50,
+      "createdAt": "2026-08-17T13:09:12.7818900\u002B00:00",
+      "updatedAt": "2026-08-17T13:09:40.5100090\u002B00:00",
+      "history": [
+        {
+          "at": "2026-08-17T13:09:12.7818900\u002B00:00",
+          "contentVersion": 1,
+          "status": "generated",
+          "validated": true
+        },
+        {
+          "at": "2026-08-17T13:09:40.5100090\u002B00:00",
+          "contentVersion": 1,
+          "status": "generated",
+          "validated": true
+        }
+      ]
+    },
+    "ability_blade_storm": {
+      "assetId": "ability_blade_storm",
+      "assetType": "ability",
+      "templateRef": "ABILITY_TEMPLATE_V1",
+      "styleRef": "MOBA_FANTASY_V1",
+      "contentVersion": 1,
+      "sourceDslPath": "content/examples/ability_blade_storm.json",
+      "generationSpecPath": "specs/ability/ability_blade_storm.spec.json",
+      "glbPath": "moba-asset-factory/output/ability/ability_blade_storm/model.glb",
+      "previewPath": "moba-asset-factory/output/preview/ability_blade_storm/preview.png",
+      "generatorVersion": "0.1.0",
+      "blenderVersion": "5.2.0",
+      "generationStatus": "generated",
+      "validationStatus": "approved",
+      "triangles": 384,
+      "createdAt": "2026-08-17T13:09:15.2117650\u002B00:00",
+      "updatedAt": "2026-08-17T13:09:59.4362040\u002B00:00",
+      "history": [
+        {
+          "at": "2026-08-17T13:09:15.2117650\u002B00:00",
+          "contentVersion": 1,
+          "status": "generated",
+          "validated": true
+        },
+        {
+          "at": "2026-08-17T13:09:59.4362040\u002B00:00",
+          "contentVersion": 1,
+          "status": "generated",
+          "validated": true
+        }
+      ]
+    },
+    "ability_ground_slam": {
+      "assetId": "ability_ground_slam",
+      "assetType": "ability",
+      "templateRef": "ABILITY_TEMPLATE_V1",
+      "styleRef": "MOBA_FANTASY_V1",
+      "contentVersion": 1,
+      "sourceDslPath": "content/examples/ability_ground_slam.json",
+      "generationSpecPath": "specs/ability/ability_ground_slam.spec.json",
+      "glbPath": "moba-asset-factory/output/ability/ability_ground_slam/model.glb",
+      "previewPath": "moba-asset-factory/output/preview/ability_ground_slam/preview.png",
+      "generatorVersion": "0.1.0",
+      "blenderVersion": "5.2.0",
+      "generationStatus": "generated",
+      "validationStatus": "approved",
+      "triangles": 384,
+      "createdAt": "2026-08-17T13:09:17.7763260\u002B00:00",
+      "updatedAt": "2026-08-17T13:10:17.3360240\u002B00:00",
+      "history": [
+        {
+          "at": "2026-08-17T13:09:17.7763260\u002B00:00",
+          "contentVersion": 1,
+          "status": "generated",
+          "validated": true
+        },
+        {
+          "at": "2026-08-17T13:10:17.3360240\u002B00:00",
+          "contentVersion": 1,
+          "status": "generated",
+          "validated": true
+        }
+      ]
+    },
+    "ability_poison_dagger": {
+      "assetId": "ability_poison_dagger",
+      "assetType": "ability",
+      "templateRef": "ABILITY_TEMPLATE_V1",
+      "styleRef": "MOBA_FANTASY_V1",
+      "contentVersion": 1,
+      "sourceDslPath": "content/examples/ability_poison_dagger.json",
+      "generationSpecPath": "specs/ability/ability_poison_dagger.spec.json",
+      "glbPath": "moba-asset-factory/output/ability/ability_poison_dagger/model.glb",
+      "previewPath": "moba-asset-factory/output/preview/ability_poison_dagger/preview.png",
+      "generatorVersion": "0.1.0",
+      "blenderVersion": "5.2.0",
+      "generationStatus": "generated",
+      "validationStatus": "approved",
+      "triangles": 384,
+      "createdAt": "2026-08-17T13:09:20.1726800\u002B00:00",
+      "updatedAt": "2026-08-17T13:10:09.5996990\u002B00:00",
+      "history": [
+        {
+          "at": "2026-08-17T13:09:20.1726800\u002B00:00",
+          "contentVersion": 1,
+          "status": "generated",
+          "validated": true
+        },
+        {
+          "at": "2026-08-17T13:10:09.5996990\u002B00:00",
+          "contentVersion": 1,
+          "status": "generated",
+          "validated": true
+        }
+      ]
+    },
+    "ability_shadow_strike": {
+      "assetId": "ability_shadow_strike",
+      "assetType": "ability",
+      "templateRef": "ABILITY_TEMPLATE_V1",
+      "styleRef": "MOBA_FANTASY_V1",
+      "contentVersion": 1,
+      "sourceDslPath": "content/examples/ability_shadow_strike.json",
+      "generationSpecPath": "specs/ability/ability_shadow_strike.spec.json",
+      "glbPath": "moba-asset-factory/output/ability/ability_shadow_strike/model.glb",
+      "previewPath": "moba-asset-factory/output/preview/ability_shadow_strike/preview.png",
+      "generatorVersion": "0.1.0",
+      "blenderVersion": "5.2.0",
+      "generationStatus": "generated",
+      "validationStatus": "approved",
+      "triangles": 42,
+      "createdAt": "2026-08-17T13:09:22.5058790\u002B00:00",
+      "updatedAt": "2026-08-17T13:10:14.6738920\u002B00:00",
+      "history": [
+        {
+          "at": "2026-08-17T13:09:22.5058790\u002B00:00",
+          "contentVersion": 1,
+          "status": "generated",
+          "validated": true
+        },
+        {
+          "at": "2026-08-17T13:10:14.6738920\u002B00:00",
+          "contentVersion": 1,
+          "status": "generated",
+          "validated": true
+        }
+      ]
+    },
+    "ability_fire_wall": {
+      "assetId": "ability_fire_wall",
+      "assetType": "ability",
+      "templateRef": "ABILITY_TEMPLATE_V1",
+      "styleRef": "MOBA_FANTASY_V1",
+      "contentVersion": 1,
+      "sourceDslPath": "content/examples/ability_fire_wall.json",
+      "generationSpecPath": "specs/ability/ability_fire_wall.spec.json",
+      "glbPath": "moba-asset-factory/output/ability/ability_fire_wall/model.glb",
+      "previewPath": "moba-asset-factory/output/preview/ability_fire_wall/preview.png",
+      "generatorVersion": "0.1.0",
+      "blenderVersion": "5.2.0",
+      "generationStatus": "generated",
+      "validationStatus": "approved",
+      "triangles": 154,
+      "createdAt": "2026-08-17T13:09:43.4864680\u002B00:00",
+      "updatedAt": "2026-08-17T13:09:43.4864680\u002B00:00",
+      "history": [
+        {
+          "at": "2026-08-17T13:09:43.4864680\u002B00:00",
+          "contentVersion": 1,
+          "status": "generated",
+          "validated": true
+        }
+      ]
+    },
+    "ability_burning_orbit": {
+      "assetId": "ability_burning_orbit",
+      "assetType": "ability",
+      "templateRef": "ABILITY_TEMPLATE_V1",
+      "styleRef": "MOBA_FANTASY_V1",
+      "contentVersion": 1,
+      "sourceDslPath": "content/examples/ability_burning_orbit.json",
+      "generationSpecPath": "specs/ability/ability_burning_orbit.spec.json",
+      "glbPath": "moba-asset-factory/output/ability/ability_burning_orbit/model.glb",
+      "previewPath": "moba-asset-factory/output/preview/ability_burning_orbit/preview.png",
+      "generatorVersion": "0.1.0",
+      "blenderVersion": "5.2.0",
+      "generationStatus": "generated",
+      "validationStatus": "approved",
+      "triangles": 384,
+      "createdAt": "2026-08-17T13:09:45.8730320\u002B00:00",
+      "updatedAt": "2026-08-17T13:09:45.8730320\u002B00:00",
+      "history": [
+        {
+          "at": "2026-08-17T13:09:45.8730320\u002B00:00",
+          "contentVersion": 1,
+          "status": "generated",
+          "validated": true
+        }
+      ]
+    },
+    "ability_cleave": {
+      "assetId": "ability_cleave",
+      "assetType": "ability",
+      "templateRef": "ABILITY_TEMPLATE_V1",
+      "styleRef": "MOBA_FANTASY_V1",
+      "contentVersion": 1,
+      "sourceDslPath": "content/examples/ability_cleave.json",
+      "generationSpecPath": "specs/ability/ability_cleave.spec.json",
+      "glbPath": "moba-asset-factory/output/ability/ability_cleave/model.glb",
+      "previewPath": "moba-asset-factory/output/preview/ability_cleave/preview.png",
+      "generatorVersion": "0.1.0",
+      "blenderVersion": "5.2.0",
+      "generationStatus": "generated",
+      "validationStatus": "approved",
+      "triangles": 50,
+      "createdAt": "2026-08-17T13:09:51.5249710\u002B00:00",
+      "updatedAt": "2026-08-17T13:09:51.5249710\u002B00:00",
+      "history": [
+        {
+          "at": "2026-08-17T13:09:51.5249710\u002B00:00",
+          "contentVersion": 1,
+          "status": "generated",
+          "validated": true
+        }
+      ]
+    },
+    "ability_whirlwind": {
+      "assetId": "ability_whirlwind",
+      "assetType": "ability",
+      "templateRef": "ABILITY_TEMPLATE_V1",
+      "styleRef": "MOBA_FANTASY_V1",
+      "contentVersion": 1,
+      "sourceDslPath": "content/examples/ability_whirlwind.json",
+      "generationSpecPath": "specs/ability/ability_whirlwind.spec.json",
+      "glbPath": "moba-asset-factory/output/ability/ability_whirlwind/model.glb",
+      "previewPath": "moba-asset-factory/output/preview/ability_whirlwind/preview.png",
+      "generatorVersion": "0.1.0",
+      "blenderVersion": "5.2.0",
+      "generationStatus": "generated",
+      "validationStatus": "approved",
+      "triangles": 50,
+      "createdAt": "2026-08-17T13:09:54.4387800\u002B00:00",
+      "updatedAt": "2026-08-17T13:09:54.4387800\u002B00:00",
+      "history": [
+        {
+          "at": "2026-08-17T13:09:54.4387800\u002B00:00",
+          "contentVersion": 1,
+          "status": "generated",
+          "validated": true
+        }
+      ]
+    },
+    "ability_net_shot": {
+      "assetId": "ability_net_shot",
+      "assetType": "ability",
+      "templateRef": "ABILITY_TEMPLATE_V1",
+      "styleRef": "MOBA_FANTASY_V1",
+      "contentVersion": 1,
+      "sourceDslPath": "content/examples/ability_net_shot.json",
+      "generationSpecPath": "specs/ability/ability_net_shot.spec.json",
+      "glbPath": "moba-asset-factory/output/ability/ability_net_shot/model.glb",
+      "previewPath": "moba-asset-factory/output/preview/ability_net_shot/preview.png",
+      "generatorVersion": "0.1.0",
+      "blenderVersion": "5.2.0",
+      "generationStatus": "generated",
+      "validationStatus": "approved",
+      "triangles": 50,
+      "createdAt": "2026-08-17T13:10:02.0100850\u002B00:00",
+      "updatedAt": "2026-08-17T13:10:02.0100850\u002B00:00",
+      "history": [
+        {
+          "at": "2026-08-17T13:10:02.0100850\u002B00:00",
+          "contentVersion": 1,
+          "status": "generated",
+          "validated": true
+        }
+      ]
+    },
+    "ability_rapid_fire": {
+      "assetId": "ability_rapid_fire",
+      "assetType": "ability",
+      "templateRef": "ABILITY_TEMPLATE_V1",
+      "styleRef": "MOBA_FANTASY_V1",
+      "contentVersion": 1,
+      "sourceDslPath": "content/examples/ability_rapid_fire.json",
+      "generationSpecPath": "specs/ability/ability_rapid_fire.spec.json",
+      "glbPath": "moba-asset-factory/output/ability/ability_rapid_fire/model.glb",
+      "previewPath": "moba-asset-factory/output/preview/ability_rapid_fire/preview.png",
+      "generatorVersion": "0.1.0",
+      "blenderVersion": "5.2.0",
+      "generationStatus": "generated",
+      "validationStatus": "approved",
+      "triangles": 424,
+      "createdAt": "2026-08-17T13:10:07.1076750\u002B00:00",
+      "updatedAt": "2026-08-17T13:10:07.1076750\u002B00:00",
+      "history": [
+        {
+          "at": "2026-08-17T13:10:07.1076750\u002B00:00",
+          "contentVersion": 1,
+          "status": "generated",
+          "validated": true
+        }
+      ]
+    },
+    "ability_shadow_step": {
+      "assetId": "ability_shadow_step",
+      "assetType": "ability",
+      "templateRef": "ABILITY_TEMPLATE_V1",
+      "styleRef": "MOBA_FANTASY_V1",
+      "contentVersion": 1,
+      "sourceDslPath": "content/examples/ability_shadow_step.json",
+      "generationSpecPath": "specs/ability/ability_shadow_step.spec.json",
+      "glbPath": "moba-asset-factory/output/ability/ability_shadow_step/model.glb",
+      "previewPath": "moba-asset-factory/output/preview/ability_shadow_step/preview.png",
+      "generatorVersion": "0.1.0",
+      "blenderVersion": "5.2.0",
+      "generationStatus": "generated",
+      "validationStatus": "approved",
+      "triangles": 50,
+      "createdAt": "2026-08-17T13:10:12.1601260\u002B00:00",
+      "updatedAt": "2026-08-17T13:10:12.1601260\u002B00:00",
+      "history": [
+        {
+          "at": "2026-08-17T13:10:12.1601260\u002B00:00",
+          "contentVersion": 1,
+          "status": "generated",
+          "validated": true
+        }
+      ]
+    },
+    "ability_pulverize": {
+      "assetId": "ability_pulverize",
+      "assetType": "ability",
+      "templateRef": "ABILITY_TEMPLATE_V1",
+      "styleRef": "MOBA_FANTASY_V1",
+      "contentVersion": 1,
+      "sourceDslPath": "content/examples/ability_pulverize.json",
+      "generationSpecPath": "specs/ability/ability_pulverize.spec.json",
+      "glbPath": "moba-asset-factory/output/ability/ability_pulverize/model.glb",
+      "previewPath": "moba-asset-factory/output/preview/ability_pulverize/preview.png",
+      "generatorVersion": "0.1.0",
+      "blenderVersion": "5.2.0",
+      "generationStatus": "generated",
+      "validationStatus": "approved",
+      "triangles": 50,
+      "createdAt": "2026-08-17T13:10:20.3194370\u002B00:00",
+      "updatedAt": "2026-08-17T13:10:20.3194370\u002B00:00",
+      "history": [
+        {
+          "at": "2026-08-17T13:10:20.3194370\u002B00:00",
+          "contentVersion": 1,
+          "status": "generated",
+          "validated": true
+        }
+      ]
+    },
+    "ability_avalanche": {
+      "assetId": "ability_avalanche",
+      "assetType": "ability",
+      "templateRef": "ABILITY_TEMPLATE_V1",
+      "styleRef": "MOBA_FANTASY_V1",
+      "contentVersion": 1,
+      "sourceDslPath": "content/examples/ability_avalanche.json",
+      "generationSpecPath": "specs/ability/ability_avalanche.spec.json",
+      "glbPath": "moba-asset-factory/output/ability/ability_avalanche/model.glb",
+      "previewPath": "moba-asset-factory/output/preview/ability_avalanche/preview.png",
+      "generatorVersion": "0.1.0",
+      "blenderVersion": "5.2.0",
+      "generationStatus": "generated",
+      "validationStatus": "approved",
+      "triangles": 384,
+      "createdAt": "2026-08-17T13:10:25.6579650\u002B00:00",
+      "updatedAt": "2026-08-17T13:10:25.6579650\u002B00:00",
+      "history": [
+        {
+          "at": "2026-08-17T13:10:25.6579650\u002B00:00",
+          "contentVersion": 1,
+          "status": "generated",
+          "validated": true
+        }
+      ]
+    },
+    "ability_artillery_barrage": {
+      "assetId": "ability_artillery_barrage",
+      "assetType": "ability",
+      "templateRef": "ABILITY_TEMPLATE_V1",
+      "styleRef": "MOBA_FANTASY_V1",
+      "contentVersion": 1,
+      "sourceDslPath": "content/examples/ability_artillery_barrage.json",
+      "generationSpecPath": "specs/ability/ability_artillery_barrage.spec.json",
+      "glbPath": "moba-asset-factory/output/ability/ability_artillery_barrage/model.glb",
+      "previewPath": "moba-asset-factory/output/preview/ability_artillery_barrage/preview.png",
+      "generatorVersion": "0.1.0",
+      "blenderVersion": "5.2.0",
+      "generationStatus": "generated",
+      "validationStatus": "approved",
+      "triangles": 384,
+      "createdAt": "2026-08-17T13:10:29.1400190\u002B00:00",
+      "updatedAt": "2026-08-17T13:10:29.1400190\u002B00:00",
+      "history": [
+        {
+          "at": "2026-08-17T13:10:29.1400190\u002B00:00",
+          "contentVersion": 1,
+          "status": "generated",
+          "validated": true
+        }
+      ]
+    },
+    "ability_execute": {
+      "assetId": "ability_execute",
+      "assetType": "ability",
+      "templateRef": "ABILITY_TEMPLATE_V1",
+      "styleRef": "MOBA_FANTASY_V1",
+      "contentVersion": 1,
+      "sourceDslPath": "content/examples/ability_execute.json",
+      "generationSpecPath": "specs/ability/ability_execute.spec.json",
+      "glbPath": "moba-asset-factory/output/ability/ability_execute/model.glb",
+      "previewPath": "moba-asset-factory/output/preview/ability_execute/preview.png",
+      "generatorVersion": "0.1.0",
+      "blenderVersion": "5.2.0",
+      "generationStatus": "generated",
+      "validationStatus": "approved",
+      "triangles": 50,
+      "createdAt": "2026-08-17T13:10:31.8821800\u002B00:00",
+      "updatedAt": "2026-08-17T13:10:31.8821800\u002B00:00",
+      "history": [
+        {
+          "at": "2026-08-17T13:10:31.8821800\u002B00:00",
+          "contentVersion": 1,
+          "status": "generated",
+          "validated": true
+        }
+      ]
+    }
+  }
+}

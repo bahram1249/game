@@ -59,6 +59,34 @@
       "additionalProperties": {
         "type": "string"
       }
+    },
+    "mapSize": {
+      "type": "object",
+      "properties": {
+        "width": {
+          "type": "number"
+        },
+        "depth": {
+          "type": "number"
+        },
+        "unit": {
+          "type": "string",
+          "enum": [
+            "meters"
+          ]
+        }
+      },
+      "required": [
+        "width",
+        "depth"
+      ]
+    },
+    "heroSpawnPoints": {
+      "type": "object",
+      "description": "Optional per-team hero spawn overrides. Falls back to spawnPoints.",
+      "additionalProperties": {
+        "type": "string"
+      }
     }
   },
   "additionalProperties": false

@@ -1,0 +1,59 @@
+{
+  "description": "Central configuration for the MOBA 3D Asset Factory. Single source for Blender generation values.",
+  "blender": {
+    "version": "5.2.0",
+    "executable": "/Applications/Blender/Blender.app/Contents/MacOS/Blender",
+    "minimumVersion": "3.6.0",
+    "installMethod": "manual-dmg",
+    "headlessArgs": [
+      "--background",
+      "--python"
+    ]
+  },
+  "project": {
+    "unitScaleMeters": 1.0,
+    "coordinateSystem": {
+      "up": "Y",
+      "forward": "-Z"
+    },
+    "defaultExportFormat": "GLB",
+    "assetRoot": "content/assets",
+    "generatedAssetRoot": "moba-asset-factory/output",
+    "previewRoot": "moba-asset-factory/output/preview",
+    "generationRoot": "moba-asset-factory/generated"
+  },
+  "styleBibleReference": "content/style/STYLE_BIBLE_V1.json",
+  "defaultRenderSettings": {
+    "engine": "BLENDER_EEVEE",
+    "samples": 64,
+    "resolutionX": 512,
+    "resolutionY": 512,
+    "transparentBackground": true,
+    "previewCameraDistance": 6.0,
+    "previewCameraHeight": 2.0
+  },
+  "validationRules": {
+    "maxTriangles": {
+      "hero": 40000,
+      "minion": 14000,
+      "tower": 22000,
+      "item": 6000,
+      "prop": 8000,
+      "base": 30000
+    },
+    "targetTriangles": {
+      "hero": 25000,
+      "minion": 8000,
+      "tower": 12000,
+      "item": 3000,
+      "prop": 3000,
+      "base": 18000
+    },
+    "requireGroundContact": true,
+    "requireYUp": true,
+    "requireForwardNegativeZ": true,
+    "requireOriginAtGround": true,
+    "maxTextureBytes": 2048,
+    "exemptFromGroundContact": ["ability", "vfx", "projectile", "item"]
+  }
+}

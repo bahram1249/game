@@ -1,0 +1,21 @@
+{
+  "assetType": "hero",
+  "assetId": "hero_fire_mage",
+  "template": "HERO_TEMPLATE_V1",
+  "styleRef": "MOBA_FANTASY_V1",
+  "contentVersion": 1,
+  "schemaVersion": "1.0",
+  "faction": "blue",
+  "visual": {
+    "scaleStep": 1,
+    "role": "mage",
+    "weapon": "staff",
+    "headwear": "hood",
+    "stance": "A",
+    "bodyType": "slender robed caster",
+    "colors": {
+      "primary": "#7a3b9e",
+      "secondary": "gold"
+    }
+  }
+}

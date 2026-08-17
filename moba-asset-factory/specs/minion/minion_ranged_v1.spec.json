@@ -1,0 +1,14 @@
+{
+  "assetType": "minion",
+  "assetId": "minion_ranged_v1",
+  "template": "MINION_TEMPLATE_V1",
+  "styleRef": "MOBA_FANTASY_V1",
+  "contentVersion": 1,
+  "schemaVersion": "1.0",
+  "faction": "blue",
+  "visual": {
+    "scaleStep": 0.85,
+    "minionType": "ranged",
+    "weapon": "bow"
+  }
+}

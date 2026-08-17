@@ -41,6 +41,9 @@ func cast(hero: Node3D, slot: String, target_pos: Vector3, target_unit: Node3D =
 	_set_cooldown(hero, slot, cooldown)
 	ability_cast.emit(hero, ability.get("id", ""), cooldown)
 
+	if hero.has_method("play_ability_animation"):
+		hero.play_ability_animation(slot)
+
 	_execute(hero, ability, target_pos, target_unit)
 	return true
 

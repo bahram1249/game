@@ -14,7 +14,8 @@
     "validate": "dotnet run --project moba-tools/src/Moba.Tools -- validate",
     "prompts": "dotnet run --project moba-tools/src/Moba.Tools -- prompts",
     "assets": "dotnet run --project moba-tools/src/Moba.Tools -- assets",
-    "docs": "dotnet run --project moba-tools/src/Moba.Tools -- docs"
+    "docs": "dotnet run --project moba-tools/src/Moba.Tools -- docs",
+    "assetFactory": "dotnet run --project moba-tools/src/Moba.Tools -- asset <spec|generate|validate|history|list|blender> ... (procedural 3D via Blender; see docs/art/asset-factory.md)"
   },
   "workflow": [
     "read the request and the relevant schema/template",
@@ -24,7 +25,8 @@
     "place validated GLB files under the referenced assets/ paths, lowercase_snake_case",
     "run assets; fix naming/format/path issues until clean (missing GLBs are expected pre-generation)",
     "run docs to regenerate gameplay tables",
-    "run client + server test suites; never claim tests passed unless run"
+    "run client + server test suites; never claim tests passed unless run",
+    "procedural assets: `moba asset spec <type> <id>` -> `moba asset generate <type> <id>` -> `moba asset validate <type> <id>`; edit the spec + bump contentVersion to regenerate; never edit gameplay DSL to fix visuals"
   ],
   "hardRules": [
     "Never invent a new art style or edit STYLE_BIBLE_V1 silently.",

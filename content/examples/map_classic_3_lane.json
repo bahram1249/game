@@ -9,6 +9,15 @@
     "mid",
     "bottom"
   ],
+  "mapSize": {
+    "width": 56,
+    "depth": 56,
+    "unit": "meters"
+  },
+  "heroSpawnPoints": {
+    "0": "-22,-22",
+    "1": "22,22"
+  },
   "gameplay": {
     "spawnPoints": [
       "team_blue_base:-24,-24",

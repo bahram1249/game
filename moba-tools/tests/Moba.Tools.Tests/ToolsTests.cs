@@ -110,14 +110,21 @@ public class AssetValidatorTests
         using var doc = System.Text.Json.JsonDocument.Parse(File.ReadAllText(manifest));
         var assets = doc.RootElement.GetProperty("assets");
         var placeholders = 0;
+        var approved = 0;
         foreach (var prop in assets.EnumerateObject())
         {
             if (prop.Value.TryGetProperty("validationStatus", out var vs) && vs.GetString() != "approved")
             {
                 placeholders++;
             }
+            else if (vs.GetString() == "approved")
+            {
+                approved++;
+            }
         }
-        Assert.Equal(12, placeholders);
+        // After procedural migration, only the map environment remains a placeholder.
+        Assert.Equal(1, placeholders);
+        Assert.Equal(11, approved);
     }
 
     [Fact]
@@ -214,5 +221,78 @@ public class DocsGeneratorTests
 
         Assert.Contains("ability_flame_burst", md);
         Assert.Contains("mana 45", md);
+    }
+}
+
+public class AssetFactoryTests
+{
+    private static string FindRepoRoot()
+    {
+        var dir = new DirectoryInfo(AppContext.BaseDirectory);
+        while (dir is not null)
+        {
+            if (File.Exists(Path.Combine(dir.FullName, "project.manifest.json")))
+            {
+                return dir.FullName;
+            }
+            dir = dir.Parent;
+        }
+        throw new DirectoryNotFoundException("repo root not found");
+    }
+
+    private static ContentRegistry LoadContent() => ContentLoader.Load(Path.Combine(FindRepoRoot(), "content"));
+
+    [Fact]
+    public void AssetSpec_ResolvesHeroFromDsl()
+    {
+        var content = LoadContent();
+        var hero = content.Heroes["hero_fire_mage"];
+        var spec = Moba.Tools.AssetFactory.VisualSpecGenerator.Generate(content, hero);
+
+        Assert.Equal("hero", spec["assetType"]);
+        Assert.Equal("hero_fire_mage", spec["assetId"]);
+        Assert.Equal("HERO_TEMPLATE_V1", spec["template"]);
+        Assert.Equal("MOBA_FANTASY_V1", spec["styleRef"]);
+        var visual = (Dictionary<string, object>)spec["visual"];
+        Assert.Equal("staff", visual["weapon"]);
+        Assert.Equal(1.0, (double)visual["scaleStep"]);
+    }
+
+    [Fact]
+    public void AssetSpec_ResolvesTowerTier()
+    {
+        var content = LoadContent();
+        var tower = content.Towers["tower_outer_v1"];
+        var spec = Moba.Tools.AssetFactory.VisualSpecGenerator.Generate(content, tower);
+
+        var visual = (Dictionary<string, object>)spec["visual"];
+        Assert.Equal("outer", visual["tier"]);
+    }
+
+    [Fact]
+    public void AssetFactoryConfig_LoadsFromRepo()
+    {
+        var cfg = Moba.Tools.AssetFactory.AssetFactoryConfig.Load(FindRepoRoot());
+
+        Assert.NotNull(cfg.Blender);
+        Assert.Equal("GLB", cfg.Project!.DefaultExportFormat);
+        Assert.Equal("Y", cfg.Project.Up);
+        Assert.Equal("-Z", cfg.Project.Forward);
+        Assert.True(cfg.ValidationRules!.ContainsKey("hero"));
+        Assert.Equal(40000, cfg.ValidationRules["hero"].HardMaxTriangles);
+    }
+
+    [Fact]
+    public void AssetSpec_RoundTripsThroughSerializer()
+    {
+        var content = LoadContent();
+        var spec = Moba.Tools.AssetFactory.VisualSpecGenerator.Generate(content, content.Heroes["hero_fire_mage"]);
+        var json = Moba.Tools.AssetFactory.SpecSerializer.Serialize(spec);
+        var parsed = Moba.Tools.AssetFactory.SpecSerializer.Deserialize(json);
+
+        Assert.NotNull(parsed);
+        var jsonDoc = System.Text.Json.JsonDocument.Parse(json);
+        Assert.Equal("hero", jsonDoc.RootElement.GetProperty("assetType").GetString());
+        Assert.Equal("hero_fire_mage", jsonDoc.RootElement.GetProperty("assetId").GetString());
     }
 }

@@ -26,6 +26,7 @@ public sealed class MatchSimulation
     private readonly Dictionary<string, SimEntity> _entities = new();
     private readonly Dictionary<string, List<SimVec>> _lanePaths = new();
     private readonly List<CampSpawn> _camps = new();
+    private readonly Dictionary<int, SimVec> _teamSpawns = new();
 
     private sealed class CampSpawn
     {
@@ -137,12 +138,18 @@ public sealed class MatchSimulation
                 var xy = parts[1].Split(',');
                 if (xy.Length != 2 || !float.TryParse(xy[0], out var x) || !float.TryParse(xy[1], out var z)) continue;
                 var faction = parts[0].Contains("blue") ? "blue" : "red";
+                var team = faction == "blue" ? 0 : 1;
+                // Per-map hero spawn (used for CreatePlayer/RespawnPlayer).
+                if (!_teamSpawns.ContainsKey(team))
+                {
+                    _teamSpawns[team] = new SimVec(x, z);
+                }
                 var baseEnt = new BaseState
                 {
                     Id = $"base_{faction}",
                     Type = "base",
                     Faction = faction,
-                    Team = faction == "blue" ? 0 : 1,
+                    Team = team,
                     Position = new SimVec(x, z),
                     MaxHp = 5000f,
                     Hp = 5000f,
@@ -152,6 +159,26 @@ public sealed class MatchSimulation
                 _entities[baseEnt.Id] = baseEnt;
             }
         }
+    }
+
+    private SimVec TeamSpawn(int team)
+    {
+        // 1) Per-team override (map.heroSpawnPoints)
+        if (_map.HeroSpawnPoints is not null && _map.HeroSpawnPoints.TryGetValue(team.ToString(), out var overrideStr))
+        {
+            var xy = overrideStr.Split(',');
+            if (xy.Length == 2 && float.TryParse(xy[0], out var ox) && float.TryParse(xy[1], out var oz))
+            {
+                return new SimVec(ox, oz);
+            }
+        }
+        // 2) Per-map spawn point parsed from gameplay.spawnPoints
+        if (_teamSpawns.TryGetValue(team, out var pos))
+        {
+            return pos;
+        }
+        // 3) Classic corners fallback
+        return team == 0 ? new SimVec(-24, -24) : new SimVec(24, 24);
     }
 
     private static string TowerIdFor(string type) => type switch
@@ -237,7 +264,7 @@ public sealed class MatchSimulation
             ? requestedHeroId
             : AssignHeroId(team);
         var heroDef = _content.Heroes[heroId];
-        var spawn = team == 0 ? new SimVec(-24, -24) : new SimVec(24, 24);
+        var spawn = TeamSpawn(team);
         var player = new PlayerState
         {
             PlayerId = playerId,
@@ -589,7 +616,7 @@ public sealed class MatchSimulation
 
     private void RespawnPlayer(PlayerState player)
     {
-        var spawn = player.Team == 0 ? new SimVec(-24, -24) : new SimVec(24, 24);
+        var spawn = TeamSpawn(player.Team);
         player.IsDead = false;
         player.Position = spawn;
         player.Hp = player.MaxHp;

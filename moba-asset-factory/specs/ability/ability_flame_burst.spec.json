@@ -1,0 +1,20 @@
+{
+  "assetType": "ability",
+  "assetId": "ability_flame_burst",
+  "template": "ABILITY_TEMPLATE_V1",
+  "styleRef": "MOBA_FANTASY_V1",
+  "contentVersion": 1,
+  "schemaVersion": "1.0",
+  "faction": "blue",
+  "visual": {
+    "targeting": "ground",
+    "radius": 3,
+    "range": 7,
+    "effects": [
+      {
+        "type": "damage",
+        "damageType": "magic"
+      }
+    ]
+  }
+}

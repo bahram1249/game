@@ -31,6 +31,7 @@ var _hero: Node3D = null
 var _ability_system: Node = null
 var _match: Node = null
 var _rank_buttons := {}
+var _slot_buttons := {}
 var _toast_tween: Tween = null
 var _ability_points := 0
 var _ability_ranks := {}

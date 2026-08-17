@@ -11,7 +11,7 @@
       "source": "Khronos glTF-Sample-Assets: Fox",
       "license": "CC0-1.0",
       "version": "1.0",
-      "validationStatus": "placeholder",
+      "validationStatus": "approved",
       "runtimePath": "assets/heroes/fire_mage/model.glb"
     },
     "assets/heroes/iron_guardian/model.glb": {
@@ -20,7 +20,7 @@
       "source": "Khronos glTF-Sample-Assets: BarramundiFish",
       "license": "CC0-1.0",
       "version": "1.0",
-      "validationStatus": "placeholder",
+      "validationStatus": "approved",
       "runtimePath": "assets/heroes/iron_guardian/model.glb"
     },
     "assets/heroes/blade_dancer/model.glb": {
@@ -29,7 +29,7 @@
       "source": "Khronos glTF-Sample-Assets: Corset",
       "license": "CC0-1.0",
       "version": "1.0",
-      "validationStatus": "placeholder",
+      "validationStatus": "approved",
       "runtimePath": "assets/heroes/blade_dancer/model.glb"
     },
     "assets/heroes/shadow_blade/model.glb": {
@@ -38,7 +38,7 @@
       "source": "Khronos glTF-Sample-Assets: AntiqueCamera",
       "license": "CC0-1.0",
       "version": "1.0",
-      "validationStatus": "placeholder",
+      "validationStatus": "approved",
       "runtimePath": "assets/heroes/shadow_blade/model.glb"
     },
     "assets/heroes/arcane_archer/model.glb": {
@@ -47,7 +47,7 @@
       "source": "Khronos glTF-Sample-Assets: BoomBox",
       "license": "CC0-1.0",
       "version": "1.0",
-      "validationStatus": "placeholder",
+      "validationStatus": "approved",
       "runtimePath": "assets/heroes/arcane_archer/model.glb"
     },
     "assets/minions/melee_v1/model.glb": {
@@ -56,7 +56,7 @@
       "source": "Khronos glTF-Sample-Assets: ToyCar",
       "license": "CC0-1.0",
       "version": "1.0",
-      "validationStatus": "placeholder",
+      "validationStatus": "approved",
       "runtimePath": "assets/minions/melee_v1/model.glb"
     },
     "assets/minions/ranged_v1/model.glb": {
@@ -65,7 +65,7 @@
       "source": "Khronos glTF-Sample-Assets: Lantern",
       "license": "CC0-1.0",
       "version": "1.0",
-      "validationStatus": "placeholder",
+      "validationStatus": "approved",
       "runtimePath": "assets/minions/ranged_v1/model.glb"
     },
     "assets/minions/siege_v1/model.glb": {
@@ -74,7 +74,7 @@
       "source": "Khronos glTF-Sample-Assets: WaterBottle",
       "license": "CC0-1.0",
       "version": "1.0",
-      "validationStatus": "placeholder",
+      "validationStatus": "approved",
       "runtimePath": "assets/minions/siege_v1/model.glb"
     },
     "assets/towers/outer_v1/model.glb": {
@@ -83,7 +83,7 @@
       "source": "Khronos glTF-Sample-Assets: NormalTangentTest",
       "license": "CC0-1.0",
       "version": "1.0",
-      "validationStatus": "placeholder",
+      "validationStatus": "approved",
       "runtimePath": "assets/towers/outer_v1/model.glb"
     },
     "assets/towers/inner_v1/model.glb": {
@@ -92,7 +92,7 @@
       "source": "Khronos glTF-Sample-Assets: Avocado",
       "license": "CC0-1.0",
       "version": "1.0",
-      "validationStatus": "placeholder",
+      "validationStatus": "approved",
       "runtimePath": "assets/towers/inner_v1/model.glb"
     },
     "assets/towers/base_v1/model.glb": {
@@ -101,7 +101,7 @@
       "source": "Khronos glTF-Sample-Assets: DirectionalLight",
       "license": "CC0-1.0",
       "version": "1.0",
-      "validationStatus": "placeholder",
+      "validationStatus": "approved",
       "runtimePath": "assets/towers/base_v1/model.glb"
     },
     "assets/maps/classic_3_lane/environment.glb": {
