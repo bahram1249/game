@@ -54,10 +54,10 @@ jobs:
         run: |
           rsync -a --delete content/examples/ moba-game-client/content/examples/
           rsync -a --delete content/style/ moba-game-client/content/style/
-      - name: Combat smoke test
+      - name: Client tests (combat, animation, camera, minimap, chunks)
         working-directory: moba-game-client
         run: |
-          godot --headless --path . --script res://tests/combat_smoke_test.gd
+          bash ci/run_tests.sh
 
   e2e:
     name: Multiplayer end-to-end (server + client)
