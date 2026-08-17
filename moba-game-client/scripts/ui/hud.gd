@@ -182,7 +182,9 @@ func update_from_snapshot(snapshot: Dictionary, my_player_id: String) -> void:
 			mana_bar.max_value = e.get("maxMana", 1.0)
 			mana_bar.value = e.get("mana", 0.0)
 			my_ap = int(e.get("abilityPoints", 0))
-			var ranks_raw: Dictionary = e.get("abilityRanks", {})
+			var ranks_raw: Variant = e.get("abilityRanks", {})
+			if ranks_raw is String:
+				ranks_raw = JSON.parse_string(ranks_raw)
 			my_ranks = ranks_raw if ranks_raw is Dictionary else {}
 			break
 	update_ability_ranks(my_ap, my_ranks)

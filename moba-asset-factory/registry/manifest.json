@@ -16,7 +16,7 @@
       "validationStatus": "approved",
       "triangles": 644,
       "createdAt": "2026-08-17T04:09:30.7685920\u002B00:00",
-      "updatedAt": "2026-08-17T04:19:46.7593340\u002B00:00",
+      "updatedAt": "2026-08-17T13:55:37.5383110\u002B00:00",
       "history": [
         {
           "at": "2026-08-17T04:14:14.6306920\u002B00:00",
@@ -41,6 +41,12 @@
           "contentVersion": 1,
           "status": "generated",
           "validated": true
+        },
+        {
+          "at": "2026-08-17T13:55:37.5383110\u002B00:00",
+          "contentVersion": 1,
+          "status": "generated",
+          "validated": true
         }
       ]
     },
@@ -60,10 +66,16 @@
       "validationStatus": "approved",
       "triangles": 544,
       "createdAt": "2026-08-17T04:09:38.4932530\u002B00:00",
-      "updatedAt": "2026-08-17T04:20:25.4223170\u002B00:00",
+      "updatedAt": "2026-08-17T13:56:40.6904510\u002B00:00",
       "history": [
         {
           "at": "2026-08-17T04:20:25.4223170\u002B00:00",
+          "contentVersion": 1,
+          "status": "generated",
+          "validated": true
+        },
+        {
+          "at": "2026-08-17T13:56:40.6904510\u002B00:00",
           "contentVersion": 1,
           "status": "generated",
           "validated": true
@@ -86,7 +98,7 @@
       "validationStatus": "approved",
       "triangles": 548,
       "createdAt": "2026-08-17T04:09:39.9754610\u002B00:00",
-      "updatedAt": "2026-08-17T04:20:09.7207350\u002B00:00",
+      "updatedAt": "2026-08-17T13:56:30.7753110\u002B00:00",
       "history": [
         {
           "at": "2026-08-17T04:11:07.2646260\u002B00:00",
@@ -96,6 +108,12 @@
         },
         {
           "at": "2026-08-17T04:20:09.7207350\u002B00:00",
+          "contentVersion": 1,
+          "status": "generated",
+          "validated": true
+        },
+        {
+          "at": "2026-08-17T13:56:30.7753110\u002B00:00",
           "contentVersion": 1,
           "status": "generated",
           "validated": true
@@ -118,7 +136,7 @@
       "validationStatus": "approved",
       "triangles": 60,
       "createdAt": "2026-08-17T04:09:41.3443840\u002B00:00",
-      "updatedAt": "2026-08-17T04:20:07.6005680\u002B00:00",
+      "updatedAt": "2026-08-17T13:56:58.9425070\u002B00:00",
       "history": [
         {
           "at": "2026-08-17T04:11:09.6635600\u002B00:00",
@@ -128,6 +146,12 @@
         },
         {
           "at": "2026-08-17T04:20:07.6005680\u002B00:00",
+          "contentVersion": 1,
+          "status": "generated",
+          "validated": true
+        },
+        {
+          "at": "2026-08-17T13:56:58.9425070\u002B00:00",
           "contentVersion": 1,
           "status": "generated",
           "validated": true
@@ -150,10 +174,16 @@
       "validationStatus": "approved",
       "triangles": 150,
       "createdAt": "2026-08-17T04:09:43.6998280\u002B00:00",
-      "updatedAt": "2026-08-17T04:20:19.1549970\u002B00:00",
+      "updatedAt": "2026-08-17T13:57:14.1807870\u002B00:00",
       "history": [
         {
           "at": "2026-08-17T04:20:19.1549970\u002B00:00",
+          "contentVersion": 1,
+          "status": "generated",
+          "validated": true
+        },
+        {
+          "at": "2026-08-17T13:57:14.1807870\u002B00:00",
           "contentVersion": 1,
           "status": "generated",
           "validated": true
@@ -176,7 +206,7 @@
       "validationStatus": "approved",
       "triangles": 604,
       "createdAt": "2026-08-17T04:12:54.7194580\u002B00:00",
-      "updatedAt": "2026-08-17T04:19:51.8443090\u002B00:00",
+      "updatedAt": "2026-08-17T13:55:41.5183360\u002B00:00",
       "history": [
         {
           "at": "2026-08-17T04:12:54.7194580\u002B00:00",
@@ -186,6 +216,12 @@
         },
         {
           "at": "2026-08-17T04:19:51.8443090\u002B00:00",
+          "contentVersion": 1,
+          "status": "generated",
+          "validated": true
+        },
+        {
+          "at": "2026-08-17T13:55:41.5183360\u002B00:00",
           "contentVersion": 1,
           "status": "generated",
           "validated": true
@@ -208,7 +244,7 @@
       "validationStatus": "approved",
       "triangles": 644,
       "createdAt": "2026-08-17T04:12:57.1507750\u002B00:00",
-      "updatedAt": "2026-08-17T04:19:49.1619280\u002B00:00",
+      "updatedAt": "2026-08-17T13:55:45.3574980\u002B00:00",
       "history": [
         {
           "at": "2026-08-17T04:12:57.1507750\u002B00:00",
@@ -218,6 +254,12 @@
         },
         {
           "at": "2026-08-17T04:19:49.1619280\u002B00:00",
+          "contentVersion": 1,
+          "status": "generated",
+          "validated": true
+        },
+        {
+          "at": "2026-08-17T13:55:45.3574980\u002B00:00",
           "contentVersion": 1,
           "status": "generated",
           "validated": true
@@ -240,7 +282,7 @@
       "validationStatus": "approved",
       "triangles": 604,
       "createdAt": "2026-08-17T04:12:59.6581130\u002B00:00",
-      "updatedAt": "2026-08-17T04:19:44.4439540\u002B00:00",
+      "updatedAt": "2026-08-17T13:55:50.5390230\u002B00:00",
       "history": [
         {
           "at": "2026-08-17T04:12:59.6581130\u002B00:00",
@@ -250,6 +292,12 @@
         },
         {
           "at": "2026-08-17T04:19:44.4439540\u002B00:00",
+          "contentVersion": 1,
+          "status": "generated",
+          "validated": true
+        },
+        {
+          "at": "2026-08-17T13:55:50.5390230\u002B00:00",
           "contentVersion": 1,
           "status": "generated",
           "validated": true
@@ -272,7 +320,7 @@
       "validationStatus": "approved",
       "triangles": 836,
       "createdAt": "2026-08-17T04:13:01.1676820\u002B00:00",
-      "updatedAt": "2026-08-17T04:19:41.3051450\u002B00:00",
+      "updatedAt": "2026-08-17T13:55:55.0056500\u002B00:00",
       "history": [
         {
           "at": "2026-08-17T04:13:01.1676820\u002B00:00",
@@ -288,6 +336,12 @@
         },
         {
           "at": "2026-08-17T04:19:41.3051450\u002B00:00",
+          "contentVersion": 1,
+          "status": "generated",
+          "validated": true
+        },
+        {
+          "at": "2026-08-17T13:55:55.0056500\u002B00:00",
           "contentVersion": 1,
           "status": "generated",
           "validated": true
@@ -310,7 +364,7 @@
       "validationStatus": "approved",
       "triangles": 544,
       "createdAt": "2026-08-17T04:13:30.6506370\u002B00:00",
-      "updatedAt": "2026-08-17T04:20:23.2748490\u002B00:00",
+      "updatedAt": "2026-08-17T13:56:43.3359640\u002B00:00",
       "history": [
         {
           "at": "2026-08-17T04:13:30.6506370\u002B00:00",
@@ -320,6 +374,12 @@
         },
         {
           "at": "2026-08-17T04:20:23.2748490\u002B00:00",
+          "contentVersion": 1,
+          "status": "generated",
+          "validated": true
+        },
+        {
+          "at": "2026-08-17T13:56:43.3359640\u002B00:00",
           "contentVersion": 1,
           "status": "generated",
           "validated": true
@@ -342,7 +402,7 @@
       "validationStatus": "approved",
       "triangles": 544,
       "createdAt": "2026-08-17T04:13:33.0005240\u002B00:00",
-      "updatedAt": "2026-08-17T04:20:21.2871270\u002B00:00",
+      "updatedAt": "2026-08-17T13:56:47.2760870\u002B00:00",
       "history": [
         {
           "at": "2026-08-17T04:13:33.0005240\u002B00:00",
@@ -352,6 +412,12 @@
         },
         {
           "at": "2026-08-17T04:20:21.2871270\u002B00:00",
+          "contentVersion": 1,
+          "status": "generated",
+          "validated": true
+        },
+        {
+          "at": "2026-08-17T13:56:47.2760870\u002B00:00",
           "contentVersion": 1,
           "status": "generated",
           "validated": true
@@ -374,7 +440,7 @@
       "validationStatus": "approved",
       "triangles": 780,
       "createdAt": "2026-08-17T04:13:35.1947140\u002B00:00",
-      "updatedAt": "2026-08-17T04:20:11.9680800\u002B00:00",
+      "updatedAt": "2026-08-17T13:56:33.9339790\u002B00:00",
       "history": [
         {
           "at": "2026-08-17T04:13:35.1947140\u002B00:00",
@@ -384,6 +450,12 @@
         },
         {
           "at": "2026-08-17T04:20:11.9680800\u002B00:00",
+          "contentVersion": 1,
+          "status": "generated",
+          "validated": true
+        },
+        {
+          "at": "2026-08-17T13:56:33.9339790\u002B00:00",
           "contentVersion": 1,
           "status": "generated",
           "validated": true
@@ -406,7 +478,7 @@
       "validationStatus": "approved",
       "triangles": 588,
       "createdAt": "2026-08-17T04:13:37.7271040\u002B00:00",
-      "updatedAt": "2026-08-17T04:20:14.0900330\u002B00:00",
+      "updatedAt": "2026-08-17T13:56:37.0167020\u002B00:00",
       "history": [
         {
           "at": "2026-08-17T04:13:37.7271040\u002B00:00",
@@ -416,6 +488,12 @@
         },
         {
           "at": "2026-08-17T04:20:14.0900330\u002B00:00",
+          "contentVersion": 1,
+          "status": "generated",
+          "validated": true
+        },
+        {
+          "at": "2026-08-17T13:56:37.0167020\u002B00:00",
           "contentVersion": 1,
           "status": "generated",
           "validated": true
@@ -438,7 +516,7 @@
       "validationStatus": "approved",
       "triangles": 112,
       "createdAt": "2026-08-17T04:13:39.8407920\u002B00:00",
-      "updatedAt": "2026-08-17T04:19:53.8829080\u002B00:00",
+      "updatedAt": "2026-08-17T13:57:00.9962040\u002B00:00",
       "history": [
         {
           "at": "2026-08-17T04:13:39.8407920\u002B00:00",
@@ -448,6 +526,12 @@
         },
         {
           "at": "2026-08-17T04:19:53.8829080\u002B00:00",
+          "contentVersion": 1,
+          "status": "generated",
+          "validated": true
+        },
+        {
+          "at": "2026-08-17T13:57:00.9962040\u002B00:00",
           "contentVersion": 1,
           "status": "generated",
           "validated": true
@@ -470,7 +554,7 @@
       "validationStatus": "approved",
       "triangles": 274,
       "createdAt": "2026-08-17T04:13:41.8522850\u002B00:00",
-      "updatedAt": "2026-08-17T04:19:58.9762810\u002B00:00",
+      "updatedAt": "2026-08-17T13:57:03.0346660\u002B00:00",
       "history": [
         {
           "at": "2026-08-17T04:13:41.8522850\u002B00:00",
@@ -480,6 +564,12 @@
         },
         {
           "at": "2026-08-17T04:19:58.9762810\u002B00:00",
+          "contentVersion": 1,
+          "status": "generated",
+          "validated": true
+        },
+        {
+          "at": "2026-08-17T13:57:03.0346660\u002B00:00",
           "contentVersion": 1,
           "status": "generated",
           "validated": true
@@ -502,7 +592,7 @@
       "validationStatus": "approved",
       "triangles": 24,
       "createdAt": "2026-08-17T04:13:44.2798280\u002B00:00",
-      "updatedAt": "2026-08-17T04:20:05.4813280\u002B00:00",
+      "updatedAt": "2026-08-17T13:57:05.3451310\u002B00:00",
       "history": [
         {
           "at": "2026-08-17T04:13:44.2798280\u002B00:00",
@@ -512,6 +602,12 @@
         },
         {
           "at": "2026-08-17T04:20:05.4813280\u002B00:00",
+          "contentVersion": 1,
+          "status": "generated",
+          "validated": true
+        },
+        {
+          "at": "2026-08-17T13:57:05.3451310\u002B00:00",
           "contentVersion": 1,
           "status": "generated",
           "validated": true
@@ -534,7 +630,7 @@
       "validationStatus": "approved",
       "triangles": 360,
       "createdAt": "2026-08-17T04:13:46.6978880\u002B00:00",
-      "updatedAt": "2026-08-17T04:20:16.7069340\u002B00:00",
+      "updatedAt": "2026-08-17T13:57:16.9426070\u002B00:00",
       "history": [
         {
           "at": "2026-08-17T04:13:46.6978880\u002B00:00",
@@ -544,6 +640,12 @@
         },
         {
           "at": "2026-08-17T04:20:16.7069340\u002B00:00",
+          "contentVersion": 1,
+          "status": "generated",
+          "validated": true
+        },
+        {
+          "at": "2026-08-17T13:57:16.9426070\u002B00:00",
           "contentVersion": 1,
           "status": "generated",
           "validated": true
@@ -566,10 +668,16 @@
       "validationStatus": "approved",
       "triangles": 112,
       "createdAt": "2026-08-17T04:19:56.0689990\u002B00:00",
-      "updatedAt": "2026-08-17T04:19:56.0689990\u002B00:00",
+      "updatedAt": "2026-08-17T13:57:09.1684310\u002B00:00",
       "history": [
         {
           "at": "2026-08-17T04:19:56.0689990\u002B00:00",
+          "contentVersion": 1,
+          "status": "generated",
+          "validated": true
+        },
+        {
+          "at": "2026-08-17T13:57:09.1684310\u002B00:00",
           "contentVersion": 1,
           "status": "generated",
           "validated": true
@@ -592,10 +700,16 @@
       "validationStatus": "approved",
       "triangles": 60,
       "createdAt": "2026-08-17T04:20:01.1359100\u002B00:00",
-      "updatedAt": "2026-08-17T04:20:01.1359100\u002B00:00",
+      "updatedAt": "2026-08-17T13:57:07.2816720\u002B00:00",
       "history": [
         {
           "at": "2026-08-17T04:20:01.1359100\u002B00:00",
+          "contentVersion": 1,
+          "status": "generated",
+          "validated": true
+        },
+        {
+          "at": "2026-08-17T13:57:07.2816720\u002B00:00",
           "contentVersion": 1,
           "status": "generated",
           "validated": true
@@ -618,10 +732,16 @@
       "validationStatus": "approved",
       "triangles": 274,
       "createdAt": "2026-08-17T04:20:03.2095570\u002B00:00",
-      "updatedAt": "2026-08-17T04:20:03.2095570\u002B00:00",
+      "updatedAt": "2026-08-17T13:57:11.0628490\u002B00:00",
       "history": [
         {
           "at": "2026-08-17T04:20:03.2095570\u002B00:00",
+          "contentVersion": 1,
+          "status": "generated",
+          "validated": true
+        },
+        {
+          "at": "2026-08-17T13:57:11.0628490\u002B00:00",
           "contentVersion": 1,
           "status": "generated",
           "validated": true
@@ -644,7 +764,7 @@
       "validationStatus": "approved",
       "triangles": 50,
       "createdAt": "2026-08-17T13:07:37.8514330\u002B00:00",
-      "updatedAt": "2026-08-17T13:09:48.5602980\u002B00:00",
+      "updatedAt": "2026-08-17T13:57:33.2410360\u002B00:00",
       "history": [
         {
           "at": "2026-08-17T13:07:37.8514330\u002B00:00",
@@ -660,6 +780,12 @@
         },
         {
           "at": "2026-08-17T13:09:48.5602980\u002B00:00",
+          "contentVersion": 1,
+          "status": "generated",
+          "validated": true
+        },
+        {
+          "at": "2026-08-17T13:57:33.2410360\u002B00:00",
           "contentVersion": 1,
           "status": "generated",
           "validated": true
@@ -682,7 +808,7 @@
       "validationStatus": "approved",
       "triangles": 50,
       "createdAt": "2026-08-17T13:07:40.9333370\u002B00:00",
-      "updatedAt": "2026-08-17T13:09:56.9738870\u002B00:00",
+      "updatedAt": "2026-08-17T13:57:38.8273000\u002B00:00",
       "history": [
         {
           "at": "2026-08-17T13:07:40.9333370\u002B00:00",
@@ -698,6 +824,12 @@
         },
         {
           "at": "2026-08-17T13:09:56.9738870\u002B00:00",
+          "contentVersion": 1,
+          "status": "generated",
+          "validated": true
+        },
+        {
+          "at": "2026-08-17T13:57:38.8273000\u002B00:00",
           "contentVersion": 1,
           "status": "generated",
           "validated": true
@@ -720,7 +852,7 @@
       "validationStatus": "approved",
       "triangles": 42,
       "createdAt": "2026-08-17T13:07:43.5884010\u002B00:00",
-      "updatedAt": "2026-08-17T13:10:04.3931430\u002B00:00",
+      "updatedAt": "2026-08-17T13:57:44.4622680\u002B00:00",
       "history": [
         {
           "at": "2026-08-17T13:07:43.5884010\u002B00:00",
@@ -736,6 +868,12 @@
         },
         {
           "at": "2026-08-17T13:10:04.3931430\u002B00:00",
+          "contentVersion": 1,
+          "status": "generated",
+          "validated": true
+        },
+        {
+          "at": "2026-08-17T13:57:44.4622680\u002B00:00",
           "contentVersion": 1,
           "status": "generated",
           "validated": true
@@ -758,7 +896,7 @@
       "validationStatus": "approved",
       "triangles": 424,
       "createdAt": "2026-08-17T13:07:47.1591500\u002B00:00",
-      "updatedAt": "2026-08-17T13:10:23.0849410\u002B00:00",
+      "updatedAt": "2026-08-17T13:57:57.6692920\u002B00:00",
       "history": [
         {
           "at": "2026-08-17T13:07:47.1591500\u002B00:00",
@@ -768,6 +906,12 @@
         },
         {
           "at": "2026-08-17T13:10:23.0849410\u002B00:00",
+          "contentVersion": 1,
+          "status": "generated",
+          "validated": true
+        },
+        {
+          "at": "2026-08-17T13:57:57.6692920\u002B00:00",
           "contentVersion": 1,
           "status": "generated",
           "validated": true
@@ -790,7 +934,7 @@
       "validationStatus": "approved",
       "triangles": 50,
       "createdAt": "2026-08-17T13:09:12.7818900\u002B00:00",
-      "updatedAt": "2026-08-17T13:09:40.5100090\u002B00:00",
+      "updatedAt": "2026-08-17T13:57:27.3394890\u002B00:00",
       "history": [
         {
           "at": "2026-08-17T13:09:12.7818900\u002B00:00",
@@ -800,6 +944,12 @@
         },
         {
           "at": "2026-08-17T13:09:40.5100090\u002B00:00",
+          "contentVersion": 1,
+          "status": "generated",
+          "validated": true
+        },
+        {
+          "at": "2026-08-17T13:57:27.3394890\u002B00:00",
           "contentVersion": 1,
           "status": "generated",
           "validated": true
@@ -822,7 +972,7 @@
       "validationStatus": "approved",
       "triangles": 384,
       "createdAt": "2026-08-17T13:09:15.2117650\u002B00:00",
-      "updatedAt": "2026-08-17T13:09:59.4362040\u002B00:00",
+      "updatedAt": "2026-08-17T13:57:40.6493290\u002B00:00",
       "history": [
         {
           "at": "2026-08-17T13:09:15.2117650\u002B00:00",
@@ -832,6 +982,12 @@
         },
         {
           "at": "2026-08-17T13:09:59.4362040\u002B00:00",
+          "contentVersion": 1,
+          "status": "generated",
+          "validated": true
+        },
+        {
+          "at": "2026-08-17T13:57:40.6493290\u002B00:00",
           "contentVersion": 1,
           "status": "generated",
           "validated": true
@@ -854,7 +1010,7 @@
       "validationStatus": "approved",
       "triangles": 384,
       "createdAt": "2026-08-17T13:09:17.7763260\u002B00:00",
-      "updatedAt": "2026-08-17T13:10:17.3360240\u002B00:00",
+      "updatedAt": "2026-08-17T13:57:54.0173110\u002B00:00",
       "history": [
         {
           "at": "2026-08-17T13:09:17.7763260\u002B00:00",
@@ -864,6 +1020,12 @@
         },
         {
           "at": "2026-08-17T13:10:17.3360240\u002B00:00",
+          "contentVersion": 1,
+          "status": "generated",
+          "validated": true
+        },
+        {
+          "at": "2026-08-17T13:57:54.0173110\u002B00:00",
           "contentVersion": 1,
           "status": "generated",
           "validated": true
@@ -886,7 +1048,7 @@
       "validationStatus": "approved",
       "triangles": 384,
       "createdAt": "2026-08-17T13:09:20.1726800\u002B00:00",
-      "updatedAt": "2026-08-17T13:10:09.5996990\u002B00:00",
+      "updatedAt": "2026-08-17T13:57:48.2048700\u002B00:00",
       "history": [
         {
           "at": "2026-08-17T13:09:20.1726800\u002B00:00",
@@ -896,6 +1058,12 @@
         },
         {
           "at": "2026-08-17T13:10:09.5996990\u002B00:00",
+          "contentVersion": 1,
+          "status": "generated",
+          "validated": true
+        },
+        {
+          "at": "2026-08-17T13:57:48.2048700\u002B00:00",
           "contentVersion": 1,
           "status": "generated",
           "validated": true
@@ -918,7 +1086,7 @@
       "validationStatus": "approved",
       "triangles": 42,
       "createdAt": "2026-08-17T13:09:22.5058790\u002B00:00",
-      "updatedAt": "2026-08-17T13:10:14.6738920\u002B00:00",
+      "updatedAt": "2026-08-17T13:57:52.1332080\u002B00:00",
       "history": [
         {
           "at": "2026-08-17T13:09:22.5058790\u002B00:00",
@@ -928,6 +1096,12 @@
         },
         {
           "at": "2026-08-17T13:10:14.6738920\u002B00:00",
+          "contentVersion": 1,
+          "status": "generated",
+          "validated": true
+        },
+        {
+          "at": "2026-08-17T13:57:52.1332080\u002B00:00",
           "contentVersion": 1,
           "status": "generated",
           "validated": true
@@ -950,10 +1124,16 @@
       "validationStatus": "approved",
       "triangles": 154,
       "createdAt": "2026-08-17T13:09:43.4864680\u002B00:00",
-      "updatedAt": "2026-08-17T13:09:43.4864680\u002B00:00",
+      "updatedAt": "2026-08-17T13:57:29.3968350\u002B00:00",
       "history": [
         {
           "at": "2026-08-17T13:09:43.4864680\u002B00:00",
+          "contentVersion": 1,
+          "status": "generated",
+          "validated": true
+        },
+        {
+          "at": "2026-08-17T13:57:29.3968350\u002B00:00",
           "contentVersion": 1,
           "status": "generated",
           "validated": true
@@ -976,10 +1156,16 @@
       "validationStatus": "approved",
       "triangles": 384,
       "createdAt": "2026-08-17T13:09:45.8730320\u002B00:00",
-      "updatedAt": "2026-08-17T13:09:45.8730320\u002B00:00",
+      "updatedAt": "2026-08-17T13:57:31.2575160\u002B00:00",
       "history": [
         {
           "at": "2026-08-17T13:09:45.8730320\u002B00:00",
+          "contentVersion": 1,
+          "status": "generated",
+          "validated": true
+        },
+        {
+          "at": "2026-08-17T13:57:31.2575160\u002B00:00",
           "contentVersion": 1,
           "status": "generated",
           "validated": true
@@ -1002,10 +1188,16 @@
       "validationStatus": "approved",
       "triangles": 50,
       "createdAt": "2026-08-17T13:09:51.5249710\u002B00:00",
-      "updatedAt": "2026-08-17T13:09:51.5249710\u002B00:00",
+      "updatedAt": "2026-08-17T13:57:35.1469100\u002B00:00",
       "history": [
         {
           "at": "2026-08-17T13:09:51.5249710\u002B00:00",
+          "contentVersion": 1,
+          "status": "generated",
+          "validated": true
+        },
+        {
+          "at": "2026-08-17T13:57:35.1469100\u002B00:00",
           "contentVersion": 1,
           "status": "generated",
           "validated": true
@@ -1028,10 +1220,16 @@
       "validationStatus": "approved",
       "triangles": 50,
       "createdAt": "2026-08-17T13:09:54.4387800\u002B00:00",
-      "updatedAt": "2026-08-17T13:09:54.4387800\u002B00:00",
+      "updatedAt": "2026-08-17T13:57:36.9479220\u002B00:00",
       "history": [
         {
           "at": "2026-08-17T13:09:54.4387800\u002B00:00",
+          "contentVersion": 1,
+          "status": "generated",
+          "validated": true
+        },
+        {
+          "at": "2026-08-17T13:57:36.9479220\u002B00:00",
           "contentVersion": 1,
           "status": "generated",
           "validated": true
@@ -1054,10 +1252,16 @@
       "validationStatus": "approved",
       "triangles": 50,
       "createdAt": "2026-08-17T13:10:02.0100850\u002B00:00",
-      "updatedAt": "2026-08-17T13:10:02.0100850\u002B00:00",
+      "updatedAt": "2026-08-17T13:57:42.5768120\u002B00:00",
       "history": [
         {
           "at": "2026-08-17T13:10:02.0100850\u002B00:00",
+          "contentVersion": 1,
+          "status": "generated",
+          "validated": true
+        },
+        {
+          "at": "2026-08-17T13:57:42.5768120\u002B00:00",
           "contentVersion": 1,
           "status": "generated",
           "validated": true
@@ -1080,10 +1284,16 @@
       "validationStatus": "approved",
       "triangles": 424,
       "createdAt": "2026-08-17T13:10:07.1076750\u002B00:00",
-      "updatedAt": "2026-08-17T13:10:07.1076750\u002B00:00",
+      "updatedAt": "2026-08-17T13:57:46.3883360\u002B00:00",
       "history": [
         {
           "at": "2026-08-17T13:10:07.1076750\u002B00:00",
+          "contentVersion": 1,
+          "status": "generated",
+          "validated": true
+        },
+        {
+          "at": "2026-08-17T13:57:46.3883360\u002B00:00",
           "contentVersion": 1,
           "status": "generated",
           "validated": true
@@ -1106,10 +1316,16 @@
       "validationStatus": "approved",
       "triangles": 50,
       "createdAt": "2026-08-17T13:10:12.1601260\u002B00:00",
-      "updatedAt": "2026-08-17T13:10:12.1601260\u002B00:00",
+      "updatedAt": "2026-08-17T13:57:50.1376910\u002B00:00",
       "history": [
         {
           "at": "2026-08-17T13:10:12.1601260\u002B00:00",
+          "contentVersion": 1,
+          "status": "generated",
+          "validated": true
+        },
+        {
+          "at": "2026-08-17T13:57:50.1376910\u002B00:00",
           "contentVersion": 1,
           "status": "generated",
           "validated": true
@@ -1132,10 +1348,16 @@
       "validationStatus": "approved",
       "triangles": 50,
       "createdAt": "2026-08-17T13:10:20.3194370\u002B00:00",
-      "updatedAt": "2026-08-17T13:10:20.3194370\u002B00:00",
+      "updatedAt": "2026-08-17T13:57:55.8675660\u002B00:00",
       "history": [
         {
           "at": "2026-08-17T13:10:20.3194370\u002B00:00",
+          "contentVersion": 1,
+          "status": "generated",
+          "validated": true
+        },
+        {
+          "at": "2026-08-17T13:57:55.8675660\u002B00:00",
           "contentVersion": 1,
           "status": "generated",
           "validated": true
@@ -1158,10 +1380,16 @@
       "validationStatus": "approved",
       "triangles": 384,
       "createdAt": "2026-08-17T13:10:25.6579650\u002B00:00",
-      "updatedAt": "2026-08-17T13:10:25.6579650\u002B00:00",
+      "updatedAt": "2026-08-17T13:57:59.5073260\u002B00:00",
       "history": [
         {
           "at": "2026-08-17T13:10:25.6579650\u002B00:00",
+          "contentVersion": 1,
+          "status": "generated",
+          "validated": true
+        },
+        {
+          "at": "2026-08-17T13:57:59.5073260\u002B00:00",
           "contentVersion": 1,
           "status": "generated",
           "validated": true
@@ -1184,10 +1412,16 @@
       "validationStatus": "approved",
       "triangles": 384,
       "createdAt": "2026-08-17T13:10:29.1400190\u002B00:00",
-      "updatedAt": "2026-08-17T13:10:29.1400190\u002B00:00",
+      "updatedAt": "2026-08-17T13:58:01.4397960\u002B00:00",
       "history": [
         {
           "at": "2026-08-17T13:10:29.1400190\u002B00:00",
+          "contentVersion": 1,
+          "status": "generated",
+          "validated": true
+        },
+        {
+          "at": "2026-08-17T13:58:01.4397960\u002B00:00",
           "contentVersion": 1,
           "status": "generated",
           "validated": true
@@ -1210,11 +1444,55 @@
       "validationStatus": "approved",
       "triangles": 50,
       "createdAt": "2026-08-17T13:10:31.8821800\u002B00:00",
-      "updatedAt": "2026-08-17T13:10:31.8821800\u002B00:00",
+      "updatedAt": "2026-08-17T13:58:03.4060730\u002B00:00",
       "history": [
         {
           "at": "2026-08-17T13:10:31.8821800\u002B00:00",
           "contentVersion": 1,
+          "status": "generated",
+          "validated": true
+        },
+        {
+          "at": "2026-08-17T13:58:03.4060730\u002B00:00",
+          "contentVersion": 1,
+          "status": "generated",
+          "validated": true
+        }
+      ]
+    },
+    "map_classic_3_lane": {
+      "assetId": "map_classic_3_lane",
+      "assetType": "map",
+      "templateRef": "MAP_TEMPLATE_V1",
+      "styleRef": "MOBA_FANTASY_V1",
+      "contentVersion": 2,
+      "sourceDslPath": "content/examples/map_classic_3_lane.json",
+      "generationSpecPath": "specs/map/map_classic_3_lane.spec.json",
+      "glbPath": "moba-asset-factory/output/map/map_classic_3_lane/model.glb",
+      "previewPath": "moba-asset-factory/output/preview/map_classic_3_lane/preview.png",
+      "generatorVersion": "0.1.0",
+      "blenderVersion": "5.2.0",
+      "generationStatus": "generated",
+      "validationStatus": "approved",
+      "triangles": 4260,
+      "createdAt": "2026-08-17T13:39:45.8906810\u002B00:00",
+      "updatedAt": "2026-08-17T13:59:24.7120770\u002B00:00",
+      "history": [
+        {
+          "at": "2026-08-17T13:39:45.8906810\u002B00:00",
+          "contentVersion": 2,
+          "status": "validated_failed",
+          "validated": false
+        },
+        {
+          "at": "2026-08-17T13:40:17.0384010\u002B00:00",
+          "contentVersion": 2,
+          "status": "generated",
+          "validated": true
+        },
+        {
+          "at": "2026-08-17T13:59:24.7120770\u002B00:00",
+          "contentVersion": 2,
           "status": "generated",
           "validated": true
         }

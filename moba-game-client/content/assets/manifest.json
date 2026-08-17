@@ -107,11 +107,12 @@
     "assets/maps/classic_3_lane/environment.glb": {
       "assetId": "map_classic_3_lane_environment",
       "assetType": "map",
-      "source": "Khronos glTF-Sample-Assets: DirectionalLight",
+      "source": "moba-asset-factory procedural map",
       "license": "CC0-1.0",
       "version": "1.0",
-      "validationStatus": "placeholder",
-      "runtimePath": "assets/maps/classic_3_lane/environment.glb"
+      "validationStatus": "approved",
+      "runtimePath": "assets/maps/classic_3_lane/environment.glb",
+      "generationStatus": "generated"
     }
   }
 }

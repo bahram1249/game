@@ -54,6 +54,6 @@
     "requireForwardNegativeZ": true,
     "requireOriginAtGround": true,
     "maxTextureBytes": 2048,
-    "exemptFromGroundContact": ["ability", "vfx", "projectile", "item"]
+    "exemptFromGroundContact": ["ability", "vfx", "projectile", "item", "map"]
   }
 }

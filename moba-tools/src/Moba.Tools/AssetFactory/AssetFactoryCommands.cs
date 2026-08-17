@@ -23,6 +23,7 @@ public static class AssetFactoryCommands
             "item" => registry.Items.GetValueOrDefault(id),
             "monster" => registry.Monsters.GetValueOrDefault(id),
             "ability" => registry.Abilities.GetValueOrDefault(id),
+            "map" => registry.Maps.GetValueOrDefault(id),
             _ => null,
         };
     }

@@ -21,6 +21,7 @@ public static class VisualSpecGenerator
             "item" => ForItem((ItemDefinition)def),
             "monster" => ForMonster((MonsterDefinition)def),
             "ability" => ForAbility((AbilityDefinition)def),
+            "map" => ForMap((MapDefinition)def),
             _ => throw new ArgumentException($"no visual spec for type {def.Type}"),
         };
     }
@@ -152,6 +153,34 @@ public static class VisualSpecGenerator
                 ["type"] = e.Type,
                 ["damageType"] = e.DamageType ?? "magic",
             }).ToList<object>(),
+        };
+        spec["visual"] = visual;
+        return spec;
+    }
+
+    private static Dictionary<string, object> ForMap(MapDefinition map)
+    {
+        var spec = Base("map", map);
+        spec["faction"] = "neutral";
+        var visual = new Dictionary<string, object>
+        {
+            ["mapSize"] = new Dictionary<string, object>
+            {
+                ["width"] = map.MapSize?.Width ?? 56.0,
+                ["depth"] = map.MapSize?.Depth ?? 56.0,
+            },
+            ["lanePaths"] = map.Gameplay.TryGetValue("lanePaths", out var lanes)
+                ? lanes.Cast<object>().ToList()
+                : new List<object>(),
+            ["towerSockets"] = map.Gameplay.TryGetValue("towerSockets", out var sockets)
+                ? sockets.Cast<object>().ToList()
+                : new List<object>(),
+            ["spawnPoints"] = map.Gameplay.TryGetValue("spawnPoints", out var spawns)
+                ? spawns.Cast<object>().ToList()
+                : new List<object>(),
+            ["jungleSpawns"] = map.Gameplay.TryGetValue("jungleSpawns", out var jungle)
+                ? jungle.Cast<object>().ToList()
+                : new List<object>(),
         };
         spec["visual"] = visual;
         return spec;

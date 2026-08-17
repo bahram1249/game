@@ -1,0 +1,46 @@
+{
+  "assetType": "map",
+  "assetId": "map_classic_3_lane",
+  "template": "MAP_TEMPLATE_V1",
+  "styleRef": "MOBA_FANTASY_V1",
+  "contentVersion": 2,
+  "schemaVersion": "1.0",
+  "faction": "neutral",
+  "visual": {
+    "mapSize": {
+      "width": 56,
+      "depth": 56
+    },
+    "lanePaths": [
+      "top:-24,-24|-16,-16|-10,-10|0,0|10,10|16,16|24,24",
+      "mid:-24,0|-16,0|-10,0|0,0|10,0|16,0|24,0",
+      "bottom:0,-24|0,-16|0,-10|0,0|0,10|0,16|0,24"
+    ],
+    "towerSockets": [
+      "top_outer_blue:-16,-16",
+      "top_inner_blue:-10,-10",
+      "top_inner_red:10,10",
+      "top_outer_red:16,16",
+      "mid_outer_blue:-16,0",
+      "mid_inner_blue:-10,0",
+      "mid_inner_red:10,0",
+      "mid_outer_red:16,0",
+      "bottom_outer_blue:0,-16",
+      "bottom_inner_blue:0,-10",
+      "bottom_inner_red:0,10",
+      "bottom_outer_red:0,16"
+    ],
+    "spawnPoints": [
+      "team_blue_base:-24,-24",
+      "team_red_base:24,24"
+    ],
+    "jungleSpawns": [
+      "camp_wolves_v1:top_jungle_blue:-8,-8:blue",
+      "camp_gromp_v1:mid_jungle_blue:-8,0:blue",
+      "camp_wolves_v1:bottom_jungle_blue:0,-8:blue",
+      "camp_gromp_v1:top_jungle_red:8,8:red",
+      "camp_wolves_v1:mid_jungle_red:8,0:red",
+      "camp_wolves_v1:bottom_jungle_red:0,8:red"
+    ]
+  }
+}

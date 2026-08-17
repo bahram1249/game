@@ -24,6 +24,7 @@ import humanoid
 import architecture
 import items
 import abilities
+import mapgen
 
 
 def build(spec):
@@ -80,6 +81,9 @@ def build(spec):
             "effects": visual.get("effects", []),
         }
         return abilities.build_ability(ability), {}
+
+    if asset_type == "map":
+        return mapgen.build_map(visual), {}
 
     raise ValueError(f"unsupported assetType {asset_type}")
 

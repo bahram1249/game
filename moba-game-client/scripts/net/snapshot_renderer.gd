@@ -152,3 +152,12 @@ func _free_entity(id: String) -> void:
 	_entities.erase(id)
 	if node != null and is_instance_valid(node):
 		node.queue_free()
+
+func my_hero() -> Node3D:
+	## The player's own hero node (null until it appears in a snapshot).
+	if _hero_id.is_empty():
+		return null
+	var node: Variant = _entities.get(_hero_id)
+	if node is Node3D and is_instance_valid(node):
+		return node
+	return null

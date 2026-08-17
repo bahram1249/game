@@ -129,7 +129,7 @@ def build_prop(prop_type="rock", faction="blue", scale_step=1.0):
         for i in range(3):
             clump = prim.make_sphere(f"clump_{i}", radius=0.4 * scale_step, segments=6, rings=4)
             clump.parent = root
-            clump.location = ((i % 3) - 1) * 0.3 * scale_step, 0, 0.3 * scale_step
+            clump.location = ((i % 3) - 1) * 0.3 * scale_step, 0, 0.4 * scale_step
             prim.apply_material(clump, mats["cloth"])
     else:
         pillar = prim.make_cylinder("pillar", radius=0.35 * scale_step, height=2.4 * scale_step, segments=14)
